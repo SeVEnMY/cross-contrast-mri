@@ -1,0 +1,3458 @@
+[
+ {
+  "subject": "IXI002",
+  "site": "Guys",
+  "corr_id": 0.3869,
+  "nmi_id": 0.1338
+ },
+ {
+  "subject": "IXI012",
+  "site": "HH",
+  "corr_id": 0.449,
+  "nmi_id": 0.1139
+ },
+ {
+  "subject": "IXI013",
+  "site": "HH",
+  "corr_id": 0.388,
+  "nmi_id": 0.1048
+ },
+ {
+  "subject": "IXI014",
+  "site": "HH",
+  "corr_id": 0.5361,
+  "nmi_id": 0.1503
+ },
+ {
+  "subject": "IXI015",
+  "site": "HH",
+  "corr_id": 0.3996,
+  "nmi_id": 0.1141
+ },
+ {
+  "subject": "IXI016",
+  "site": "Guys",
+  "corr_id": 0.1011,
+  "nmi_id": 0.1065
+ },
+ {
+  "subject": "IXI017",
+  "site": "Guys",
+  "corr_id": 0.2938,
+  "nmi_id": 0.1409
+ },
+ {
+  "subject": "IXI019",
+  "site": "Guys",
+  "corr_id": 0.0936,
+  "nmi_id": 0.0818
+ },
+ {
+  "subject": "IXI020",
+  "site": "Guys",
+  "corr_id": 0.1622,
+  "nmi_id": 0.1024
+ },
+ {
+  "subject": "IXI021",
+  "site": "Guys",
+  "corr_id": 0.332,
+  "nmi_id": 0.1462
+ },
+ {
+  "subject": "IXI022",
+  "site": "Guys",
+  "corr_id": 0.0466,
+  "nmi_id": 0.0832
+ },
+ {
+  "subject": "IXI023",
+  "site": "Guys",
+  "corr_id": 0.2107,
+  "nmi_id": 0.1211
+ },
+ {
+  "subject": "IXI024",
+  "site": "Guys",
+  "corr_id": 0.3157,
+  "nmi_id": 0.1323
+ },
+ {
+  "subject": "IXI025",
+  "site": "Guys",
+  "corr_id": 0.2805,
+  "nmi_id": 0.1329
+ },
+ {
+  "subject": "IXI026",
+  "site": "Guys",
+  "corr_id": 0.2844,
+  "nmi_id": 0.1206
+ },
+ {
+  "subject": "IXI027",
+  "site": "Guys",
+  "corr_id": 0.3033,
+  "nmi_id": 0.1203
+ },
+ {
+  "subject": "IXI028",
+  "site": "Guys",
+  "corr_id": 0.1719,
+  "nmi_id": 0.0534
+ },
+ {
+  "subject": "IXI029",
+  "site": "Guys",
+  "corr_id": 0.2471,
+  "nmi_id": 0.1044
+ },
+ {
+  "subject": "IXI030",
+  "site": "Guys",
+  "corr_id": 0.292,
+  "nmi_id": 0.1245
+ },
+ {
+  "subject": "IXI031",
+  "site": "Guys",
+  "corr_id": 0.3022,
+  "nmi_id": 0.1393
+ },
+ {
+  "subject": "IXI033",
+  "site": "HH",
+  "corr_id": 0.4057,
+  "nmi_id": 0.089
+ },
+ {
+  "subject": "IXI034",
+  "site": "HH",
+  "corr_id": 0.5056,
+  "nmi_id": 0.1522
+ },
+ {
+  "subject": "IXI035",
+  "site": "IOP",
+  "corr_id": 0.5824,
+  "nmi_id": 0.1361
+ },
+ {
+  "subject": "IXI036",
+  "site": "Guys",
+  "corr_id": 0.2109,
+  "nmi_id": 0.0497
+ },
+ {
+  "subject": "IXI037",
+  "site": "Guys",
+  "corr_id": 0.2281,
+  "nmi_id": 0.0997
+ },
+ {
+  "subject": "IXI038",
+  "site": "Guys",
+  "corr_id": 0.2468,
+  "nmi_id": 0.1051
+ },
+ {
+  "subject": "IXI039",
+  "site": "HH",
+  "corr_id": 0.2394,
+  "nmi_id": 0.0632
+ },
+ {
+  "subject": "IXI040",
+  "site": "Guys",
+  "corr_id": 0.3495,
+  "nmi_id": 0.1645
+ },
+ {
+  "subject": "IXI041",
+  "site": "Guys",
+  "corr_id": 0.0858,
+  "nmi_id": 0.0916
+ },
+ {
+  "subject": "IXI042",
+  "site": "Guys",
+  "corr_id": 0.3683,
+  "nmi_id": 0.1029
+ },
+ {
+  "subject": "IXI043",
+  "site": "Guys",
+  "corr_id": 0.4023,
+  "nmi_id": 0.1608
+ },
+ {
+  "subject": "IXI044",
+  "site": "Guys",
+  "corr_id": 0.16,
+  "nmi_id": 0.1049
+ },
+ {
+  "subject": "IXI045",
+  "site": "Guys",
+  "corr_id": 0.4284,
+  "nmi_id": 0.1537
+ },
+ {
+  "subject": "IXI046",
+  "site": "Guys",
+  "corr_id": 0.4261,
+  "nmi_id": 0.1415
+ },
+ {
+  "subject": "IXI048",
+  "site": "HH",
+  "corr_id": 0.4267,
+  "nmi_id": 0.0993
+ },
+ {
+  "subject": "IXI049",
+  "site": "HH",
+  "corr_id": 0.4269,
+  "nmi_id": 0.1269
+ },
+ {
+  "subject": "IXI050",
+  "site": "Guys",
+  "corr_id": 0.0096,
+  "nmi_id": 0.1117
+ },
+ {
+  "subject": "IXI051",
+  "site": "HH",
+  "corr_id": 0.4973,
+  "nmi_id": 0.1569
+ },
+ {
+  "subject": "IXI052",
+  "site": "HH",
+  "corr_id": 0.4672,
+  "nmi_id": 0.125
+ },
+ {
+  "subject": "IXI053",
+  "site": "Guys",
+  "corr_id": 0.0819,
+  "nmi_id": 0.1029
+ },
+ {
+  "subject": "IXI054",
+  "site": "Guys",
+  "corr_id": 0.4229,
+  "nmi_id": 0.1725
+ },
+ {
+  "subject": "IXI055",
+  "site": "Guys",
+  "corr_id": 0.3506,
+  "nmi_id": 0.1601
+ },
+ {
+  "subject": "IXI056",
+  "site": "HH",
+  "corr_id": 0.3434,
+  "nmi_id": 0.1129
+ },
+ {
+  "subject": "IXI057",
+  "site": "HH",
+  "corr_id": 0.5007,
+  "nmi_id": 0.151
+ },
+ {
+  "subject": "IXI058",
+  "site": "Guys",
+  "corr_id": 0.2319,
+  "nmi_id": 0.1124
+ },
+ {
+  "subject": "IXI059",
+  "site": "HH",
+  "corr_id": 0.4616,
+  "nmi_id": 0.1257
+ },
+ {
+  "subject": "IXI060",
+  "site": "Guys",
+  "corr_id": 0.2781,
+  "nmi_id": 0.1115
+ },
+ {
+  "subject": "IXI061",
+  "site": "Guys",
+  "corr_id": 0.3359,
+  "nmi_id": 0.1349
+ },
+ {
+  "subject": "IXI062",
+  "site": "Guys",
+  "corr_id": 0.277,
+  "nmi_id": 0.0674
+ },
+ {
+  "subject": "IXI063",
+  "site": "Guys",
+  "corr_id": 0.1025,
+  "nmi_id": 0.0816
+ },
+ {
+  "subject": "IXI064",
+  "site": "Guys",
+  "corr_id": 0.3726,
+  "nmi_id": 0.1233
+ },
+ {
+  "subject": "IXI065",
+  "site": "Guys",
+  "corr_id": 0.3574,
+  "nmi_id": 0.1626
+ },
+ {
+  "subject": "IXI066",
+  "site": "Guys",
+  "corr_id": 0.3172,
+  "nmi_id": 0.1282
+ },
+ {
+  "subject": "IXI067",
+  "site": "HH",
+  "corr_id": 0.4193,
+  "nmi_id": 0.1048
+ },
+ {
+  "subject": "IXI068",
+  "site": "Guys",
+  "corr_id": 0.3968,
+  "nmi_id": 0.1766
+ },
+ {
+  "subject": "IXI069",
+  "site": "Guys",
+  "corr_id": 0.4271,
+  "nmi_id": 0.1542
+ },
+ {
+  "subject": "IXI070",
+  "site": "Guys",
+  "corr_id": 0.4219,
+  "nmi_id": 0.1653
+ },
+ {
+  "subject": "IXI071",
+  "site": "Guys",
+  "corr_id": 0.4592,
+  "nmi_id": 0.1546
+ },
+ {
+  "subject": "IXI072",
+  "site": "HH",
+  "corr_id": 0.3196,
+  "nmi_id": 0.0769
+ },
+ {
+  "subject": "IXI073",
+  "site": "Guys",
+  "corr_id": 0.2808,
+  "nmi_id": 0.11
+ },
+ {
+  "subject": "IXI074",
+  "site": "Guys",
+  "corr_id": 0.4419,
+  "nmi_id": 0.1805
+ },
+ {
+  "subject": "IXI075",
+  "site": "Guys",
+  "corr_id": 0.3615,
+  "nmi_id": 0.1371
+ },
+ {
+  "subject": "IXI076",
+  "site": "Guys",
+  "corr_id": 0.1065,
+  "nmi_id": 0.0822
+ },
+ {
+  "subject": "IXI077",
+  "site": "Guys",
+  "corr_id": 0.4428,
+  "nmi_id": 0.1642
+ },
+ {
+  "subject": "IXI078",
+  "site": "Guys",
+  "corr_id": 0.2718,
+  "nmi_id": 0.1362
+ },
+ {
+  "subject": "IXI079",
+  "site": "HH",
+  "corr_id": 0.5152,
+  "nmi_id": 0.1369
+ },
+ {
+  "subject": "IXI080",
+  "site": "HH",
+  "corr_id": 0.546,
+  "nmi_id": 0.1631
+ },
+ {
+  "subject": "IXI081",
+  "site": "Guys",
+  "corr_id": 0.2081,
+  "nmi_id": 0.1264
+ },
+ {
+  "subject": "IXI083",
+  "site": "HH",
+  "corr_id": 0.3964,
+  "nmi_id": 0.0877
+ },
+ {
+  "subject": "IXI084",
+  "site": "Guys",
+  "corr_id": 0.3918,
+  "nmi_id": 0.1329
+ },
+ {
+  "subject": "IXI085",
+  "site": "Guys",
+  "corr_id": 0.1874,
+  "nmi_id": 0.1279
+ },
+ {
+  "subject": "IXI086",
+  "site": "Guys",
+  "corr_id": 0.2079,
+  "nmi_id": 0.0703
+ },
+ {
+  "subject": "IXI087",
+  "site": "Guys",
+  "corr_id": 0.4891,
+  "nmi_id": 0.1718
+ },
+ {
+  "subject": "IXI088",
+  "site": "Guys",
+  "corr_id": 0.3402,
+  "nmi_id": 0.1512
+ },
+ {
+  "subject": "IXI089",
+  "site": "Guys",
+  "corr_id": 0.2667,
+  "nmi_id": 0.1343
+ },
+ {
+  "subject": "IXI090",
+  "site": "Guys",
+  "corr_id": 0.3496,
+  "nmi_id": 0.1396
+ },
+ {
+  "subject": "IXI091",
+  "site": "Guys",
+  "corr_id": 0.2248,
+  "nmi_id": 0.1043
+ },
+ {
+  "subject": "IXI092",
+  "site": "HH",
+  "corr_id": 0.4707,
+  "nmi_id": 0.1127
+ },
+ {
+  "subject": "IXI093",
+  "site": "HH",
+  "corr_id": 0.3884,
+  "nmi_id": 0.119
+ },
+ {
+  "subject": "IXI094",
+  "site": "HH",
+  "corr_id": 0.4304,
+  "nmi_id": 0.1173
+ },
+ {
+  "subject": "IXI095",
+  "site": "HH",
+  "corr_id": 0.4657,
+  "nmi_id": 0.1242
+ },
+ {
+  "subject": "IXI096",
+  "site": "HH",
+  "corr_id": 0.3159,
+  "nmi_id": 0.0884
+ },
+ {
+  "subject": "IXI097",
+  "site": "HH",
+  "corr_id": 0.5137,
+  "nmi_id": 0.1636
+ },
+ {
+  "subject": "IXI098",
+  "site": "Guys",
+  "corr_id": 0.1247,
+  "nmi_id": 0.0762
+ },
+ {
+  "subject": "IXI099",
+  "site": "Guys",
+  "corr_id": 0.2468,
+  "nmi_id": 0.1124
+ },
+ {
+  "subject": "IXI100",
+  "site": "Guys",
+  "corr_id": 0.2472,
+  "nmi_id": 0.1246
+ },
+ {
+  "subject": "IXI101",
+  "site": "Guys",
+  "corr_id": 0.1681,
+  "nmi_id": 0.0894
+ },
+ {
+  "subject": "IXI102",
+  "site": "HH",
+  "corr_id": 0.499,
+  "nmi_id": 0.1386
+ },
+ {
+  "subject": "IXI103",
+  "site": "Guys",
+  "corr_id": 0.2269,
+  "nmi_id": 0.1275
+ },
+ {
+  "subject": "IXI104",
+  "site": "HH",
+  "corr_id": 0.4678,
+  "nmi_id": 0.119
+ },
+ {
+  "subject": "IXI105",
+  "site": "HH",
+  "corr_id": 0.4772,
+  "nmi_id": 0.1283
+ },
+ {
+  "subject": "IXI106",
+  "site": "Guys",
+  "corr_id": 0.2265,
+  "nmi_id": 0.1357
+ },
+ {
+  "subject": "IXI107",
+  "site": "Guys",
+  "corr_id": 0.3951,
+  "nmi_id": 0.1753
+ },
+ {
+  "subject": "IXI108",
+  "site": "Guys",
+  "corr_id": 0.1606,
+  "nmi_id": 0.0848
+ },
+ {
+  "subject": "IXI109",
+  "site": "Guys",
+  "corr_id": 0.3407,
+  "nmi_id": 0.1284
+ },
+ {
+  "subject": "IXI110",
+  "site": "Guys",
+  "corr_id": 0.1422,
+  "nmi_id": 0.096
+ },
+ {
+  "subject": "IXI111",
+  "site": "Guys",
+  "corr_id": 0.1873,
+  "nmi_id": 0.0878
+ },
+ {
+  "subject": "IXI112",
+  "site": "Guys",
+  "corr_id": 0.2745,
+  "nmi_id": 0.1118
+ },
+ {
+  "subject": "IXI113",
+  "site": "Guys",
+  "corr_id": 0.4512,
+  "nmi_id": 0.1742
+ },
+ {
+  "subject": "IXI114",
+  "site": "Guys",
+  "corr_id": 0.3397,
+  "nmi_id": 0.1405
+ },
+ {
+  "subject": "IXI115",
+  "site": "Guys",
+  "corr_id": 0.1284,
+  "nmi_id": 0.0994
+ },
+ {
+  "subject": "IXI117",
+  "site": "Guys",
+  "corr_id": 0.2902,
+  "nmi_id": 0.0719
+ },
+ {
+  "subject": "IXI118",
+  "site": "Guys",
+  "corr_id": 0.4738,
+  "nmi_id": 0.1754
+ },
+ {
+  "subject": "IXI119",
+  "site": "Guys",
+  "corr_id": 0.4365,
+  "nmi_id": 0.1546
+ },
+ {
+  "subject": "IXI120",
+  "site": "Guys",
+  "corr_id": 0.3676,
+  "nmi_id": 0.1426
+ },
+ {
+  "subject": "IXI121",
+  "site": "Guys",
+  "corr_id": 0.2101,
+  "nmi_id": 0.0925
+ },
+ {
+  "subject": "IXI122",
+  "site": "Guys",
+  "corr_id": 0.4019,
+  "nmi_id": 0.0999
+ },
+ {
+  "subject": "IXI123",
+  "site": "Guys",
+  "corr_id": 0.5046,
+  "nmi_id": 0.1661
+ },
+ {
+  "subject": "IXI126",
+  "site": "HH",
+  "corr_id": 0.3694,
+  "nmi_id": 0.1021
+ },
+ {
+  "subject": "IXI127",
+  "site": "HH",
+  "corr_id": 0.555,
+  "nmi_id": 0.1589
+ },
+ {
+  "subject": "IXI128",
+  "site": "HH",
+  "corr_id": 0.503,
+  "nmi_id": 0.1501
+ },
+ {
+  "subject": "IXI129",
+  "site": "Guys",
+  "corr_id": 0.3546,
+  "nmi_id": 0.0837
+ },
+ {
+  "subject": "IXI130",
+  "site": "HH",
+  "corr_id": 0.4362,
+  "nmi_id": 0.1079
+ },
+ {
+  "subject": "IXI131",
+  "site": "HH",
+  "corr_id": 0.4804,
+  "nmi_id": 0.1324
+ },
+ {
+  "subject": "IXI132",
+  "site": "HH",
+  "corr_id": 0.4185,
+  "nmi_id": 0.1061
+ },
+ {
+  "subject": "IXI134",
+  "site": "Guys",
+  "corr_id": 0.2248,
+  "nmi_id": 0.0724
+ },
+ {
+  "subject": "IXI135",
+  "site": "Guys",
+  "corr_id": 0.2295,
+  "nmi_id": 0.096
+ },
+ {
+  "subject": "IXI136",
+  "site": "HH",
+  "corr_id": 0.3532,
+  "nmi_id": 0.0754
+ },
+ {
+  "subject": "IXI137",
+  "site": "HH",
+  "corr_id": 0.4626,
+  "nmi_id": 0.1165
+ },
+ {
+  "subject": "IXI138",
+  "site": "Guys",
+  "corr_id": 0.1828,
+  "nmi_id": 0.0537
+ },
+ {
+  "subject": "IXI139",
+  "site": "Guys",
+  "corr_id": 0.3762,
+  "nmi_id": 0.1456
+ },
+ {
+  "subject": "IXI140",
+  "site": "Guys",
+  "corr_id": 0.4196,
+  "nmi_id": 0.1517
+ },
+ {
+  "subject": "IXI141",
+  "site": "Guys",
+  "corr_id": 0.43,
+  "nmi_id": 0.1798
+ },
+ {
+  "subject": "IXI142",
+  "site": "Guys",
+  "corr_id": 0.29,
+  "nmi_id": 0.1267
+ },
+ {
+  "subject": "IXI143",
+  "site": "Guys",
+  "corr_id": 0.3899,
+  "nmi_id": 0.1651
+ },
+ {
+  "subject": "IXI144",
+  "site": "Guys",
+  "corr_id": 0.4268,
+  "nmi_id": 0.1561
+ },
+ {
+  "subject": "IXI145",
+  "site": "Guys",
+  "corr_id": -0.049,
+  "nmi_id": 0.0815
+ },
+ {
+  "subject": "IXI146",
+  "site": "HH",
+  "corr_id": 0.4269,
+  "nmi_id": 0.1072
+ },
+ {
+  "subject": "IXI148",
+  "site": "HH",
+  "corr_id": 0.3794,
+  "nmi_id": 0.1048
+ },
+ {
+  "subject": "IXI150",
+  "site": "HH",
+  "corr_id": 0.5578,
+  "nmi_id": 0.1667
+ },
+ {
+  "subject": "IXI151",
+  "site": "Guys",
+  "corr_id": 0.3433,
+  "nmi_id": 0.1161
+ },
+ {
+  "subject": "IXI153",
+  "site": "Guys",
+  "corr_id": 0.3286,
+  "nmi_id": 0.1297
+ },
+ {
+  "subject": "IXI154",
+  "site": "Guys",
+  "corr_id": 0.4359,
+  "nmi_id": 0.177
+ },
+ {
+  "subject": "IXI156",
+  "site": "Guys",
+  "corr_id": 0.2597,
+  "nmi_id": 0.066
+ },
+ {
+  "subject": "IXI157",
+  "site": "Guys",
+  "corr_id": 0.1918,
+  "nmi_id": 0.1123
+ },
+ {
+  "subject": "IXI158",
+  "site": "Guys",
+  "corr_id": 0.2744,
+  "nmi_id": 0.1527
+ },
+ {
+  "subject": "IXI159",
+  "site": "HH",
+  "corr_id": 0.4686,
+  "nmi_id": 0.1111
+ },
+ {
+  "subject": "IXI160",
+  "site": "HH",
+  "corr_id": 0.453,
+  "nmi_id": 0.1062
+ },
+ {
+  "subject": "IXI161",
+  "site": "HH",
+  "corr_id": 0.4819,
+  "nmi_id": 0.135
+ },
+ {
+  "subject": "IXI162",
+  "site": "HH",
+  "corr_id": 0.3482,
+  "nmi_id": 0.0961
+ },
+ {
+  "subject": "IXI163",
+  "site": "HH",
+  "corr_id": 0.4141,
+  "nmi_id": 0.1103
+ },
+ {
+  "subject": "IXI164",
+  "site": "Guys",
+  "corr_id": 0.2466,
+  "nmi_id": 0.1369
+ },
+ {
+  "subject": "IXI165",
+  "site": "HH",
+  "corr_id": 0.3812,
+  "nmi_id": 0.0916
+ },
+ {
+  "subject": "IXI166",
+  "site": "Guys",
+  "corr_id": 0.4476,
+  "nmi_id": 0.1612
+ },
+ {
+  "subject": "IXI167",
+  "site": "HH",
+  "corr_id": 0.4284,
+  "nmi_id": 0.1281
+ },
+ {
+  "subject": "IXI168",
+  "site": "HH",
+  "corr_id": 0.4355,
+  "nmi_id": 0.1147
+ },
+ {
+  "subject": "IXI169",
+  "site": "Guys",
+  "corr_id": 0.296,
+  "nmi_id": 0.1505
+ },
+ {
+  "subject": "IXI170",
+  "site": "Guys",
+  "corr_id": 0.4276,
+  "nmi_id": 0.1558
+ },
+ {
+  "subject": "IXI172",
+  "site": "Guys",
+  "corr_id": 0.0995,
+  "nmi_id": 0.1
+ },
+ {
+  "subject": "IXI173",
+  "site": "HH",
+  "corr_id": 0.5097,
+  "nmi_id": 0.1436
+ },
+ {
+  "subject": "IXI174",
+  "site": "HH",
+  "corr_id": 0.4229,
+  "nmi_id": 0.1155
+ },
+ {
+  "subject": "IXI175",
+  "site": "HH",
+  "corr_id": 0.3446,
+  "nmi_id": 0.0778
+ },
+ {
+  "subject": "IXI176",
+  "site": "HH",
+  "corr_id": 0.4992,
+  "nmi_id": 0.1226
+ },
+ {
+  "subject": "IXI177",
+  "site": "Guys",
+  "corr_id": 0.2973,
+  "nmi_id": 0.1292
+ },
+ {
+  "subject": "IXI178",
+  "site": "Guys",
+  "corr_id": 0.2614,
+  "nmi_id": 0.1254
+ },
+ {
+  "subject": "IXI179",
+  "site": "Guys",
+  "corr_id": 0.2077,
+  "nmi_id": 0.1109
+ },
+ {
+  "subject": "IXI180",
+  "site": "HH",
+  "corr_id": 0.4949,
+  "nmi_id": 0.1356
+ },
+ {
+  "subject": "IXI181",
+  "site": "Guys",
+  "corr_id": 0.1512,
+  "nmi_id": 0.096
+ },
+ {
+  "subject": "IXI183",
+  "site": "Guys",
+  "corr_id": 0.2179,
+  "nmi_id": 0.1181
+ },
+ {
+  "subject": "IXI184",
+  "site": "Guys",
+  "corr_id": 0.3225,
+  "nmi_id": 0.1249
+ },
+ {
+  "subject": "IXI185",
+  "site": "Guys",
+  "corr_id": 0.1868,
+  "nmi_id": 0.136
+ },
+ {
+  "subject": "IXI186",
+  "site": "Guys",
+  "corr_id": 0.2943,
+  "nmi_id": 0.1457
+ },
+ {
+  "subject": "IXI188",
+  "site": "Guys",
+  "corr_id": 0.4854,
+  "nmi_id": 0.1418
+ },
+ {
+  "subject": "IXI189",
+  "site": "Guys",
+  "corr_id": 0.4563,
+  "nmi_id": 0.163
+ },
+ {
+  "subject": "IXI191",
+  "site": "Guys",
+  "corr_id": 0.2589,
+  "nmi_id": 0.0829
+ },
+ {
+  "subject": "IXI192",
+  "site": "Guys",
+  "corr_id": 0.4009,
+  "nmi_id": 0.1618
+ },
+ {
+  "subject": "IXI193",
+  "site": "Guys",
+  "corr_id": 0.3346,
+  "nmi_id": 0.1273
+ },
+ {
+  "subject": "IXI194",
+  "site": "Guys",
+  "corr_id": 0.297,
+  "nmi_id": 0.132
+ },
+ {
+  "subject": "IXI195",
+  "site": "HH",
+  "corr_id": 0.4454,
+  "nmi_id": 0.1061
+ },
+ {
+  "subject": "IXI196",
+  "site": "Guys",
+  "corr_id": 0.3402,
+  "nmi_id": 0.1333
+ },
+ {
+  "subject": "IXI197",
+  "site": "Guys",
+  "corr_id": 0.4202,
+  "nmi_id": 0.1541
+ },
+ {
+  "subject": "IXI198",
+  "site": "Guys",
+  "corr_id": 0.156,
+  "nmi_id": 0.0978
+ },
+ {
+  "subject": "IXI199",
+  "site": "Guys",
+  "corr_id": 0.1847,
+  "nmi_id": 0.1037
+ },
+ {
+  "subject": "IXI200",
+  "site": "Guys",
+  "corr_id": 0.4151,
+  "nmi_id": 0.1445
+ },
+ {
+  "subject": "IXI201",
+  "site": "HH",
+  "corr_id": 0.5603,
+  "nmi_id": 0.1536
+ },
+ {
+  "subject": "IXI202",
+  "site": "HH",
+  "corr_id": 0.4673,
+  "nmi_id": 0.1069
+ },
+ {
+  "subject": "IXI204",
+  "site": "HH",
+  "corr_id": 0.5139,
+  "nmi_id": 0.1449
+ },
+ {
+  "subject": "IXI205",
+  "site": "HH",
+  "corr_id": 0.4495,
+  "nmi_id": 0.1096
+ },
+ {
+  "subject": "IXI206",
+  "site": "HH",
+  "corr_id": 0.5269,
+  "nmi_id": 0.1362
+ },
+ {
+  "subject": "IXI207",
+  "site": "Guys",
+  "corr_id": 0.3573,
+  "nmi_id": 0.1513
+ },
+ {
+  "subject": "IXI208",
+  "site": "Guys",
+  "corr_id": 0.1803,
+  "nmi_id": 0.0886
+ },
+ {
+  "subject": "IXI209",
+  "site": "Guys",
+  "corr_id": 0.2931,
+  "nmi_id": 0.0723
+ },
+ {
+  "subject": "IXI210",
+  "site": "Guys",
+  "corr_id": 0.2291,
+  "nmi_id": 0.1152
+ },
+ {
+  "subject": "IXI211",
+  "site": "HH",
+  "corr_id": 0.3741,
+  "nmi_id": 0.1094
+ },
+ {
+  "subject": "IXI212",
+  "site": "HH",
+  "corr_id": 0.4471,
+  "nmi_id": 0.1118
+ },
+ {
+  "subject": "IXI213",
+  "site": "HH",
+  "corr_id": 0.5449,
+  "nmi_id": 0.1478
+ },
+ {
+  "subject": "IXI214",
+  "site": "HH",
+  "corr_id": 0.5494,
+  "nmi_id": 0.1561
+ },
+ {
+  "subject": "IXI216",
+  "site": "HH",
+  "corr_id": 0.3735,
+  "nmi_id": 0.0894
+ },
+ {
+  "subject": "IXI217",
+  "site": "HH",
+  "corr_id": 0.3675,
+  "nmi_id": 0.1003
+ },
+ {
+  "subject": "IXI218",
+  "site": "HH",
+  "corr_id": 0.4375,
+  "nmi_id": 0.1109
+ },
+ {
+  "subject": "IXI219",
+  "site": "Guys",
+  "corr_id": 0.3068,
+  "nmi_id": 0.1244
+ },
+ {
+  "subject": "IXI221",
+  "site": "HH",
+  "corr_id": 0.2531,
+  "nmi_id": 0.0755
+ },
+ {
+  "subject": "IXI222",
+  "site": "Guys",
+  "corr_id": 0.496,
+  "nmi_id": 0.1865
+ },
+ {
+  "subject": "IXI223",
+  "site": "Guys",
+  "corr_id": 0.1524,
+  "nmi_id": 0.0906
+ },
+ {
+  "subject": "IXI224",
+  "site": "Guys",
+  "corr_id": 0.4116,
+  "nmi_id": 0.1693
+ },
+ {
+  "subject": "IXI225",
+  "site": "Guys",
+  "corr_id": 0.3801,
+  "nmi_id": 0.1393
+ },
+ {
+  "subject": "IXI226",
+  "site": "HH",
+  "corr_id": 0.4689,
+  "nmi_id": 0.129
+ },
+ {
+  "subject": "IXI227",
+  "site": "Guys",
+  "corr_id": 0.288,
+  "nmi_id": 0.1245
+ },
+ {
+  "subject": "IXI228",
+  "site": "Guys",
+  "corr_id": 0.3851,
+  "nmi_id": 0.1537
+ },
+ {
+  "subject": "IXI229",
+  "site": "Guys",
+  "corr_id": 0.3294,
+  "nmi_id": 0.1246
+ },
+ {
+  "subject": "IXI230",
+  "site": "IOP",
+  "corr_id": 0.6375,
+  "nmi_id": 0.1825
+ },
+ {
+  "subject": "IXI231",
+  "site": "IOP",
+  "corr_id": 0.5937,
+  "nmi_id": 0.1837
+ },
+ {
+  "subject": "IXI232",
+  "site": "IOP",
+  "corr_id": 0.6566,
+  "nmi_id": 0.2078
+ },
+ {
+  "subject": "IXI233",
+  "site": "IOP",
+  "corr_id": 0.6497,
+  "nmi_id": 0.1594
+ },
+ {
+  "subject": "IXI234",
+  "site": "IOP",
+  "corr_id": 0.5467,
+  "nmi_id": 0.13
+ },
+ {
+  "subject": "IXI236",
+  "site": "Guys",
+  "corr_id": 0.3754,
+  "nmi_id": 0.1541
+ },
+ {
+  "subject": "IXI237",
+  "site": "Guys",
+  "corr_id": 0.4584,
+  "nmi_id": 0.1959
+ },
+ {
+  "subject": "IXI238",
+  "site": "IOP",
+  "corr_id": 0.6764,
+  "nmi_id": 0.2312
+ },
+ {
+  "subject": "IXI239",
+  "site": "HH",
+  "corr_id": 0.4513,
+  "nmi_id": 0.1203
+ },
+ {
+  "subject": "IXI240",
+  "site": "Guys",
+  "corr_id": 0.1495,
+  "nmi_id": 0.0914
+ },
+ {
+  "subject": "IXI241",
+  "site": "Guys",
+  "corr_id": 0.2913,
+  "nmi_id": 0.1148
+ },
+ {
+  "subject": "IXI242",
+  "site": "HH",
+  "corr_id": 0.4805,
+  "nmi_id": 0.1405
+ },
+ {
+  "subject": "IXI244",
+  "site": "Guys",
+  "corr_id": 0.4077,
+  "nmi_id": 0.1283
+ },
+ {
+  "subject": "IXI246",
+  "site": "Guys",
+  "corr_id": 0.3701,
+  "nmi_id": 0.1235
+ },
+ {
+  "subject": "IXI247",
+  "site": "Guys",
+  "corr_id": 0.3693,
+  "nmi_id": 0.1244
+ },
+ {
+  "subject": "IXI248",
+  "site": "HH",
+  "corr_id": 0.5008,
+  "nmi_id": 0.1268
+ },
+ {
+  "subject": "IXI249",
+  "site": "Guys",
+  "corr_id": 0.2493,
+  "nmi_id": 0.1232
+ },
+ {
+  "subject": "IXI250",
+  "site": "Guys",
+  "corr_id": 0.4121,
+  "nmi_id": 0.1333
+ },
+ {
+  "subject": "IXI251",
+  "site": "Guys",
+  "corr_id": 0.3363,
+  "nmi_id": 0.1419
+ },
+ {
+  "subject": "IXI252",
+  "site": "HH",
+  "corr_id": 0.4032,
+  "nmi_id": 0.0974
+ },
+ {
+  "subject": "IXI253",
+  "site": "HH",
+  "corr_id": 0.5111,
+  "nmi_id": 0.129
+ },
+ {
+  "subject": "IXI254",
+  "site": "HH",
+  "corr_id": 0.5273,
+  "nmi_id": 0.1515
+ },
+ {
+  "subject": "IXI255",
+  "site": "HH",
+  "corr_id": 0.416,
+  "nmi_id": 0.1792
+ },
+ {
+  "subject": "IXI256",
+  "site": "HH",
+  "corr_id": 0.4368,
+  "nmi_id": 0.0999
+ },
+ {
+  "subject": "IXI257",
+  "site": "HH",
+  "corr_id": 0.3245,
+  "nmi_id": 0.0959
+ },
+ {
+  "subject": "IXI258",
+  "site": "HH",
+  "corr_id": 0.5757,
+  "nmi_id": 0.1599
+ },
+ {
+  "subject": "IXI259",
+  "site": "HH",
+  "corr_id": 0.4738,
+  "nmi_id": 0.1373
+ },
+ {
+  "subject": "IXI260",
+  "site": "HH",
+  "corr_id": 0.3899,
+  "nmi_id": 0.0872
+ },
+ {
+  "subject": "IXI261",
+  "site": "HH",
+  "corr_id": 0.3184,
+  "nmi_id": 0.0752
+ },
+ {
+  "subject": "IXI262",
+  "site": "HH",
+  "corr_id": 0.5051,
+  "nmi_id": 0.161
+ },
+ {
+  "subject": "IXI263",
+  "site": "HH",
+  "corr_id": 0.3852,
+  "nmi_id": 0.1013
+ },
+ {
+  "subject": "IXI264",
+  "site": "Guys",
+  "corr_id": 0.5171,
+  "nmi_id": 0.1414
+ },
+ {
+  "subject": "IXI265",
+  "site": "Guys",
+  "corr_id": 0.4822,
+  "nmi_id": 0.1617
+ },
+ {
+  "subject": "IXI266",
+  "site": "Guys",
+  "corr_id": 0.3451,
+  "nmi_id": 0.1073
+ },
+ {
+  "subject": "IXI267",
+  "site": "HH",
+  "corr_id": 0.359,
+  "nmi_id": 0.0881
+ },
+ {
+  "subject": "IXI268",
+  "site": "Guys",
+  "corr_id": 0.1651,
+  "nmi_id": 0.1095
+ },
+ {
+  "subject": "IXI269",
+  "site": "Guys",
+  "corr_id": 0.3898,
+  "nmi_id": 0.1437
+ },
+ {
+  "subject": "IXI270",
+  "site": "Guys",
+  "corr_id": 0.2633,
+  "nmi_id": 0.0936
+ },
+ {
+  "subject": "IXI274",
+  "site": "HH",
+  "corr_id": 0.4136,
+  "nmi_id": 0.1218
+ },
+ {
+  "subject": "IXI275",
+  "site": "HH",
+  "corr_id": 0.4778,
+  "nmi_id": 0.1234
+ },
+ {
+  "subject": "IXI276",
+  "site": "HH",
+  "corr_id": 0.4537,
+  "nmi_id": 0.1311
+ },
+ {
+  "subject": "IXI277",
+  "site": "HH",
+  "corr_id": 0.446,
+  "nmi_id": 0.1047
+ },
+ {
+  "subject": "IXI278",
+  "site": "HH",
+  "corr_id": 0.488,
+  "nmi_id": 0.126
+ },
+ {
+  "subject": "IXI279",
+  "site": "Guys",
+  "corr_id": 0.2813,
+  "nmi_id": 0.0835
+ },
+ {
+  "subject": "IXI280",
+  "site": "HH",
+  "corr_id": 0.5367,
+  "nmi_id": 0.172
+ },
+ {
+  "subject": "IXI282",
+  "site": "HH",
+  "corr_id": 0.4437,
+  "nmi_id": 0.1232
+ },
+ {
+  "subject": "IXI284",
+  "site": "HH",
+  "corr_id": 0.4769,
+  "nmi_id": 0.1378
+ },
+ {
+  "subject": "IXI285",
+  "site": "Guys",
+  "corr_id": 0.1629,
+  "nmi_id": 0.0941
+ },
+ {
+  "subject": "IXI286",
+  "site": "Guys",
+  "corr_id": 0.3378,
+  "nmi_id": 0.1234
+ },
+ {
+  "subject": "IXI287",
+  "site": "Guys",
+  "corr_id": 0.2481,
+  "nmi_id": 0.1532
+ },
+ {
+  "subject": "IXI288",
+  "site": "Guys",
+  "corr_id": 0.1851,
+  "nmi_id": 0.1118
+ },
+ {
+  "subject": "IXI289",
+  "site": "Guys",
+  "corr_id": 0.0697,
+  "nmi_id": 0.0791
+ },
+ {
+  "subject": "IXI290",
+  "site": "IOP",
+  "corr_id": 0.608,
+  "nmi_id": 0.1677
+ },
+ {
+  "subject": "IXI291",
+  "site": "IOP",
+  "corr_id": 0.6581,
+  "nmi_id": 0.2243
+ },
+ {
+  "subject": "IXI292",
+  "site": "IOP",
+  "corr_id": 0.5774,
+  "nmi_id": 0.1426
+ },
+ {
+  "subject": "IXI293",
+  "site": "IOP",
+  "corr_id": 0.6261,
+  "nmi_id": 0.1955
+ },
+ {
+  "subject": "IXI294",
+  "site": "IOP",
+  "corr_id": 0.5992,
+  "nmi_id": 0.1746
+ },
+ {
+  "subject": "IXI295",
+  "site": "HH",
+  "corr_id": 0.4815,
+  "nmi_id": 0.1304
+ },
+ {
+  "subject": "IXI296",
+  "site": "HH",
+  "corr_id": 0.4889,
+  "nmi_id": 0.1448
+ },
+ {
+  "subject": "IXI297",
+  "site": "Guys",
+  "corr_id": 0.3329,
+  "nmi_id": 0.0974
+ },
+ {
+  "subject": "IXI298",
+  "site": "Guys",
+  "corr_id": 0.3546,
+  "nmi_id": 0.16
+ },
+ {
+  "subject": "IXI299",
+  "site": "Guys",
+  "corr_id": 0.2295,
+  "nmi_id": 0.1148
+ },
+ {
+  "subject": "IXI300",
+  "site": "Guys",
+  "corr_id": 0.2169,
+  "nmi_id": 0.1099
+ },
+ {
+  "subject": "IXI302",
+  "site": "HH",
+  "corr_id": 0.4349,
+  "nmi_id": 0.129
+ },
+ {
+  "subject": "IXI303",
+  "site": "IOP",
+  "corr_id": 0.6108,
+  "nmi_id": 0.1583
+ },
+ {
+  "subject": "IXI304",
+  "site": "Guys",
+  "corr_id": 0.5338,
+  "nmi_id": 0.1969
+ },
+ {
+  "subject": "IXI305",
+  "site": "IOP",
+  "corr_id": 0.6542,
+  "nmi_id": 0.2223
+ },
+ {
+  "subject": "IXI306",
+  "site": "IOP",
+  "corr_id": 0.6771,
+  "nmi_id": 0.2303
+ },
+ {
+  "subject": "IXI307",
+  "site": "IOP",
+  "corr_id": 0.588,
+  "nmi_id": 0.1591
+ },
+ {
+  "subject": "IXI308",
+  "site": "Guys",
+  "corr_id": 0.2003,
+  "nmi_id": 0.1053
+ },
+ {
+  "subject": "IXI310",
+  "site": "IOP",
+  "corr_id": 0.6278,
+  "nmi_id": 0.1944
+ },
+ {
+  "subject": "IXI311",
+  "site": "Guys",
+  "corr_id": 0.2718,
+  "nmi_id": 0.1445
+ },
+ {
+  "subject": "IXI312",
+  "site": "Guys",
+  "corr_id": 0.2943,
+  "nmi_id": 0.144
+ },
+ {
+  "subject": "IXI313",
+  "site": "HH",
+  "corr_id": 0.3562,
+  "nmi_id": 0.0967
+ },
+ {
+  "subject": "IXI314",
+  "site": "IOP",
+  "corr_id": 0.6346,
+  "nmi_id": 0.1914
+ },
+ {
+  "subject": "IXI315",
+  "site": "IOP",
+  "corr_id": 0.6513,
+  "nmi_id": 0.1987
+ },
+ {
+  "subject": "IXI316",
+  "site": "HH",
+  "corr_id": 0.4439,
+  "nmi_id": 0.1176
+ },
+ {
+  "subject": "IXI317",
+  "site": "Guys",
+  "corr_id": 0.2954,
+  "nmi_id": 0.1487
+ },
+ {
+  "subject": "IXI318",
+  "site": "Guys",
+  "corr_id": 0.1722,
+  "nmi_id": 0.1087
+ },
+ {
+  "subject": "IXI319",
+  "site": "Guys",
+  "corr_id": 0.2327,
+  "nmi_id": 0.1187
+ },
+ {
+  "subject": "IXI320",
+  "site": "Guys",
+  "corr_id": 0.4716,
+  "nmi_id": 0.1785
+ },
+ {
+  "subject": "IXI321",
+  "site": "Guys",
+  "corr_id": 0.3518,
+  "nmi_id": 0.0882
+ },
+ {
+  "subject": "IXI322",
+  "site": "IOP",
+  "corr_id": 0.5432,
+  "nmi_id": 0.1413
+ },
+ {
+  "subject": "IXI324",
+  "site": "Guys",
+  "corr_id": 0.2199,
+  "nmi_id": 0.1022
+ },
+ {
+  "subject": "IXI325",
+  "site": "Guys",
+  "corr_id": 0.3364,
+  "nmi_id": 0.1643
+ },
+ {
+  "subject": "IXI326",
+  "site": "Guys",
+  "corr_id": 0.4343,
+  "nmi_id": 0.1665
+ },
+ {
+  "subject": "IXI327",
+  "site": "HH",
+  "corr_id": 0.2756,
+  "nmi_id": 0.0815
+ },
+ {
+  "subject": "IXI328",
+  "site": "HH",
+  "corr_id": 0.4472,
+  "nmi_id": 0.1321
+ },
+ {
+  "subject": "IXI329",
+  "site": "HH",
+  "corr_id": 0.4444,
+  "nmi_id": 0.1233
+ },
+ {
+  "subject": "IXI330",
+  "site": "Guys",
+  "corr_id": 0.0687,
+  "nmi_id": 0.0662
+ },
+ {
+  "subject": "IXI331",
+  "site": "IOP",
+  "corr_id": 0.6548,
+  "nmi_id": 0.1643
+ },
+ {
+  "subject": "IXI332",
+  "site": "IOP",
+  "corr_id": 0.6272,
+  "nmi_id": 0.1977
+ },
+ {
+  "subject": "IXI333",
+  "site": "IOP",
+  "corr_id": 0.5979,
+  "nmi_id": 0.1448
+ },
+ {
+  "subject": "IXI334",
+  "site": "HH",
+  "corr_id": 0.4354,
+  "nmi_id": 0.1484
+ },
+ {
+  "subject": "IXI335",
+  "site": "HH",
+  "corr_id": 0.2899,
+  "nmi_id": 0.0894
+ },
+ {
+  "subject": "IXI336",
+  "site": "Guys",
+  "corr_id": 0.0693,
+  "nmi_id": 0.0889
+ },
+ {
+  "subject": "IXI337",
+  "site": "IOP",
+  "corr_id": 0.679,
+  "nmi_id": 0.2347
+ },
+ {
+  "subject": "IXI338",
+  "site": "HH",
+  "corr_id": 0.43,
+  "nmi_id": 0.1106
+ },
+ {
+  "subject": "IXI340",
+  "site": "IOP",
+  "corr_id": 0.5514,
+  "nmi_id": 0.1505
+ },
+ {
+  "subject": "IXI341",
+  "site": "Guys",
+  "corr_id": 0.3427,
+  "nmi_id": 0.1195
+ },
+ {
+  "subject": "IXI342",
+  "site": "Guys",
+  "corr_id": 0.1432,
+  "nmi_id": 0.1106
+ },
+ {
+  "subject": "IXI344",
+  "site": "Guys",
+  "corr_id": 0.2546,
+  "nmi_id": 0.1195
+ },
+ {
+  "subject": "IXI345",
+  "site": "IOP",
+  "corr_id": 0.4898,
+  "nmi_id": 0.1103
+ },
+ {
+  "subject": "IXI347",
+  "site": "IOP",
+  "corr_id": 0.642,
+  "nmi_id": 0.1885
+ },
+ {
+  "subject": "IXI348",
+  "site": "Guys",
+  "corr_id": 0.4162,
+  "nmi_id": 0.16
+ },
+ {
+  "subject": "IXI350",
+  "site": "Guys",
+  "corr_id": 0.1694,
+  "nmi_id": 0.1339
+ },
+ {
+  "subject": "IXI351",
+  "site": "Guys",
+  "corr_id": 0.4148,
+  "nmi_id": 0.1451
+ },
+ {
+  "subject": "IXI353",
+  "site": "HH",
+  "corr_id": 0.5077,
+  "nmi_id": 0.1469
+ },
+ {
+  "subject": "IXI354",
+  "site": "HH",
+  "corr_id": 0.4071,
+  "nmi_id": 0.1061
+ },
+ {
+  "subject": "IXI356",
+  "site": "HH",
+  "corr_id": 0.4761,
+  "nmi_id": 0.1286
+ },
+ {
+  "subject": "IXI357",
+  "site": "HH",
+  "corr_id": 0.4834,
+  "nmi_id": 0.1428
+ },
+ {
+  "subject": "IXI358",
+  "site": "Guys",
+  "corr_id": 0.2454,
+  "nmi_id": 0.1211
+ },
+ {
+  "subject": "IXI359",
+  "site": "Guys",
+  "corr_id": 0.3764,
+  "nmi_id": 0.1469
+ },
+ {
+  "subject": "IXI360",
+  "site": "Guys",
+  "corr_id": 0.4638,
+  "nmi_id": 0.1641
+ },
+ {
+  "subject": "IXI361",
+  "site": "Guys",
+  "corr_id": 0.3667,
+  "nmi_id": 0.1301
+ },
+ {
+  "subject": "IXI362",
+  "site": "HH",
+  "corr_id": 0.5364,
+  "nmi_id": 0.1512
+ },
+ {
+  "subject": "IXI363",
+  "site": "HH",
+  "corr_id": 0.4205,
+  "nmi_id": 0.1038
+ },
+ {
+  "subject": "IXI364",
+  "site": "Guys",
+  "corr_id": 0.2698,
+  "nmi_id": 0.1176
+ },
+ {
+  "subject": "IXI365",
+  "site": "Guys",
+  "corr_id": 0.3214,
+  "nmi_id": 0.1563
+ },
+ {
+  "subject": "IXI367",
+  "site": "Guys",
+  "corr_id": 0.392,
+  "nmi_id": 0.1506
+ },
+ {
+  "subject": "IXI368",
+  "site": "Guys",
+  "corr_id": 0.4805,
+  "nmi_id": 0.165
+ },
+ {
+  "subject": "IXI369",
+  "site": "Guys",
+  "corr_id": 0.3781,
+  "nmi_id": 0.1392
+ },
+ {
+  "subject": "IXI370",
+  "site": "Guys",
+  "corr_id": 0.3516,
+  "nmi_id": 0.1083
+ },
+ {
+  "subject": "IXI371",
+  "site": "IOP",
+  "corr_id": 0.6276,
+  "nmi_id": 0.1772
+ },
+ {
+  "subject": "IXI372",
+  "site": "IOP",
+  "corr_id": 0.6117,
+  "nmi_id": 0.1776
+ },
+ {
+  "subject": "IXI373",
+  "site": "IOP",
+  "corr_id": 0.6645,
+  "nmi_id": 0.1967
+ },
+ {
+  "subject": "IXI375",
+  "site": "Guys",
+  "corr_id": 0.3369,
+  "nmi_id": 0.1282
+ },
+ {
+  "subject": "IXI376",
+  "site": "Guys",
+  "corr_id": 0.3849,
+  "nmi_id": 0.1757
+ },
+ {
+  "subject": "IXI377",
+  "site": "Guys",
+  "corr_id": 0.3769,
+  "nmi_id": 0.1519
+ },
+ {
+  "subject": "IXI378",
+  "site": "IOP",
+  "corr_id": 0.5774,
+  "nmi_id": 0.1296
+ },
+ {
+  "subject": "IXI379",
+  "site": "Guys",
+  "corr_id": 0.3544,
+  "nmi_id": 0.1492
+ },
+ {
+  "subject": "IXI380",
+  "site": "Guys",
+  "corr_id": 0.3555,
+  "nmi_id": 0.1413
+ },
+ {
+  "subject": "IXI381",
+  "site": "Guys",
+  "corr_id": 0.3336,
+  "nmi_id": 0.1411
+ },
+ {
+  "subject": "IXI382",
+  "site": "IOP",
+  "corr_id": 0.5815,
+  "nmi_id": 0.1816
+ },
+ {
+  "subject": "IXI383",
+  "site": "HH",
+  "corr_id": 0.4155,
+  "nmi_id": 0.1267
+ },
+ {
+  "subject": "IXI384",
+  "site": "HH",
+  "corr_id": 0.444,
+  "nmi_id": 0.1249
+ },
+ {
+  "subject": "IXI385",
+  "site": "HH",
+  "corr_id": 0.4212,
+  "nmi_id": 0.1068
+ },
+ {
+  "subject": "IXI386",
+  "site": "HH",
+  "corr_id": 0.5213,
+  "nmi_id": 0.1725
+ },
+ {
+  "subject": "IXI387",
+  "site": "HH",
+  "corr_id": 0.4997,
+  "nmi_id": 0.1541
+ },
+ {
+  "subject": "IXI388",
+  "site": "IOP",
+  "corr_id": 0.5164,
+  "nmi_id": 0.1218
+ },
+ {
+  "subject": "IXI389",
+  "site": "Guys",
+  "corr_id": 0.2965,
+  "nmi_id": 0.1113
+ },
+ {
+  "subject": "IXI390",
+  "site": "Guys",
+  "corr_id": 0.3484,
+  "nmi_id": 0.1438
+ },
+ {
+  "subject": "IXI391",
+  "site": "Guys",
+  "corr_id": 0.1976,
+  "nmi_id": 0.1137
+ },
+ {
+  "subject": "IXI392",
+  "site": "Guys",
+  "corr_id": 0.226,
+  "nmi_id": 0.1376
+ },
+ {
+  "subject": "IXI393",
+  "site": "Guys",
+  "corr_id": 0.2955,
+  "nmi_id": 0.1431
+ },
+ {
+  "subject": "IXI394",
+  "site": "Guys",
+  "corr_id": 0.1555,
+  "nmi_id": 0.0985
+ },
+ {
+  "subject": "IXI395",
+  "site": "IOP",
+  "corr_id": 0.4835,
+  "nmi_id": 0.1177
+ },
+ {
+  "subject": "IXI396",
+  "site": "HH",
+  "corr_id": 0.4849,
+  "nmi_id": 0.1271
+ },
+ {
+  "subject": "IXI397",
+  "site": "Guys",
+  "corr_id": 0.4692,
+  "nmi_id": 0.152
+ },
+ {
+  "subject": "IXI398",
+  "site": "Guys",
+  "corr_id": 0.4619,
+  "nmi_id": 0.1591
+ },
+ {
+  "subject": "IXI399",
+  "site": "Guys",
+  "corr_id": 0.4363,
+  "nmi_id": 0.1826
+ },
+ {
+  "subject": "IXI400",
+  "site": "Guys",
+  "corr_id": 0.3317,
+  "nmi_id": 0.1281
+ },
+ {
+  "subject": "IXI401",
+  "site": "Guys",
+  "corr_id": 0.3794,
+  "nmi_id": 0.1521
+ },
+ {
+  "subject": "IXI402",
+  "site": "Guys",
+  "corr_id": 0.4821,
+  "nmi_id": 0.1843
+ },
+ {
+  "subject": "IXI403",
+  "site": "Guys",
+  "corr_id": 0.4185,
+  "nmi_id": 0.1522
+ },
+ {
+  "subject": "IXI404",
+  "site": "Guys",
+  "corr_id": 0.2035,
+  "nmi_id": 0.0956
+ },
+ {
+  "subject": "IXI405",
+  "site": "Guys",
+  "corr_id": 0.1743,
+  "nmi_id": 0.1012
+ },
+ {
+  "subject": "IXI406",
+  "site": "Guys",
+  "corr_id": 0.2379,
+  "nmi_id": 0.1338
+ },
+ {
+  "subject": "IXI407",
+  "site": "Guys",
+  "corr_id": 0.2104,
+  "nmi_id": 0.1327
+ },
+ {
+  "subject": "IXI408",
+  "site": "Guys",
+  "corr_id": 0.4204,
+  "nmi_id": 0.1742
+ },
+ {
+  "subject": "IXI409",
+  "site": "Guys",
+  "corr_id": 0.3498,
+  "nmi_id": 0.1409
+ },
+ {
+  "subject": "IXI410",
+  "site": "Guys",
+  "corr_id": 0.4042,
+  "nmi_id": 0.1491
+ },
+ {
+  "subject": "IXI411",
+  "site": "Guys",
+  "corr_id": 0.4136,
+  "nmi_id": 0.1493
+ },
+ {
+  "subject": "IXI412",
+  "site": "Guys",
+  "corr_id": 0.1548,
+  "nmi_id": 0.1149
+ },
+ {
+  "subject": "IXI413",
+  "site": "Guys",
+  "corr_id": 0.4055,
+  "nmi_id": 0.1226
+ },
+ {
+  "subject": "IXI414",
+  "site": "Guys",
+  "corr_id": 0.4049,
+  "nmi_id": 0.1559
+ },
+ {
+  "subject": "IXI415",
+  "site": "Guys",
+  "corr_id": 0.3393,
+  "nmi_id": 0.1603
+ },
+ {
+  "subject": "IXI416",
+  "site": "Guys",
+  "corr_id": 0.3618,
+  "nmi_id": 0.1409
+ },
+ {
+  "subject": "IXI417",
+  "site": "Guys",
+  "corr_id": 0.2772,
+  "nmi_id": 0.0946
+ },
+ {
+  "subject": "IXI418",
+  "site": "Guys",
+  "corr_id": 0.3733,
+  "nmi_id": 0.1444
+ },
+ {
+  "subject": "IXI419",
+  "site": "Guys",
+  "corr_id": 0.4122,
+  "nmi_id": 0.1669
+ },
+ {
+  "subject": "IXI420",
+  "site": "Guys",
+  "corr_id": 0.3556,
+  "nmi_id": 0.1648
+ },
+ {
+  "subject": "IXI422",
+  "site": "Guys",
+  "corr_id": 0.2088,
+  "nmi_id": 0.0959
+ },
+ {
+  "subject": "IXI423",
+  "site": "IOP",
+  "corr_id": 0.6831,
+  "nmi_id": 0.2061
+ },
+ {
+  "subject": "IXI424",
+  "site": "IOP",
+  "corr_id": 0.5283,
+  "nmi_id": 0.1242
+ },
+ {
+  "subject": "IXI425",
+  "site": "IOP",
+  "corr_id": 0.6377,
+  "nmi_id": 0.1823
+ },
+ {
+  "subject": "IXI426",
+  "site": "IOP",
+  "corr_id": 0.5347,
+  "nmi_id": 0.1282
+ },
+ {
+  "subject": "IXI427",
+  "site": "IOP",
+  "corr_id": 0.5917,
+  "nmi_id": 0.17
+ },
+ {
+  "subject": "IXI428",
+  "site": "Guys",
+  "corr_id": 0.4269,
+  "nmi_id": 0.1679
+ },
+ {
+  "subject": "IXI429",
+  "site": "Guys",
+  "corr_id": 0.4311,
+  "nmi_id": 0.1623
+ },
+ {
+  "subject": "IXI430",
+  "site": "IOP",
+  "corr_id": 0.4818,
+  "nmi_id": 0.1399
+ },
+ {
+  "subject": "IXI431",
+  "site": "Guys",
+  "corr_id": 0.4781,
+  "nmi_id": 0.2114
+ },
+ {
+  "subject": "IXI432",
+  "site": "Guys",
+  "corr_id": 0.1756,
+  "nmi_id": 0.092
+ },
+ {
+  "subject": "IXI433",
+  "site": "IOP",
+  "corr_id": 0.5805,
+  "nmi_id": 0.1917
+ },
+ {
+  "subject": "IXI434",
+  "site": "IOP",
+  "corr_id": 0.6686,
+  "nmi_id": 0.2413
+ },
+ {
+  "subject": "IXI435",
+  "site": "IOP",
+  "corr_id": 0.4824,
+  "nmi_id": 0.1499
+ },
+ {
+  "subject": "IXI436",
+  "site": "HH",
+  "corr_id": 0.4772,
+  "nmi_id": 0.1289
+ },
+ {
+  "subject": "IXI437",
+  "site": "HH",
+  "corr_id": 0.4791,
+  "nmi_id": 0.1539
+ },
+ {
+  "subject": "IXI438",
+  "site": "HH",
+  "corr_id": 0.3633,
+  "nmi_id": 0.1007
+ },
+ {
+  "subject": "IXI439",
+  "site": "HH",
+  "corr_id": 0.5135,
+  "nmi_id": 0.1678
+ },
+ {
+  "subject": "IXI440",
+  "site": "HH",
+  "corr_id": 0.3888,
+  "nmi_id": 0.0968
+ },
+ {
+  "subject": "IXI441",
+  "site": "HH",
+  "corr_id": 0.4794,
+  "nmi_id": 0.1397
+ },
+ {
+  "subject": "IXI442",
+  "site": "IOP",
+  "corr_id": 0.4983,
+  "nmi_id": 0.1489
+ },
+ {
+  "subject": "IXI443",
+  "site": "HH",
+  "corr_id": 0.2796,
+  "nmi_id": 0.0612
+ },
+ {
+  "subject": "IXI444",
+  "site": "HH",
+  "corr_id": 0.4675,
+  "nmi_id": 0.1215
+ },
+ {
+  "subject": "IXI445",
+  "site": "HH",
+  "corr_id": 0.3387,
+  "nmi_id": 0.0977
+ },
+ {
+  "subject": "IXI446",
+  "site": "HH",
+  "corr_id": 0.426,
+  "nmi_id": 0.1482
+ },
+ {
+  "subject": "IXI447",
+  "site": "Guys",
+  "corr_id": 0.3532,
+  "nmi_id": 0.1594
+ },
+ {
+  "subject": "IXI448",
+  "site": "HH",
+  "corr_id": 0.4266,
+  "nmi_id": 0.145
+ },
+ {
+  "subject": "IXI449",
+  "site": "Guys",
+  "corr_id": 0.2842,
+  "nmi_id": 0.0993
+ },
+ {
+  "subject": "IXI450",
+  "site": "Guys",
+  "corr_id": 0.2388,
+  "nmi_id": 0.131
+ },
+ {
+  "subject": "IXI451",
+  "site": "HH",
+  "corr_id": 0.444,
+  "nmi_id": 0.1369
+ },
+ {
+  "subject": "IXI452",
+  "site": "HH",
+  "corr_id": 0.4453,
+  "nmi_id": 0.1289
+ },
+ {
+  "subject": "IXI453",
+  "site": "HH",
+  "corr_id": 0.314,
+  "nmi_id": 0.097
+ },
+ {
+  "subject": "IXI454",
+  "site": "Guys",
+  "corr_id": 0.3616,
+  "nmi_id": 0.1126
+ },
+ {
+  "subject": "IXI455",
+  "site": "Guys",
+  "corr_id": 0.3801,
+  "nmi_id": 0.1678
+ },
+ {
+  "subject": "IXI456",
+  "site": "Guys",
+  "corr_id": 0.3959,
+  "nmi_id": 0.1509
+ },
+ {
+  "subject": "IXI457",
+  "site": "Guys",
+  "corr_id": 0.2771,
+  "nmi_id": 0.1324
+ },
+ {
+  "subject": "IXI458",
+  "site": "Guys",
+  "corr_id": 0.1626,
+  "nmi_id": 0.0945
+ },
+ {
+  "subject": "IXI459",
+  "site": "Guys",
+  "corr_id": 0.5199,
+  "nmi_id": 0.1915
+ },
+ {
+  "subject": "IXI460",
+  "site": "Guys",
+  "corr_id": 0.3593,
+  "nmi_id": 0.1461
+ },
+ {
+  "subject": "IXI461",
+  "site": "Guys",
+  "corr_id": 0.3138,
+  "nmi_id": 0.1352
+ },
+ {
+  "subject": "IXI462",
+  "site": "IOP",
+  "corr_id": 0.5836,
+  "nmi_id": 0.2058
+ },
+ {
+  "subject": "IXI463",
+  "site": "IOP",
+  "corr_id": 0.5944,
+  "nmi_id": 0.1748
+ },
+ {
+  "subject": "IXI464",
+  "site": "IOP",
+  "corr_id": 0.4639,
+  "nmi_id": 0.1317
+ },
+ {
+  "subject": "IXI465",
+  "site": "HH",
+  "corr_id": 0.3678,
+  "nmi_id": 0.1277
+ },
+ {
+  "subject": "IXI467",
+  "site": "Guys",
+  "corr_id": 0.2842,
+  "nmi_id": 0.1164
+ },
+ {
+  "subject": "IXI468",
+  "site": "Guys",
+  "corr_id": 0.2322,
+  "nmi_id": 0.123
+ },
+ {
+  "subject": "IXI469",
+  "site": "IOP",
+  "corr_id": 0.6433,
+  "nmi_id": 0.198
+ },
+ {
+  "subject": "IXI470",
+  "site": "IOP",
+  "corr_id": 0.524,
+  "nmi_id": 0.113
+ },
+ {
+  "subject": "IXI473",
+  "site": "IOP",
+  "corr_id": 0.5749,
+  "nmi_id": 0.1978
+ },
+ {
+  "subject": "IXI474",
+  "site": "IOP",
+  "corr_id": 0.6928,
+  "nmi_id": 0.2092
+ },
+ {
+  "subject": "IXI475",
+  "site": "IOP",
+  "corr_id": 0.6228,
+  "nmi_id": 0.1645
+ },
+ {
+  "subject": "IXI476",
+  "site": "IOP",
+  "corr_id": 0.5915,
+  "nmi_id": 0.1669
+ },
+ {
+  "subject": "IXI477",
+  "site": "IOP",
+  "corr_id": 0.5624,
+  "nmi_id": 0.1532
+ },
+ {
+  "subject": "IXI478",
+  "site": "IOP",
+  "corr_id": 0.5741,
+  "nmi_id": 0.1465
+ },
+ {
+  "subject": "IXI479",
+  "site": "Guys",
+  "corr_id": 0.4345,
+  "nmi_id": 0.1216
+ },
+ {
+  "subject": "IXI480",
+  "site": "Guys",
+  "corr_id": 0.4243,
+  "nmi_id": 0.1675
+ },
+ {
+  "subject": "IXI481",
+  "site": "HH",
+  "corr_id": 0.3829,
+  "nmi_id": 0.0952
+ },
+ {
+  "subject": "IXI482",
+  "site": "HH",
+  "corr_id": 0.4546,
+  "nmi_id": 0.1315
+ },
+ {
+  "subject": "IXI483",
+  "site": "HH",
+  "corr_id": 0.3619,
+  "nmi_id": 0.1106
+ },
+ {
+  "subject": "IXI484",
+  "site": "HH",
+  "corr_id": 0.382,
+  "nmi_id": 0.0964
+ },
+ {
+  "subject": "IXI485",
+  "site": "HH",
+  "corr_id": 0.4365,
+  "nmi_id": 0.098
+ },
+ {
+  "subject": "IXI486",
+  "site": "Guys",
+  "corr_id": 0.4579,
+  "nmi_id": 0.1671
+ },
+ {
+  "subject": "IXI487",
+  "site": "Guys",
+  "corr_id": 0.3819,
+  "nmi_id": 0.1252
+ },
+ {
+  "subject": "IXI488",
+  "site": "Guys",
+  "corr_id": 0.2992,
+  "nmi_id": 0.1302
+ },
+ {
+  "subject": "IXI489",
+  "site": "Guys",
+  "corr_id": 0.2645,
+  "nmi_id": 0.144
+ },
+ {
+  "subject": "IXI490",
+  "site": "Guys",
+  "corr_id": 0.3413,
+  "nmi_id": 0.1425
+ },
+ {
+  "subject": "IXI491",
+  "site": "Guys",
+  "corr_id": 0.3632,
+  "nmi_id": 0.1599
+ },
+ {
+  "subject": "IXI492",
+  "site": "Guys",
+  "corr_id": 0.3412,
+  "nmi_id": 0.0829
+ },
+ {
+  "subject": "IXI493",
+  "site": "Guys",
+  "corr_id": 0.2357,
+  "nmi_id": 0.1223
+ },
+ {
+  "subject": "IXI494",
+  "site": "Guys",
+  "corr_id": 0.1714,
+  "nmi_id": 0.1007
+ },
+ {
+  "subject": "IXI495",
+  "site": "Guys",
+  "corr_id": 0.3388,
+  "nmi_id": 0.1353
+ },
+ {
+  "subject": "IXI496",
+  "site": "Guys",
+  "corr_id": 0.3553,
+  "nmi_id": 0.1756
+ },
+ {
+  "subject": "IXI497",
+  "site": "Guys",
+  "corr_id": 0.2826,
+  "nmi_id": 0.1258
+ },
+ {
+  "subject": "IXI498",
+  "site": "Guys",
+  "corr_id": 0.4635,
+  "nmi_id": 0.1793
+ },
+ {
+  "subject": "IXI499",
+  "site": "Guys",
+  "corr_id": 0.1816,
+  "nmi_id": 0.1119
+ },
+ {
+  "subject": "IXI501",
+  "site": "Guys",
+  "corr_id": 0.3704,
+  "nmi_id": 0.1707
+ },
+ {
+  "subject": "IXI502",
+  "site": "Guys",
+  "corr_id": 0.3848,
+  "nmi_id": 0.1433
+ },
+ {
+  "subject": "IXI503",
+  "site": "Guys",
+  "corr_id": 0.1194,
+  "nmi_id": 0.0758
+ },
+ {
+  "subject": "IXI504",
+  "site": "Guys",
+  "corr_id": 0.1465,
+  "nmi_id": 0.0902
+ },
+ {
+  "subject": "IXI505",
+  "site": "Guys",
+  "corr_id": 0.2934,
+  "nmi_id": 0.1558
+ },
+ {
+  "subject": "IXI506",
+  "site": "Guys",
+  "corr_id": 0.292,
+  "nmi_id": 0.1359
+ },
+ {
+  "subject": "IXI507",
+  "site": "Guys",
+  "corr_id": 0.1734,
+  "nmi_id": 0.1329
+ },
+ {
+  "subject": "IXI508",
+  "site": "HH",
+  "corr_id": 0.4506,
+  "nmi_id": 0.1382
+ },
+ {
+  "subject": "IXI510",
+  "site": "IOP",
+  "corr_id": 0.6523,
+  "nmi_id": 0.1905
+ },
+ {
+  "subject": "IXI511",
+  "site": "HH",
+  "corr_id": 0.423,
+  "nmi_id": 0.1485
+ },
+ {
+  "subject": "IXI512",
+  "site": "Guys",
+  "corr_id": 0.2192,
+  "nmi_id": 0.1049
+ },
+ {
+  "subject": "IXI515",
+  "site": "HH",
+  "corr_id": 0.5388,
+  "nmi_id": 0.168
+ },
+ {
+  "subject": "IXI516",
+  "site": "HH",
+  "corr_id": 0.4502,
+  "nmi_id": 0.1255
+ },
+ {
+  "subject": "IXI517",
+  "site": "IOP",
+  "corr_id": 0.4709,
+  "nmi_id": 0.1102
+ },
+ {
+  "subject": "IXI518",
+  "site": "HH",
+  "corr_id": 0.4175,
+  "nmi_id": 0.1315
+ },
+ {
+  "subject": "IXI519",
+  "site": "HH",
+  "corr_id": 0.3685,
+  "nmi_id": 0.114
+ },
+ {
+  "subject": "IXI521",
+  "site": "HH",
+  "corr_id": 0.4406,
+  "nmi_id": 0.1391
+ },
+ {
+  "subject": "IXI522",
+  "site": "HH",
+  "corr_id": 0.5389,
+  "nmi_id": 0.1635
+ },
+ {
+  "subject": "IXI523",
+  "site": "Guys",
+  "corr_id": 0.2581,
+  "nmi_id": 0.1186
+ },
+ {
+  "subject": "IXI524",
+  "site": "HH",
+  "corr_id": 0.4938,
+  "nmi_id": 0.1555
+ },
+ {
+  "subject": "IXI525",
+  "site": "HH",
+  "corr_id": 0.4126,
+  "nmi_id": 0.104
+ },
+ {
+  "subject": "IXI526",
+  "site": "HH",
+  "corr_id": 0.547,
+  "nmi_id": 0.1489
+ },
+ {
+  "subject": "IXI527",
+  "site": "HH",
+  "corr_id": 0.4163,
+  "nmi_id": 0.0966
+ },
+ {
+  "subject": "IXI528",
+  "site": "Guys",
+  "corr_id": 0.2652,
+  "nmi_id": 0.1013
+ },
+ {
+  "subject": "IXI531",
+  "site": "Guys",
+  "corr_id": 0.049,
+  "nmi_id": 0.0994
+ },
+ {
+  "subject": "IXI532",
+  "site": "IOP",
+  "corr_id": 0.5379,
+  "nmi_id": 0.1716
+ },
+ {
+  "subject": "IXI533",
+  "site": "Guys",
+  "corr_id": 0.077,
+  "nmi_id": 0.0694
+ },
+ {
+  "subject": "IXI534",
+  "site": "Guys",
+  "corr_id": 0.0549,
+  "nmi_id": 0.0806
+ },
+ {
+  "subject": "IXI535",
+  "site": "Guys",
+  "corr_id": 0.3572,
+  "nmi_id": 0.1452
+ },
+ {
+  "subject": "IXI536",
+  "site": "Guys",
+  "corr_id": 0.3889,
+  "nmi_id": 0.1539
+ },
+ {
+  "subject": "IXI537",
+  "site": "HH",
+  "corr_id": 0.3789,
+  "nmi_id": 0.1251
+ },
+ {
+  "subject": "IXI538",
+  "site": "HH",
+  "corr_id": 0.4425,
+  "nmi_id": 0.1399
+ },
+ {
+  "subject": "IXI539",
+  "site": "Guys",
+  "corr_id": 0.2484,
+  "nmi_id": 0.0855
+ },
+ {
+  "subject": "IXI541",
+  "site": "IOP",
+  "corr_id": 0.6752,
+  "nmi_id": 0.1987
+ },
+ {
+  "subject": "IXI542",
+  "site": "IOP",
+  "corr_id": 0.67,
+  "nmi_id": 0.2236
+ },
+ {
+  "subject": "IXI543",
+  "site": "IOP",
+  "corr_id": 0.5759,
+  "nmi_id": 0.1904
+ },
+ {
+  "subject": "IXI544",
+  "site": "HH",
+  "corr_id": 0.5637,
+  "nmi_id": 0.1688
+ },
+ {
+  "subject": "IXI546",
+  "site": "HH",
+  "corr_id": 0.4669,
+  "nmi_id": 0.1407
+ },
+ {
+  "subject": "IXI547",
+  "site": "IOP",
+  "corr_id": 0.6439,
+  "nmi_id": 0.1838
+ },
+ {
+  "subject": "IXI548",
+  "site": "IOP",
+  "corr_id": 0.6152,
+  "nmi_id": 0.2037
+ },
+ {
+  "subject": "IXI549",
+  "site": "Guys",
+  "corr_id": 0.4176,
+  "nmi_id": 0.1496
+ },
+ {
+  "subject": "IXI550",
+  "site": "Guys",
+  "corr_id": 0.3751,
+  "nmi_id": 0.1016
+ },
+ {
+  "subject": "IXI551",
+  "site": "Guys",
+  "corr_id": 0.2834,
+  "nmi_id": 0.1254
+ },
+ {
+  "subject": "IXI552",
+  "site": "Guys",
+  "corr_id": 0.4284,
+  "nmi_id": 0.1839
+ },
+ {
+  "subject": "IXI553",
+  "site": "IOP",
+  "corr_id": 0.6248,
+  "nmi_id": 0.1797
+ },
+ {
+  "subject": "IXI554",
+  "site": "Guys",
+  "corr_id": 0.1932,
+  "nmi_id": 0.1067
+ },
+ {
+  "subject": "IXI555",
+  "site": "Guys",
+  "corr_id": 0.3082,
+  "nmi_id": 0.1358
+ },
+ {
+  "subject": "IXI556",
+  "site": "HH",
+  "corr_id": 0.3391,
+  "nmi_id": 0.0811
+ },
+ {
+  "subject": "IXI558",
+  "site": "Guys",
+  "corr_id": 0.3968,
+  "nmi_id": 0.1571
+ },
+ {
+  "subject": "IXI559",
+  "site": "HH",
+  "corr_id": 0.532,
+  "nmi_id": 0.2077
+ },
+ {
+  "subject": "IXI560",
+  "site": "Guys",
+  "corr_id": 0.323,
+  "nmi_id": 0.1331
+ },
+ {
+  "subject": "IXI561",
+  "site": "IOP",
+  "corr_id": 0.5205,
+  "nmi_id": 0.1348
+ },
+ {
+  "subject": "IXI562",
+  "site": "Guys",
+  "corr_id": 0.4876,
+  "nmi_id": 0.2182
+ },
+ {
+  "subject": "IXI563",
+  "site": "IOP",
+  "corr_id": 0.6108,
+  "nmi_id": 0.1849
+ },
+ {
+  "subject": "IXI565",
+  "site": "HH",
+  "corr_id": 0.411,
+  "nmi_id": 0.0986
+ },
+ {
+  "subject": "IXI566",
+  "site": "HH",
+  "corr_id": 0.4776,
+  "nmi_id": 0.1152
+ },
+ {
+  "subject": "IXI567",
+  "site": "HH",
+  "corr_id": 0.5277,
+  "nmi_id": 0.1893
+ },
+ {
+  "subject": "IXI568",
+  "site": "HH",
+  "corr_id": 0.4878,
+  "nmi_id": 0.138
+ },
+ {
+  "subject": "IXI569",
+  "site": "Guys",
+  "corr_id": 0.2067,
+  "nmi_id": 0.1096
+ },
+ {
+  "subject": "IXI571",
+  "site": "IOP",
+  "corr_id": 0.6554,
+  "nmi_id": 0.2168
+ },
+ {
+  "subject": "IXI572",
+  "site": "HH",
+  "corr_id": 0.529,
+  "nmi_id": 0.1758
+ },
+ {
+  "subject": "IXI573",
+  "site": "IOP",
+  "corr_id": 0.6708,
+  "nmi_id": 0.2075
+ },
+ {
+  "subject": "IXI574",
+  "site": "IOP",
+  "corr_id": 0.6107,
+  "nmi_id": 0.1861
+ },
+ {
+  "subject": "IXI575",
+  "site": "HH",
+  "corr_id": 0.4455,
+  "nmi_id": 0.1063
+ },
+ {
+  "subject": "IXI576",
+  "site": "Guys",
+  "corr_id": 0.3808,
+  "nmi_id": 0.1676
+ },
+ {
+  "subject": "IXI577",
+  "site": "HH",
+  "corr_id": 0.4931,
+  "nmi_id": 0.156
+ },
+ {
+  "subject": "IXI578",
+  "site": "Guys",
+  "corr_id": 0.3433,
+  "nmi_id": 0.0945
+ },
+ {
+  "subject": "IXI579",
+  "site": "Guys",
+  "corr_id": 0.3807,
+  "nmi_id": 0.1738
+ },
+ {
+  "subject": "IXI582",
+  "site": "Guys",
+  "corr_id": 0.4376,
+  "nmi_id": 0.127
+ },
+ {
+  "subject": "IXI584",
+  "site": "Guys",
+  "corr_id": 0.2368,
+  "nmi_id": 0.1129
+ },
+ {
+  "subject": "IXI585",
+  "site": "Guys",
+  "corr_id": 0.3834,
+  "nmi_id": 0.1257
+ },
+ {
+  "subject": "IXI586",
+  "site": "HH",
+  "corr_id": 0.4495,
+  "nmi_id": 0.1179
+ },
+ {
+  "subject": "IXI587",
+  "site": "Guys",
+  "corr_id": 0.2493,
+  "nmi_id": 0.1176
+ },
+ {
+  "subject": "IXI588",
+  "site": "IOP",
+  "corr_id": 0.5713,
+  "nmi_id": 0.1422
+ },
+ {
+  "subject": "IXI589",
+  "site": "Guys",
+  "corr_id": 0.2998,
+  "nmi_id": 0.1407
+ },
+ {
+  "subject": "IXI591",
+  "site": "Guys",
+  "corr_id": 0.3782,
+  "nmi_id": 0.1246
+ },
+ {
+  "subject": "IXI592",
+  "site": "Guys",
+  "corr_id": 0.2041,
+  "nmi_id": 0.105
+ },
+ {
+  "subject": "IXI593",
+  "site": "Guys",
+  "corr_id": 0.5827,
+  "nmi_id": 0.2287
+ },
+ {
+  "subject": "IXI594",
+  "site": "Guys",
+  "corr_id": 0.057,
+  "nmi_id": 0.0907
+ },
+ {
+  "subject": "IXI595",
+  "site": "IOP",
+  "corr_id": 0.6426,
+  "nmi_id": 0.2339
+ },
+ {
+  "subject": "IXI596",
+  "site": "IOP",
+  "corr_id": 0.6336,
+  "nmi_id": 0.1692
+ },
+ {
+  "subject": "IXI597",
+  "site": "IOP",
+  "corr_id": 0.6085,
+  "nmi_id": 0.1888
+ },
+ {
+  "subject": "IXI598",
+  "site": "HH",
+  "corr_id": 0.4282,
+  "nmi_id": 0.1062
+ },
+ {
+  "subject": "IXI599",
+  "site": "HH",
+  "corr_id": 0.3869,
+  "nmi_id": 0.0892
+ },
+ {
+  "subject": "IXI600",
+  "site": "HH",
+  "corr_id": 0.4303,
+  "nmi_id": 0.1198
+ },
+ {
+  "subject": "IXI601",
+  "site": "HH",
+  "corr_id": 0.4756,
+  "nmi_id": 0.1367
+ },
+ {
+  "subject": "IXI603",
+  "site": "HH",
+  "corr_id": 0.4681,
+  "nmi_id": 0.1404
+ },
+ {
+  "subject": "IXI605",
+  "site": "HH",
+  "corr_id": 0.4656,
+  "nmi_id": 0.1315
+ },
+ {
+  "subject": "IXI606",
+  "site": "HH",
+  "corr_id": 0.379,
+  "nmi_id": 0.0991
+ },
+ {
+  "subject": "IXI607",
+  "site": "Guys",
+  "corr_id": 0.1924,
+  "nmi_id": 0.135
+ },
+ {
+  "subject": "IXI608",
+  "site": "HH",
+  "corr_id": 0.3667,
+  "nmi_id": 0.1088
+ },
+ {
+  "subject": "IXI609",
+  "site": "HH",
+  "corr_id": 0.4721,
+  "nmi_id": 0.1321
+ },
+ {
+  "subject": "IXI610",
+  "site": "HH",
+  "corr_id": 0.353,
+  "nmi_id": 0.0905
+ },
+ {
+  "subject": "IXI611",
+  "site": "HH",
+  "corr_id": 0.4913,
+  "nmi_id": 0.1335
+ },
+ {
+  "subject": "IXI612",
+  "site": "HH",
+  "corr_id": 0.4156,
+  "nmi_id": 0.1013
+ },
+ {
+  "subject": "IXI613",
+  "site": "HH",
+  "corr_id": 0.4336,
+  "nmi_id": 0.1147
+ },
+ {
+  "subject": "IXI614",
+  "site": "HH",
+  "corr_id": 0.5377,
+  "nmi_id": 0.1813
+ },
+ {
+  "subject": "IXI616",
+  "site": "Guys",
+  "corr_id": 0.3439,
+  "nmi_id": 0.1481
+ },
+ {
+  "subject": "IXI617",
+  "site": "Guys",
+  "corr_id": 0.1792,
+  "nmi_id": 0.1027
+ },
+ {
+  "subject": "IXI618",
+  "site": "Guys",
+  "corr_id": 0.1266,
+  "nmi_id": 0.0393
+ },
+ {
+  "subject": "IXI619",
+  "site": "Guys",
+  "corr_id": 0.2894,
+  "nmi_id": 0.1219
+ },
+ {
+  "subject": "IXI621",
+  "site": "Guys",
+  "corr_id": 0.3468,
+  "nmi_id": 0.1263
+ },
+ {
+  "subject": "IXI622",
+  "site": "Guys",
+  "corr_id": 0.2236,
+  "nmi_id": 0.115
+ },
+ {
+  "subject": "IXI623",
+  "site": "Guys",
+  "corr_id": 0.3163,
+  "nmi_id": 0.1099
+ },
+ {
+  "subject": "IXI625",
+  "site": "Guys",
+  "corr_id": 0.2477,
+  "nmi_id": 0.1242
+ },
+ {
+  "subject": "IXI626",
+  "site": "Guys",
+  "corr_id": 0.2055,
+  "nmi_id": 0.0989
+ },
+ {
+  "subject": "IXI627",
+  "site": "Guys",
+  "corr_id": 0.2921,
+  "nmi_id": 0.138
+ },
+ {
+  "subject": "IXI629",
+  "site": "Guys",
+  "corr_id": 0.24,
+  "nmi_id": 0.1278
+ },
+ {
+  "subject": "IXI630",
+  "site": "Guys",
+  "corr_id": 0.0815,
+  "nmi_id": 0.0884
+ },
+ {
+  "subject": "IXI631",
+  "site": "HH",
+  "corr_id": 0.4481,
+  "nmi_id": 0.1074
+ },
+ {
+  "subject": "IXI632",
+  "site": "HH",
+  "corr_id": 0.4143,
+  "nmi_id": 0.1144
+ },
+ {
+  "subject": "IXI633",
+  "site": "HH",
+  "corr_id": 0.4861,
+  "nmi_id": 0.1428
+ },
+ {
+  "subject": "IXI634",
+  "site": "HH",
+  "corr_id": 0.435,
+  "nmi_id": 0.121
+ },
+ {
+  "subject": "IXI635",
+  "site": "HH",
+  "corr_id": 0.5112,
+  "nmi_id": 0.1383
+ },
+ {
+  "subject": "IXI636",
+  "site": "HH",
+  "corr_id": 0.4506,
+  "nmi_id": 0.1178
+ },
+ {
+  "subject": "IXI637",
+  "site": "HH",
+  "corr_id": 0.396,
+  "nmi_id": 0.1155
+ },
+ {
+  "subject": "IXI638",
+  "site": "HH",
+  "corr_id": 0.3094,
+  "nmi_id": 0.0927
+ },
+ {
+  "subject": "IXI639",
+  "site": "Guys",
+  "corr_id": 0.0975,
+  "nmi_id": 0.1403
+ },
+ {
+  "subject": "IXI640",
+  "site": "Guys",
+  "corr_id": 0.1847,
+  "nmi_id": 0.1169
+ },
+ {
+  "subject": "IXI641",
+  "site": "Guys",
+  "corr_id": 0.1917,
+  "nmi_id": 0.1234
+ },
+ {
+  "subject": "IXI642",
+  "site": "Guys",
+  "corr_id": 0.2498,
+  "nmi_id": 0.0961
+ },
+ {
+  "subject": "IXI643",
+  "site": "HH",
+  "corr_id": 0.4109,
+  "nmi_id": 0.1122
+ },
+ {
+  "subject": "IXI644",
+  "site": "Guys",
+  "corr_id": 0.3165,
+  "nmi_id": 0.1328
+ },
+ {
+  "subject": "IXI646",
+  "site": "HH",
+  "corr_id": 0.4315,
+  "nmi_id": 0.1243
+ },
+ {
+  "subject": "IXI648",
+  "site": "Guys",
+  "corr_id": 0.1877,
+  "nmi_id": 0.108
+ },
+ {
+  "subject": "IXI651",
+  "site": "Guys",
+  "corr_id": 0.3215,
+  "nmi_id": 0.1021
+ },
+ {
+  "subject": "IXI652",
+  "site": "Guys",
+  "corr_id": 0.3838,
+  "nmi_id": 0.1463
+ },
+ {
+  "subject": "IXI653",
+  "site": "Guys",
+  "corr_id": 0.3474,
+  "nmi_id": 0.1428
+ },
+ {
+  "subject": "IXI661",
+  "site": "HH",
+  "corr_id": 0.5072,
+  "nmi_id": 0.1531
+ }
+]

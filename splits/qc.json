@@ -1,0 +1,42 @@
+{
+ "IXI002": {
+  "site": "Guys",
+  "nmi_t2": 0.1338,
+  "nmi_pd": 0.1456,
+  "corr_t2": 0.3869,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI012": {
+  "site": "HH",
+  "nmi_t2": 0.1128,
+  "nmi_pd": 0.1337,
+  "corr_t2": 0.4504,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI013": {
+  "site": "HH",
+  "nmi_t2": 0.1064,
+  "nmi_pd": 0.1269,
+  "corr_t2": 0.3915,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI016": {
+  "site": "Guys",
+  "nmi_t2": 0.104,
+  "nmi_pd": 0.1028,
+  "corr_t2": 0.0984,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI035": {
+  "site": "IOP",
+  "nmi_t2": 0.1403,
+  "nmi_pd": 0.1453,
+  "corr_t2": 0.5785,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ }
+}

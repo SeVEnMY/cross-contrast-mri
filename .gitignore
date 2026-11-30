@@ -1,0 +1,24 @@
+# Data (IXI is CC BY-SA 3.0 and far too large for git — download separately)
+data/
+*.tar
+*.nii
+*.nii.gz
+*.npz
+
+# Environments and caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Training outputs
+checkpoints/
+runs/
+wandb/
+*.log
+*.ckpt
+*.pt
+*.pth
+
+# OS
+.DS_Store

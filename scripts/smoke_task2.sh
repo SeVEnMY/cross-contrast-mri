@@ -3,14 +3,16 @@
 # run that owns the GPU. Run from a clone that is separate from the live
 # /workspace/work tree (see TRAINING.md "Task 2"):
 #
-#   cd /workspace && { [ -d task2 ] || git clone -q -b claude/task2 \
-#     "$(git -C work remote get-url origin)" task2; } && \
-#     git -C task2 pull -q && bash task2/scripts/smoke_task2.sh
+#   bash /workspace/task2/scripts/smoke_task2.sh
+#
+# (the pod has no git checkout or GitHub credentials: copy the branch's
+# files to /workspace/task2 first, verifying them against the commit)
 #
 # Steps: corruption self-test on a real slice, dataloader throughput,
 # a few CPU training steps in each mode (blind / oracle / inferred) with
 # validation + checkpoint round-trip, the severity-grid evaluation, then
-# the logs/metrics/images are pushed to the branch results/task2-smoke.
+# the logs/metrics/images are collected under runs/task2_smoke/artifacts
+# (and pushed to the branch results/task2-smoke if this is a git clone).
 set -u
 cd "$(dirname "$0")/.."
 PY=${PY:-/workspace/venv-train/bin/python}
@@ -55,8 +57,27 @@ step eval_inferred $PY eval_task2.py --run smoke_task2_inferred \
 
 echo; echo "SMOKE RESULT: ${FAILED:+FAILED:$FAILED}${FAILED:-ALL STEPS PASSED}"
 
-# ---- publish to the results branch (fresh orphan commit, force-pushed) ----
-URL=$(git remote get-url origin)
+# ---- collect artifacts; publish to the results branch when the clone can ----
+ART="$OUT/artifacts"
+rm -rf "$ART"; mkdir -p "$ART"
+cp "$OUT/smoke.log" "$OUT"/*.png "$ART/" 2>/dev/null || true
+for mode in blind oracle inferred; do
+  d="runs/smoke_task2_$mode"
+  [ -d "$d" ] || continue
+  mkdir -p "$ART/$mode"
+  cp "$d"/train.log "$d"/metrics.jsonl "$d"/*.json "$d"/samples/*.png \
+    "$ART/$mode/" 2>/dev/null || true
+done
+tar -czf "$OUT/task2_smoke_artifacts.tgz" -C "$OUT" artifacts
+echo "ARTIFACTS: $PWD/$OUT/artifacts (also $OUT/task2_smoke_artifacts.tgz)"
+
+# The pod normally has no git checkout / GitHub credentials (the tree is a
+# file copy), in which case the artifacts above are relayed by hand.
+URL=$(git remote get-url origin 2>/dev/null || true)
+if [ -z "$URL" ]; then
+  echo "PUBLISH SKIPPED: not a git clone - relay $OUT/artifacts to the branch results/task2-smoke"
+  exit 0
+fi
 TMP=$(mktemp -d)
 (
   set -e
@@ -65,20 +86,12 @@ TMP=$(mktemp -d)
   git checkout -q --orphan results/task2-smoke
   git rm -rqf .
   cd - >/dev/null
-  mkdir -p "$TMP/r/task2_smoke"
-  cp "$OUT/smoke.log" "$OUT"/*.png "$TMP/r/task2_smoke/" 2>/dev/null || true
-  for mode in blind oracle inferred; do
-    d="runs/smoke_task2_$mode"
-    [ -d "$d" ] || continue
-    mkdir -p "$TMP/r/task2_smoke/$mode"
-    cp "$d"/train.log "$d"/metrics.jsonl "$d"/*.json "$d"/samples/*.png \
-      "$TMP/r/task2_smoke/$mode/" 2>/dev/null || true
-  done
+  cp -r "$ART" "$TMP/r/task2_smoke"
   cd "$TMP/r"
   git add -A -f .
   git -c user.name="pod-smoke" -c user.email="pod-smoke@users.noreply.github.com" \
     commit -q -m "Task 2 smoke results $(date -u +%Y-%m-%dT%H:%MZ)"
   git push -q -f origin results/task2-smoke
 ) && echo "PUBLISHED to branch results/task2-smoke" \
-  || echo "PUBLISH FAILED - paste the lines above starting at 'SMOKE RESULT' back to Claude"
+  || echo "PUBLISH FAILED: relay $OUT/artifacts to the branch results/task2-smoke"
 rm -rf "$TMP"

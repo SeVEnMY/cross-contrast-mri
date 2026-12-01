@@ -42,6 +42,10 @@ SPLIT_FILES = {"val": "val.txt", "test": "test.txt",
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--run", required=True, help="run name under runs/")
+    p.add_argument("--runs-dir", default=str(ROOT / "runs"),
+                   help="where the run folder lives (e.g. the Task 1 tree)")
+    p.add_argument("--data-root", default=str(ROOT),
+                   help="root that the checkpoint's data paths are relative to")
     p.add_argument("--ckpt", default="best.pt")
     p.add_argument("--split", default="val", choices=list(SPLIT_FILES))
     p.add_argument("--limit-subjects", type=int, default=None)
@@ -58,7 +62,7 @@ def main():
     p.add_argument("--device", default="cuda", choices=["cuda", "cpu"])
     args = p.parse_args()
 
-    run_dir = ROOT / "runs" / args.run
+    run_dir = Path(args.runs_dir) / args.run
     ckpt = torch.load(run_dir / args.ckpt, map_location=args.device)
     cfg = ckpt["config"]
     model = load_checkpoint_model(ckpt).to(args.device).eval()
@@ -67,7 +71,7 @@ def main():
         ROOT / cfg["data"]["splits_dir"] / SPLIT_FILES[args.split])
     if args.limit_subjects:
         subjects = subjects[:args.limit_subjects]
-    slices_dir = ROOT / cfg["data"]["slices_dir"]
+    slices_dir = Path(args.data_root) / cfg["data"]["slices_dir"]
     store = _SliceStore(slices_dir, subjects)
     lp_store = _SliceStore(slices_dir, subjects[:args.lpips_subjects]) \
         if args.lpips_subjects else None

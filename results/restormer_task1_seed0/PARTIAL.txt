@@ -1,0 +1,8 @@
+PARTIAL RECORD — restormer_task1_seed0 was still training when this snapshot was taken.
+
+Snapshot time: 2026-12-01 16:14 UTC (pod clock), copied read-only from the RunPod pod.
+Progress at snapshot: 2 of 20 epochs recorded in metrics.jsonl (epochs 0–1).
+Best so far (epoch 1): PSNR 29.3010 / SSIM 0.7377 / LPIPS 0.0930 (val, z-score protocol — see ../RESULTS.md).
+
+train.log and metrics.jsonl in this folder are mid-run snapshots, not final records.
+A final sync will replace them once the run completes.

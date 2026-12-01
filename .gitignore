@@ -20,5 +20,8 @@ wandb/
 *.pt
 *.pth
 
+# Exception: run records synced from the pod (metrics + logs only, no weights)
+!results/**/*.log
+
 # OS
 .DS_Store

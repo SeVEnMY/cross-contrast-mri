@@ -129,6 +129,40 @@ from corruptions import (ARTIFACTS, LEVELS, corrupt,  # noqa: E402
                          reliability_from_severity)
 
 EVAL_SEED = 20261201  # fixes every evaluation corruption draw
+MASK_PROTOCOLS = ("head", "head_fov")
+
+
+def support_box(slice_z):
+    """Bounding box of a slice's foreground: its imaged extent in-plane."""
+    fg = brain_mask(slice_z)
+    box = np.zeros_like(fg)
+    rows, cols = np.where(fg.any(1))[0], np.where(fg.any(0))[0]
+    if len(rows):
+        box[rows[0]:rows[-1] + 1, cols[0]:cols[-1] + 1] = True
+    return box
+
+
+def metric_mask(stack, target, protocol="head_fov"):
+    """Metric mask for one (3, H, W) clean contrast stack.
+
+    - ``head``      the Task 1 protocol: target foreground (brain_mask). It
+                    is a head-foreground mask (scalp, face, neck included),
+                    and for a T1 target ~20% of it lies where T2/PD were
+                    never imaged (their slab is smaller than T1's), i.e.
+                    where no source signal exists.
+    - ``head_fov``  target foreground restricted to the field of view
+                    common to all three contrasts (intersection of the
+                    per-contrast foreground bounding boxes). Still
+                    head-foreground, not skull-stripped.
+    """
+    mask = brain_mask(stack[target])
+    if protocol == "head":
+        return mask
+    if protocol != "head_fov":
+        raise ValueError(protocol)
+    for c in range(3):
+        mask = mask & support_box(stack[c])
+    return mask
 
 
 class Task2TrainDataset(Dataset):
@@ -202,7 +236,10 @@ class Task2EvalDataset(Dataset):
     """
 
     def __init__(self, slices_dir=None, subjects=None, condition="clean",
-                 action="keep", store=None, limit_items=None):
+                 action="keep", store=None, limit_items=None,
+                 mask_protocol="head_fov"):
+        assert mask_protocol in MASK_PROTOCOLS, mask_protocol
+        self.mask_protocol = mask_protocol
         self.store = store if store is not None \
             else _SliceStore(slices_dir, subjects)
         self.condition = condition
@@ -222,7 +259,7 @@ class Task2EvalDataset(Dataset):
         src = [c for c in range(3) if c != target]
         x = np.ascontiguousarray(stack[src])
         y = np.ascontiguousarray(stack[target:target + 1])
-        mask = brain_mask(stack[target])
+        mask = metric_mask(stack, target, self.mask_protocol)
         r = np.ones(2, dtype=np.float32)
         pick = np.random.default_rng([EVAL_SEED, i, target])
         k = int(pick.integers(0, 2))

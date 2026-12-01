@@ -25,6 +25,7 @@ train:
   num_workers: 4
 val:
   batch_size: 32
+  mask: head_fov        # metric mask: target foreground within the FOV common to all contrasts
   lpips_subjects: 12    # LPIPS ('mixed' condition) on a fixed 12-subject val subset
 loss:
   ssim_weight: 1.0      # loss = L1 + 1.0 * (1 - SSIM), full image, z-score space

@@ -29,7 +29,7 @@ import torch
 from torch.utils.data import DataLoader
 
 from corruptions import ARTIFACTS, LEVELS
-from data import Task2EvalDataset, _SliceStore, read_split
+from data import MASK_PROTOCOLS, Task2EvalDataset, _SliceStore, read_split
 from metrics import LPIPSScorer
 from reliability import Task1Adapter, load_checkpoint_model
 from train_task2 import evaluate
@@ -50,6 +50,11 @@ def main():
     p.add_argument("--num-workers", type=int, default=4)
     p.add_argument("--lpips-subjects", type=int, default=0,
                    help="also report LPIPS on the first N subjects (0 = off)")
+    p.add_argument("--mask", default="head_fov", choices=list(MASK_PROTOCOLS),
+                   help="metric mask protocol (data.metric_mask)")
+    p.add_argument("--only-clean", action="store_true",
+                   help="clean inputs only, e.g. to re-score a Task 1 "
+                        "baseline under another mask protocol")
     p.add_argument("--device", default="cuda", choices=["cuda", "cpu"])
     args = p.parse_args()
 
@@ -67,19 +72,22 @@ def main():
     lp_store = _SliceStore(slices_dir, subjects[:args.lpips_subjects]) \
         if args.lpips_subjects else None
     scorer = LPIPSScorer(args.device) if lp_store else None
-    print(f"eval {args.run} ({args.ckpt}, epoch {ckpt['epoch']}, "
-          f"mode {model.mode}) on {args.split}: {len(subjects)} subjects")
+    print(f"eval {args.run} ({args.ckpt}, epoch {ckpt['epoch']}, mode "
+          f"{model.mode}) on {args.split}: {len(subjects)} subjects, "
+          f"mask {args.mask}")
 
     conditions = [("clean", "clean", "keep")]
-    if not is_task1:
+    if args.only_clean:
+        pass
+    elif not is_task1:
         conditions.append(("drop", (ARTIFACTS[0], 1.0), "drop"))
-    for art in ARTIFACTS:
+    for art in ARTIFACTS if not args.only_clean else ():
         for name, sev in LEVELS:
             conditions.append((f"{art}/{name}/keep", (art, sev), "keep"))
 
     def loader(st, cond, action, limit=None):
         ds = Task2EvalDataset(store=st, condition=cond, action=action,
-                              limit_items=limit)
+                              limit_items=limit, mask_protocol=args.mask)
         return DataLoader(ds, batch_size=args.batch_size, shuffle=False,
                           num_workers=args.num_workers)
 
@@ -90,26 +98,30 @@ def main():
             scorer, loader(lp_store, cond, action) if lp_store else None)
         r = results[key]
         print(f"  {key:24s} psnr {r['psnr_avg']:.3f} ssim {r['ssim_avg']:.4f}"
+              + "".join(f" {c} {r[f'psnr_{c}']:.2f}" for c in ("t1", "t2", "pd")
+                        if f"psnr_{c}" in r)
               + (f" lpips {r['lpips_avg']:.4f}" if "lpips_avg" in r else "")
               + (f" r_mae {r['r_mae']:.4f}" if "r_mae" in r else "")
               + f"  [{time.time()-t0:.0f}s]", flush=True)
 
     out = {"run": args.run, "ckpt": args.ckpt, "epoch": ckpt["epoch"],
-           "mode": model.mode, "split": args.split,
+           "mode": model.mode, "split": args.split, "mask": args.mask,
            "n_subjects": len(subjects), "levels": dict(LEVELS),
            "results": results}
-    out_path = run_dir / f"eval_task2_{args.split}.json"
+    out_path = run_dir / (f"eval_task2_{args.split}_{args.mask}"
+                          + ("_clean" if args.only_clean else "") + ".json")
     out_path.write_text(json.dumps(out, indent=1))
 
-    print("\nPSNR (avg over targets):  clean "
-          f"{results['clean']['psnr_avg']:.2f}"
-          + (f"   drop {results['drop']['psnr_avg']:.2f}"
-             if "drop" in results else ""))
-    print(f"  {'artifact':9s} " + " ".join(f"{n:>9s}" for n, _ in LEVELS))
-    for art in ARTIFACTS:
-        print(f"  {art:9s} " + " ".join(
-            f"{results[f'{art}/{n}/keep']['psnr_avg']:9.2f}"
-            for n, _ in LEVELS))
+    if not args.only_clean:
+        print("\nPSNR (avg over targets):  clean "
+              f"{results['clean']['psnr_avg']:.2f}"
+              + (f"   drop {results['drop']['psnr_avg']:.2f}"
+                 if "drop" in results else ""))
+        print(f"  {'artifact':9s} " + " ".join(f"{n:>9s}" for n, _ in LEVELS))
+        for art in ARTIFACTS:
+            print(f"  {art:9s} " + " ".join(
+                f"{results[f'{art}/{n}/keep']['psnr_avg']:9.2f}"
+                for n, _ in LEVELS))
     print(f"-> {out_path}")
 
 

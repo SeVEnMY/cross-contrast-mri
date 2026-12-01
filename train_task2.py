@@ -9,7 +9,8 @@ loss = L1 + (1 - SSIM) in z-score space), plus:
 - ``inferred`` adds ``loss.reliability_weight * L1(r_hat, r_true)``;
 - per-epoch validation on two fixed conditions over the full val split:
   ``clean`` and ``mixed`` (a fixed pseudo-random artifact x level per
-  item). ``best.pt`` = best ``mixed_psnr_avg``. The full severity grid and
+  item), metrics inside the ``val.mask`` protocol mask (default
+  ``head_fov``, see data.metric_mask). ``best.pt`` = best ``mixed_psnr_avg``. The full severity grid and
   the keep-vs-drop comparison are run afterwards by eval_task2.py.
 
 train.py is left untouched so Task 1 runs stay reproducible.
@@ -40,6 +41,7 @@ from metrics import LPIPSScorer, masked_psnr, masked_ssim, ssim_loss
 from reliability import build_task2_model
 
 ROOT = Path(__file__).parent
+MIN_MASK_PIXELS = 100
 
 
 def parse_args():
@@ -80,7 +82,7 @@ def evaluate(model, loader, device, lpips_scorer=None, lpips_loader=None):
     was_training = model.training
     model.eval()
     agg = {}  # target -> [psnr_sum, ssim_sum, n]
-    r_err, r_n = 0.0, 0
+    r_err, r_n, n_skipped = 0.0, 0, 0
     for x, y, target, mask, r in loader:
         x, y, mask = x.to(device), y.to(device), mask.to(device)
         target, r = target.to(device), r.to(device)
@@ -91,8 +93,11 @@ def evaluate(model, loader, device, lpips_scorer=None, lpips_loader=None):
         if r_hat is not None:
             r_err += (r_hat.float() - r).abs().sum().item()
             r_n += r.numel()
+        # a (near-)empty mask has no defined PSNR; leave such items out
+        valid = mask.flatten(1).sum(1) >= MIN_MASK_PIXELS
+        n_skipped += int((~valid).sum())
         for t in range(3):
-            sel = target == t
+            sel = (target == t) & valid
             if sel.any():
                 a = agg.setdefault(t, [0.0, 0.0, 0])
                 a[0] += ps[sel].sum().item()
@@ -111,6 +116,7 @@ def evaluate(model, loader, device, lpips_scorer=None, lpips_loader=None):
     out["psnr_avg"] = tot_p / max(1, tot_n)
     out["ssim_avg"] = tot_s / max(1, tot_n)
     out["n_items"] = tot_n
+    out["n_skipped_small_mask"] = n_skipped
     if r_n:
         out["r_mae"] = r_err / r_n
     if lpips_scorer is not None and lpips_loader is not None:
@@ -188,8 +194,10 @@ def main():
         slices_dir, train_subjects, seed=seed, p_clean=t2["p_clean"],
         p_drop=t2["p_drop"], min_severity=t2["min_severity"])
     val_store = _SliceStore(slices_dir, val_subjects)
+    mask_protocol = cfg["val"].get("mask", "head_fov")
     val_sets = {c: Task2EvalDataset(store=val_store, condition=c,
-                                    limit_items=args.limit_val_items)
+                                    limit_items=args.limit_val_items,
+                                    mask_protocol=mask_protocol)
                 for c in ("clean", "mixed")}
     log.log(f"dataset loaded in {time.time()-t0:.0f}s: {len(train_ds)} "
             f"train slices, {len(val_sets['clean'])} val items/condition")
@@ -202,7 +210,8 @@ def main():
     if not args.no_lpips:
         lpips_store = _SliceStore(
             slices_dir, val_subjects[:cfg["val"]["lpips_subjects"]])
-        lpips_ds = Task2EvalDataset(store=lpips_store, condition="mixed")
+        lpips_ds = Task2EvalDataset(store=lpips_store, condition="mixed",
+                                    mask_protocol=mask_protocol)
         lpips_loader = eval_loader(lpips_ds)
         lpips_scorer = LPIPSScorer(device)
         log.log(f"LPIPS (mixed) on {len(lpips_store.subjects)} val subjects "
@@ -304,7 +313,7 @@ def main():
         metrics_f.write(json.dumps(rec) + "\n")
         log.log(f"epoch {epoch} done: " + " ".join(
             f"{k} {v:.4f}" for k, v in val.items()
-            if not k.endswith("n_items")))
+            if "n_items" not in k and "n_skipped" not in k))
         save_grid(model, val_sets["mixed"], device,
                   run_dir / "samples" / f"epoch_{epoch:03d}.png")
         ckpt = {"model": model.state_dict(), "optimizer": opt.state_dict(),

@@ -203,9 +203,29 @@ Things that differ from Task 1 and must be stated in the paper:
 - **Severity scale** (strength at severity 1; levels mild / moderate /
   severe = 1/3, 2/3, 1): Rician sigma = 20% of mean brain signal; bias
   peak log-gain 0.6 (gain 0.55–1.82); ghosting attenuates every n-th line
-  (n in 4–10) by 80%; motion up to 8° / 8 px with 90% of k-space lines
-  acquired while displaced. For motion, severity scales both amplitude
-  and the displaced share of k-space — amplitude alone saturates.
+  (n in 4–10) by 80%; motion up to 8° / 8 px with 80% of k-space lines
+  acquired while displaced. Rician / bias / ghosting are linear in
+  severity by construction (measured mild/severe RMSE ratio 0.33–0.34 on
+  real slices). Motion is not: its severity scales both amplitude and the
+  displaced share of k-space (log-spaced band), and the nominal severity
+  is then **warped by a calibration table** (`corruptions.MOTION_WARP`,
+  fitted 2026-12-01 on 90 real val slices) so that the mean source-image
+  RMSE grows linearly in severity. Before the warp the three levels were
+  0.033 / 0.144 / 0.549 (linear band) — two flat levels and a cliff.
+  Verify with `scripts/calibrate_corruptions.py --split train`.
+- **Metric mask: `head_fov`, not Task 1's `head`.** Found 2026-12-01 from
+  the smoke sample grids and measured with `scripts/diag_fov.py` (U-Net
+  seed 0, 6 val subjects): the slices are **sagittal** (the "axial"
+  wording elsewhere in this repo is wrong); the Task 1 "brain mask" is a
+  head-foreground mask (scalp, face, neck); and T2/PD image a smaller slab
+  than T1, so for a T1 target 20.6% of the mask has no source signal
+  (PSNR 19.59 dB there vs 25.81 dB inside; 23.60 dB over the full mask).
+  T2/PD targets are unaffected (0.0% / 0.1%). Task 2 metrics are computed
+  inside the field of view common to all three contrasts
+  (`data.metric_mask`). **Open decision:** whether the Task 1 table is
+  re-scored under `head_fov` (no retraining:
+  `eval_task2.py --run <task1 run> --only-clean --mask head_fov`) and
+  whether a skull-stripped brain mask replaces both later.
 - **No re-normalization** after corruption: the corrupted slice keeps the
   clean volume's z-score parameters.
 - **Validation during training**: `clean` and `mixed` (a fixed

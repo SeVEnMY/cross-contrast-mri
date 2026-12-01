@@ -20,7 +20,8 @@ families at a scalar severity ``s`` in (0, 1]:
                copies of the slice (in-plane rotation + translation), the
                TorchIO ``RandomMotion`` idea restricted to in-plane motion.
                Severity scales the motion amplitude and the share of
-               k-space acquired while displaced.
+               k-space acquired while displaced, through a calibrated warp
+               that makes the image error linear in severity.
                This is a slice-FFT APPROXIMATION: through-plane motion and
                3D rotation are not modelled (a paper caveat).
 
@@ -51,13 +52,18 @@ GHOST_RESTORE = 0.02        # fraction of centre lines restored (TorchIO)
 MOTION_ROT_MAX_DEG = 8.0
 MOTION_TRANS_MAX_PX = 8.0
 MOTION_EVENTS_RANGE = (1, 3)  # number of movements during the "scan"
-MOTION_REF_MIN = 0.10       # share of central k-space lines unmoved at s=1
-MOTION_BAND = "linear"      # how the unmoved band shrinks with severity:
-#   "linear"     share = 1 - (1 - REF_MIN) * s
-#   "geometric"  share = REF_MIN ** s   (log-spaced; k-space energy is
-#                concentrated at the centre, so this spreads the image
-#                error far more evenly over severity on real brains)
-# Choose with scripts/calibrate_corruptions.py on real slices.
+MOTION_REF_MIN = 0.20       # share of central k-space lines unmoved at s=1
+MOTION_BAND = "geometric"   # unmoved band share = REF_MIN ** u ("linear":
+#                             1 - (1 - REF_MIN) * u). k-space energy sits at
+#                             the centre, so a log-spaced band is far less
+#                             convex in image error than a linear one.
+# Motion error is still super-linear in the internal severity u, unlike the
+# other three artifacts (linear by construction). The nominal severity s is
+# therefore warped to u so that the mean brain RMSE of the corrupted source
+# grows linearly in s. Knots: u at s = 0.0, 0.1, ..., 1.0, fitted on real
+# IXI slices (6 val subjects x 3 contrasts x 5 slices x 3 draws,
+# scripts/calibrate_corruptions.py, 2026-12-01). None = no warp (u = s).
+MOTION_WARP = (0.000, 0.210, 0.328, 0.431, 0.531, 0.623, 0.707, 0.784, 0.860, 0.930, 1.000)
 
 MASK_MARGIN = 0.3           # same margin as data.brain_mask
 
@@ -154,7 +160,15 @@ def motion_ref_share(severity):
     return 1.0 - (1.0 - MOTION_REF_MIN) * severity
 
 
+def motion_internal_severity(severity):
+    if MOTION_WARP is None:
+        return float(severity)
+    return float(np.interp(severity, np.linspace(0.0, 1.0, len(MOTION_WARP)),
+                           MOTION_WARP))
+
+
 def motion(m, severity, rng):
+    severity = motion_internal_severity(severity)
     axis = int(rng.integers(0, 2))
     n_events = int(rng.integers(MOTION_EVENTS_RANGE[0],
                                 MOTION_EVENTS_RANGE[1] + 1))

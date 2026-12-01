@@ -71,11 +71,21 @@ so early:
   showed the correlation rule would have excluded 161/576 subjects (28%) in
   a site-biased way (49% of Guys vs 3% HH, 0% IOP), poisoning the site
   splits; the NMI floor catches only catastrophic failures (projected
-  exclusions: 0); (iii) all three IXI tars are truncated at the tail (the
-  cause of the MD5 mismatches vs TorchIO references) — the last subject,
-  IXI662, is corrupt in all contrasts and quarantined; 4 further subjects
-  are T1-only in the dataset itself. Usable cohort: **576 subjects with all
-  three contrasts**.
+  exclusions: 0); (iii) the first local download of the IXI tars was
+  truncated at the tail (the cause of the initial MD5 mismatches vs the
+  TorchIO references), corrupting the last subject, IXI662, in all
+  contrasts. A re-download on the RunPod pod (2026-11-30) verified
+  byte-identical to the TorchIO reference MD5s (T1
+  34901a0593b41dd19c1a1f746eac2d58, T2 e3140d78730ecdd32ba92da48c0a9aaa,
+  PD 88ecd9d1fa33cb4a2278183b42ffd749), and IXI662 passes gzip CRC in all
+  three contrasts — it is recovered and included. The final preprocessing
+  run (RunPod RTX 5090 pod, 10 sharded workers, same code and package
+  versions as the validated local pipeline; an overlap subject, IXI002,
+  reproduced bitwise-identically) used these canonical archives. 4
+  further subjects are T1-only in the dataset itself. Usable cohort:
+  **577 subjects with all three contrasts**; final run kept 577, excluded
+  0 (final T1–T2 NMI min/median 0.0487/0.1307); splits 403 train / 58 val
+  / 116 test, held-out IOP 73.
 - **Split by subject, never by slice** (slice-level splits leak anatomy and
   inflate every published number — our rigor hook): 70/10/20 train/val/test,
   stratified by site. One extra test condition: **held-out site** (train on

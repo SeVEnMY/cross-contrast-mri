@@ -1,9 +1,457 @@
 {
- "IXI002": {
+ "IXI022": {
   "site": "Guys",
-  "nmi_t2": 0.1338,
-  "nmi_pd": 0.1456,
-  "corr_t2": 0.3869,
+  "nmi_t2": 0.0835,
+  "nmi_pd": 0.0998,
+  "corr_t2": 0.0397,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI033": {
+  "site": "HH",
+  "nmi_t2": 0.0898,
+  "nmi_pd": 0.1292,
+  "corr_t2": 0.4087,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI043": {
+  "site": "Guys",
+  "nmi_t2": 0.1624,
+  "nmi_pd": 0.1734,
+  "corr_t2": 0.4056,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI054": {
+  "site": "Guys",
+  "nmi_t2": 0.1661,
+  "nmi_pd": 0.1797,
+  "corr_t2": 0.4147,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI064": {
+  "site": "Guys",
+  "nmi_t2": 0.1266,
+  "nmi_pd": 0.1328,
+  "corr_t2": 0.382,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI074": {
+  "site": "Guys",
+  "nmi_t2": 0.1837,
+  "nmi_pd": 0.1939,
+  "corr_t2": 0.4491,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI085": {
+  "site": "Guys",
+  "nmi_t2": 0.1293,
+  "nmi_pd": 0.1291,
+  "corr_t2": 0.1831,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI095": {
+  "site": "HH",
+  "nmi_t2": 0.1265,
+  "nmi_pd": 0.1559,
+  "corr_t2": 0.4701,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI105": {
+  "site": "HH",
+  "nmi_t2": 0.1294,
+  "nmi_pd": 0.1629,
+  "corr_t2": 0.4742,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI115": {
+  "site": "Guys",
+  "nmi_t2": 0.0991,
+  "nmi_pd": 0.1084,
+  "corr_t2": 0.126,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI128": {
+  "site": "HH",
+  "nmi_t2": 0.1455,
+  "nmi_pd": 0.1636,
+  "corr_t2": 0.5032,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI139": {
+  "site": "Guys",
+  "nmi_t2": 0.146,
+  "nmi_pd": 0.1509,
+  "corr_t2": 0.3896,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI151": {
+  "site": "Guys",
+  "nmi_t2": 0.1164,
+  "nmi_pd": 0.122,
+  "corr_t2": 0.3469,
+  "t2_source": "identity",
+  "pd_source": "registered"
+ },
+ "IXI163": {
+  "site": "HH",
+  "nmi_t2": 0.1127,
+  "nmi_pd": 0.1431,
+  "corr_t2": 0.4202,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI174": {
+  "site": "HH",
+  "nmi_t2": 0.1155,
+  "nmi_pd": 0.1278,
+  "corr_t2": 0.4308,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI185": {
+  "site": "Guys",
+  "nmi_t2": 0.1337,
+  "nmi_pd": 0.13,
+  "corr_t2": 0.1836,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI197": {
+  "site": "Guys",
+  "nmi_t2": 0.1542,
+  "nmi_pd": 0.162,
+  "corr_t2": 0.4214,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI208": {
+  "site": "Guys",
+  "nmi_t2": 0.0865,
+  "nmi_pd": 0.0959,
+  "corr_t2": 0.1853,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI219": {
+  "site": "Guys",
+  "nmi_t2": 0.122,
+  "nmi_pd": 0.13,
+  "corr_t2": 0.2853,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI230": {
+  "site": "IOP",
+  "nmi_t2": 0.2105,
+  "nmi_pd": 0.2292,
+  "corr_t2": 0.6622,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI241": {
+  "site": "Guys",
+  "nmi_t2": 0.114,
+  "nmi_pd": 0.1255,
+  "corr_t2": 0.2848,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI253": {
+  "site": "HH",
+  "nmi_t2": 0.1299,
+  "nmi_pd": 0.1567,
+  "corr_t2": 0.5267,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI263": {
+  "site": "HH",
+  "nmi_t2": 0.1016,
+  "nmi_pd": 0.1293,
+  "corr_t2": 0.3894,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI276": {
+  "site": "HH",
+  "nmi_t2": 0.1287,
+  "nmi_pd": 0.1467,
+  "corr_t2": 0.4547,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI288": {
+  "site": "Guys",
+  "nmi_t2": 0.1098,
+  "nmi_pd": 0.1092,
+  "corr_t2": 0.1942,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI298": {
+  "site": "Guys",
+  "nmi_t2": 0.1606,
+  "nmi_pd": 0.1739,
+  "corr_t2": 0.3577,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI310": {
+  "site": "IOP",
+  "nmi_t2": 0.1946,
+  "nmi_pd": 0.2143,
+  "corr_t2": 0.6264,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI320": {
+  "site": "Guys",
+  "nmi_t2": 0.1785,
+  "nmi_pd": 0.1862,
+  "corr_t2": 0.4717,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI331": {
+  "site": "IOP",
+  "nmi_t2": 0.1622,
+  "nmi_pd": 0.192,
+  "corr_t2": 0.6498,
+  "t2_source": "identity",
+  "pd_source": "registered"
+ },
+ "IXI342": {
+  "site": "Guys",
+  "nmi_t2": 0.1102,
+  "nmi_pd": 0.1155,
+  "corr_t2": 0.1471,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI357": {
+  "site": "HH",
+  "nmi_t2": 0.1413,
+  "nmi_pd": 0.1592,
+  "corr_t2": 0.4841,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI368": {
+  "site": "Guys",
+  "nmi_t2": 0.1708,
+  "nmi_pd": 0.1845,
+  "corr_t2": 0.4816,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI379": {
+  "site": "Guys",
+  "nmi_t2": 0.1509,
+  "nmi_pd": 0.1588,
+  "corr_t2": 0.356,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI389": {
+  "site": "Guys",
+  "nmi_t2": 0.1091,
+  "nmi_pd": 0.1241,
+  "corr_t2": 0.286,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI399": {
+  "site": "Guys",
+  "nmi_t2": 0.1832,
+  "nmi_pd": 0.19,
+  "corr_t2": 0.4432,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI409": {
+  "site": "Guys",
+  "nmi_t2": 0.1421,
+  "nmi_pd": 0.1484,
+  "corr_t2": 0.3499,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI419": {
+  "site": "Guys",
+  "nmi_t2": 0.1674,
+  "nmi_pd": 0.1671,
+  "corr_t2": 0.4079,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI430": {
+  "site": "IOP",
+  "nmi_t2": 0.1435,
+  "nmi_pd": 0.1484,
+  "corr_t2": 0.4867,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI440": {
+  "site": "HH",
+  "nmi_t2": 0.0954,
+  "nmi_pd": 0.12,
+  "corr_t2": 0.3884,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI450": {
+  "site": "Guys",
+  "nmi_t2": 0.1308,
+  "nmi_pd": 0.1218,
+  "corr_t2": 0.2347,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI460": {
+  "site": "Guys",
+  "nmi_t2": 0.1444,
+  "nmi_pd": 0.1579,
+  "corr_t2": 0.3572,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI473": {
+  "site": "IOP",
+  "nmi_t2": 0.1933,
+  "nmi_pd": 0.2024,
+  "corr_t2": 0.5664,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI483": {
+  "site": "HH",
+  "nmi_t2": 0.1117,
+  "nmi_pd": 0.1315,
+  "corr_t2": 0.3648,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI493": {
+  "site": "Guys",
+  "nmi_t2": 0.1233,
+  "nmi_pd": 0.1274,
+  "corr_t2": 0.2387,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI504": {
+  "site": "Guys",
+  "nmi_t2": 0.0925,
+  "nmi_pd": 0.0925,
+  "corr_t2": 0.1521,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI517": {
+  "site": "IOP",
+  "nmi_t2": 0.1213,
+  "nmi_pd": 0.1311,
+  "corr_t2": 0.5036,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI528": {
+  "site": "Guys",
+  "nmi_t2": 0.1024,
+  "nmi_pd": 0.1172,
+  "corr_t2": 0.2594,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI541": {
+  "site": "IOP",
+  "nmi_t2": 0.207,
+  "nmi_pd": 0.2173,
+  "corr_t2": 0.6742,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI552": {
+  "site": "Guys",
+  "nmi_t2": 0.1801,
+  "nmi_pd": 0.1848,
+  "corr_t2": 0.4164,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI563": {
+  "site": "IOP",
+  "nmi_t2": 0.1842,
+  "nmi_pd": 0.1956,
+  "corr_t2": 0.6103,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI575": {
+  "site": "HH",
+  "nmi_t2": 0.1037,
+  "nmi_pd": 0.1266,
+  "corr_t2": 0.4594,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI588": {
+  "site": "IOP",
+  "nmi_t2": 0.1413,
+  "nmi_pd": 0.1533,
+  "corr_t2": 0.5751,
+  "t2_source": "identity",
+  "pd_source": "registered"
+ },
+ "IXI599": {
+  "site": "HH",
+  "nmi_t2": 0.0905,
+  "nmi_pd": 0.1095,
+  "corr_t2": 0.3843,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI611": {
+  "site": "HH",
+  "nmi_t2": 0.1312,
+  "nmi_pd": 0.1541,
+  "corr_t2": 0.4904,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI623": {
+  "site": "Guys",
+  "nmi_t2": 0.1117,
+  "nmi_pd": 0.1265,
+  "corr_t2": 0.3136,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI635": {
+  "site": "HH",
+  "nmi_t2": 0.1381,
+  "nmi_pd": 0.1536,
+  "corr_t2": 0.5202,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI646": {
+  "site": "HH",
+  "nmi_t2": 0.1251,
+  "nmi_pd": 0.1452,
+  "corr_t2": 0.431,
   "t2_source": "identity",
   "pd_source": "identity"
  },
@@ -15,11 +463,1843 @@
   "t2_source": "identity",
   "pd_source": "identity"
  },
- "IXI013": {
+ "IXI023": {
+  "site": "Guys",
+  "nmi_t2": 0.1211,
+  "nmi_pd": 0.1348,
+  "corr_t2": 0.2145,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI034": {
+  "site": "HH",
+  "nmi_t2": 0.1531,
+  "nmi_pd": 0.1779,
+  "corr_t2": 0.5094,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI044": {
+  "site": "Guys",
+  "nmi_t2": 0.1039,
+  "nmi_pd": 0.1127,
+  "corr_t2": 0.1597,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI055": {
+  "site": "Guys",
+  "nmi_t2": 0.157,
+  "nmi_pd": 0.1583,
+  "corr_t2": 0.3466,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI065": {
+  "site": "Guys",
+  "nmi_t2": 0.1606,
+  "nmi_pd": 0.1652,
+  "corr_t2": 0.3579,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI075": {
+  "site": "Guys",
+  "nmi_t2": 0.137,
+  "nmi_pd": 0.146,
+  "corr_t2": 0.3627,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI086": {
+  "site": "Guys",
+  "nmi_t2": 0.0719,
+  "nmi_pd": 0.0907,
+  "corr_t2": 0.2186,
+  "t2_source": "identity",
+  "pd_source": "registered"
+ },
+ "IXI096": {
+  "site": "HH",
+  "nmi_t2": 0.0875,
+  "nmi_pd": 0.1208,
+  "corr_t2": 0.315,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI106": {
+  "site": "Guys",
+  "nmi_t2": 0.1351,
+  "nmi_pd": 0.138,
+  "corr_t2": 0.2239,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI117": {
+  "site": "Guys",
+  "nmi_t2": 0.0777,
+  "nmi_pd": 0.0944,
+  "corr_t2": 0.2535,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI129": {
+  "site": "Guys",
+  "nmi_t2": 0.0983,
+  "nmi_pd": 0.0873,
+  "corr_t2": 0.3254,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI140": {
+  "site": "Guys",
+  "nmi_t2": 0.1488,
+  "nmi_pd": 0.1592,
+  "corr_t2": 0.4173,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI153": {
+  "site": "Guys",
+  "nmi_t2": 0.1301,
+  "nmi_pd": 0.1377,
+  "corr_t2": 0.3389,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI164": {
+  "site": "Guys",
+  "nmi_t2": 0.137,
+  "nmi_pd": 0.1377,
+  "corr_t2": 0.2513,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI175": {
+  "site": "HH",
+  "nmi_t2": 0.0936,
+  "nmi_pd": 0.1185,
+  "corr_t2": 0.3372,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI186": {
+  "site": "Guys",
+  "nmi_t2": 0.1454,
+  "nmi_pd": 0.154,
+  "corr_t2": 0.2949,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI198": {
+  "site": "Guys",
+  "nmi_t2": 0.0984,
+  "nmi_pd": 0.1026,
+  "corr_t2": 0.1481,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI209": {
+  "site": "Guys",
+  "nmi_t2": 0.0726,
+  "nmi_pd": 0.0856,
+  "corr_t2": 0.3,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI221": {
+  "site": "HH",
+  "nmi_t2": 0.0744,
+  "nmi_pd": 0.101,
+  "corr_t2": 0.255,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI231": {
+  "site": "IOP",
+  "nmi_t2": 0.1864,
+  "nmi_pd": 0.1806,
+  "corr_t2": 0.5789,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI242": {
+  "site": "HH",
+  "nmi_t2": 0.1404,
+  "nmi_pd": 0.1616,
+  "corr_t2": 0.4763,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI254": {
+  "site": "HH",
+  "nmi_t2": 0.1497,
+  "nmi_pd": 0.1741,
+  "corr_t2": 0.5241,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI264": {
+  "site": "Guys",
+  "nmi_t2": 0.1404,
+  "nmi_pd": 0.16,
+  "corr_t2": 0.5148,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI277": {
+  "site": "HH",
+  "nmi_t2": 0.1131,
+  "nmi_pd": 0.1257,
+  "corr_t2": 0.4501,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI289": {
+  "site": "Guys",
+  "nmi_t2": 0.0787,
+  "nmi_pd": 0.0765,
+  "corr_t2": 0.0658,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI299": {
+  "site": "Guys",
+  "nmi_t2": 0.1234,
+  "nmi_pd": 0.1234,
+  "corr_t2": 0.263,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI311": {
+  "site": "Guys",
+  "nmi_t2": 0.1443,
+  "nmi_pd": 0.1445,
+  "corr_t2": 0.2626,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI321": {
+  "site": "Guys",
+  "nmi_t2": 0.0901,
+  "nmi_pd": 0.1318,
+  "corr_t2": 0.2868,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI332": {
+  "site": "IOP",
+  "nmi_t2": 0.2,
+  "nmi_pd": 0.2187,
+  "corr_t2": 0.6278,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI344": {
+  "site": "Guys",
+  "nmi_t2": 0.1191,
+  "nmi_pd": 0.126,
+  "corr_t2": 0.2503,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI358": {
+  "site": "Guys",
+  "nmi_t2": 0.1186,
+  "nmi_pd": 0.1271,
+  "corr_t2": 0.2398,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI369": {
+  "site": "Guys",
+  "nmi_t2": 0.1385,
+  "nmi_pd": 0.1501,
+  "corr_t2": 0.3786,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI380": {
+  "site": "Guys",
+  "nmi_t2": 0.1435,
+  "nmi_pd": 0.1513,
+  "corr_t2": 0.3464,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI390": {
+  "site": "Guys",
+  "nmi_t2": 0.1448,
+  "nmi_pd": 0.1552,
+  "corr_t2": 0.3482,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI400": {
+  "site": "Guys",
+  "nmi_t2": 0.1265,
+  "nmi_pd": 0.1349,
+  "corr_t2": 0.3335,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI410": {
+  "site": "Guys",
+  "nmi_t2": 0.1493,
+  "nmi_pd": 0.1582,
+  "corr_t2": 0.4021,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI420": {
+  "site": "Guys",
+  "nmi_t2": 0.1659,
+  "nmi_pd": 0.16,
+  "corr_t2": 0.3541,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI431": {
+  "site": "Guys",
+  "nmi_t2": 0.2065,
+  "nmi_pd": 0.2176,
+  "corr_t2": 0.4849,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI441": {
+  "site": "HH",
+  "nmi_t2": 0.1386,
+  "nmi_pd": 0.159,
+  "corr_t2": 0.4815,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI451": {
+  "site": "HH",
+  "nmi_t2": 0.1323,
+  "nmi_pd": 0.1479,
+  "corr_t2": 0.4421,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI461": {
+  "site": "Guys",
+  "nmi_t2": 0.135,
+  "nmi_pd": 0.1423,
+  "corr_t2": 0.315,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI474": {
+  "site": "IOP",
+  "nmi_t2": 0.2082,
+  "nmi_pd": 0.2279,
+  "corr_t2": 0.671,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI484": {
+  "site": "HH",
+  "nmi_t2": 0.0953,
+  "nmi_pd": 0.1156,
+  "corr_t2": 0.3806,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI494": {
+  "site": "Guys",
+  "nmi_t2": 0.0989,
+  "nmi_pd": 0.0996,
+  "corr_t2": 0.173,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI505": {
+  "site": "Guys",
+  "nmi_t2": 0.1522,
+  "nmi_pd": 0.1551,
+  "corr_t2": 0.2967,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI518": {
+  "site": "HH",
+  "nmi_t2": 0.131,
+  "nmi_pd": 0.1409,
+  "corr_t2": 0.4166,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI531": {
+  "site": "Guys",
+  "nmi_t2": 0.1011,
+  "nmi_pd": 0.1017,
+  "corr_t2": 0.0542,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI542": {
+  "site": "IOP",
+  "nmi_t2": 0.2431,
+  "nmi_pd": 0.257,
+  "corr_t2": 0.6922,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI553": {
+  "site": "IOP",
+  "nmi_t2": 0.1804,
+  "nmi_pd": 0.1786,
+  "corr_t2": 0.6243,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI565": {
+  "site": "HH",
+  "nmi_t2": 0.1005,
+  "nmi_pd": 0.1183,
+  "corr_t2": 0.4133,
+  "t2_source": "identity",
+  "pd_source": "registered"
+ },
+ "IXI576": {
+  "site": "Guys",
+  "nmi_t2": 0.167,
+  "nmi_pd": 0.1793,
+  "corr_t2": 0.3859,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI589": {
+  "site": "Guys",
+  "nmi_t2": 0.1403,
+  "nmi_pd": 0.1467,
+  "corr_t2": 0.2981,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI600": {
+  "site": "HH",
+  "nmi_t2": 0.1228,
+  "nmi_pd": 0.1372,
+  "corr_t2": 0.4305,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI612": {
+  "site": "HH",
+  "nmi_t2": 0.1025,
+  "nmi_pd": 0.1352,
+  "corr_t2": 0.431,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI625": {
+  "site": "Guys",
+  "nmi_t2": 0.1231,
+  "nmi_pd": 0.1332,
+  "corr_t2": 0.2425,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI636": {
+  "site": "HH",
+  "nmi_t2": 0.1149,
+  "nmi_pd": 0.1362,
+  "corr_t2": 0.4459,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI648": {
+  "site": "Guys",
+  "nmi_t2": 0.1089,
+  "nmi_pd": 0.1213,
+  "corr_t2": 0.192,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI024": {
+  "site": "Guys",
+  "nmi_t2": 0.1336,
+  "nmi_pd": 0.1409,
+  "corr_t2": 0.3169,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI035": {
+  "site": "IOP",
+  "nmi_t2": 0.1403,
+  "nmi_pd": 0.1453,
+  "corr_t2": 0.5785,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI045": {
+  "site": "Guys",
+  "nmi_t2": 0.154,
+  "nmi_pd": 0.1576,
+  "corr_t2": 0.4232,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI056": {
+  "site": "HH",
+  "nmi_t2": 0.1141,
+  "nmi_pd": 0.1322,
+  "corr_t2": 0.3407,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI066": {
+  "site": "Guys",
+  "nmi_t2": 0.1304,
+  "nmi_pd": 0.1438,
+  "corr_t2": 0.3223,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI076": {
+  "site": "Guys",
+  "nmi_t2": 0.083,
+  "nmi_pd": 0.0942,
+  "corr_t2": 0.1057,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI087": {
+  "site": "Guys",
+  "nmi_t2": 0.1697,
+  "nmi_pd": 0.1793,
+  "corr_t2": 0.4795,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI097": {
+  "site": "HH",
+  "nmi_t2": 0.17,
+  "nmi_pd": 0.1951,
+  "corr_t2": 0.5167,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI107": {
+  "site": "Guys",
+  "nmi_t2": 0.1773,
+  "nmi_pd": 0.1798,
+  "corr_t2": 0.3896,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI118": {
+  "site": "Guys",
+  "nmi_t2": 0.1729,
+  "nmi_pd": 0.1857,
+  "corr_t2": 0.4778,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI130": {
   "site": "HH",
   "nmi_t2": 0.1064,
-  "nmi_pd": 0.1269,
-  "corr_t2": 0.3915,
+  "nmi_pd": 0.134,
+  "corr_t2": 0.4251,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI141": {
+  "site": "Guys",
+  "nmi_t2": 0.1791,
+  "nmi_pd": 0.18,
+  "corr_t2": 0.4308,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI154": {
+  "site": "Guys",
+  "nmi_t2": 0.18,
+  "nmi_pd": 0.1901,
+  "corr_t2": 0.4284,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI165": {
+  "site": "HH",
+  "nmi_t2": 0.0892,
+  "nmi_pd": 0.1281,
+  "corr_t2": 0.3803,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI176": {
+  "site": "HH",
+  "nmi_t2": 0.1223,
+  "nmi_pd": 0.1575,
+  "corr_t2": 0.4982,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI188": {
+  "site": "Guys",
+  "nmi_t2": 0.1401,
+  "nmi_pd": 0.1555,
+  "corr_t2": 0.4746,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI199": {
+  "site": "Guys",
+  "nmi_t2": 0.105,
+  "nmi_pd": 0.1126,
+  "corr_t2": 0.1827,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI210": {
+  "site": "Guys",
+  "nmi_t2": 0.1155,
+  "nmi_pd": 0.1229,
+  "corr_t2": 0.2206,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI222": {
+  "site": "Guys",
+  "nmi_t2": 0.1781,
+  "nmi_pd": 0.1928,
+  "corr_t2": 0.4946,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI232": {
+  "site": "IOP",
+  "nmi_t2": 0.209,
+  "nmi_pd": 0.2304,
+  "corr_t2": 0.6599,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI244": {
+  "site": "Guys",
+  "nmi_t2": 0.1293,
+  "nmi_pd": 0.1395,
+  "corr_t2": 0.4129,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI255": {
+  "site": "HH",
+  "nmi_t2": 0.1805,
+  "nmi_pd": 0.1838,
+  "corr_t2": 0.4131,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI265": {
+  "site": "Guys",
+  "nmi_t2": 0.1662,
+  "nmi_pd": 0.1724,
+  "corr_t2": 0.48,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI278": {
+  "site": "HH",
+  "nmi_t2": 0.1277,
+  "nmi_pd": 0.1467,
+  "corr_t2": 0.4941,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI290": {
+  "site": "IOP",
+  "nmi_t2": 0.1961,
+  "nmi_pd": 0.1981,
+  "corr_t2": 0.623,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI300": {
+  "site": "Guys",
+  "nmi_t2": 0.1117,
+  "nmi_pd": 0.1221,
+  "corr_t2": 0.2132,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI312": {
+  "site": "Guys",
+  "nmi_t2": 0.143,
+  "nmi_pd": 0.1474,
+  "corr_t2": 0.2926,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI322": {
+  "site": "IOP",
+  "nmi_t2": 0.155,
+  "nmi_pd": 0.1612,
+  "corr_t2": 0.5437,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI333": {
+  "site": "IOP",
+  "nmi_t2": 0.1509,
+  "nmi_pd": 0.1749,
+  "corr_t2": 0.5907,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI345": {
+  "site": "IOP",
+  "nmi_t2": 0.1267,
+  "nmi_pd": 0.1431,
+  "corr_t2": 0.5006,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI359": {
+  "site": "Guys",
+  "nmi_t2": 0.1458,
+  "nmi_pd": 0.1553,
+  "corr_t2": 0.3725,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI370": {
+  "site": "Guys",
+  "nmi_t2": 0.1076,
+  "nmi_pd": 0.1156,
+  "corr_t2": 0.3441,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI381": {
+  "site": "Guys",
+  "nmi_t2": 0.1399,
+  "nmi_pd": 0.1451,
+  "corr_t2": 0.3284,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI391": {
+  "site": "Guys",
+  "nmi_t2": 0.1163,
+  "nmi_pd": 0.1242,
+  "corr_t2": 0.196,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI401": {
+  "site": "Guys",
+  "nmi_t2": 0.1542,
+  "nmi_pd": 0.1552,
+  "corr_t2": 0.3779,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI411": {
+  "site": "Guys",
+  "nmi_t2": 0.1488,
+  "nmi_pd": 0.1614,
+  "corr_t2": 0.4054,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI422": {
+  "site": "Guys",
+  "nmi_t2": 0.0955,
+  "nmi_pd": 0.1069,
+  "corr_t2": 0.2106,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI432": {
+  "site": "Guys",
+  "nmi_t2": 0.0919,
+  "nmi_pd": 0.0993,
+  "corr_t2": 0.1787,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI442": {
+  "site": "IOP",
+  "nmi_t2": 0.1453,
+  "nmi_pd": 0.1426,
+  "corr_t2": 0.4955,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI452": {
+  "site": "HH",
+  "nmi_t2": 0.1306,
+  "nmi_pd": 0.1353,
+  "corr_t2": 0.4496,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI462": {
+  "site": "IOP",
+  "nmi_t2": 0.2041,
+  "nmi_pd": 0.1992,
+  "corr_t2": 0.5694,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI475": {
+  "site": "IOP",
+  "nmi_t2": 0.1641,
+  "nmi_pd": 0.1754,
+  "corr_t2": 0.603,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI485": {
+  "site": "HH",
+  "nmi_t2": 0.097,
+  "nmi_pd": 0.1218,
+  "corr_t2": 0.4307,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI495": {
+  "site": "Guys",
+  "nmi_t2": 0.1357,
+  "nmi_pd": 0.1415,
+  "corr_t2": 0.3414,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI506": {
+  "site": "Guys",
+  "nmi_t2": 0.1383,
+  "nmi_pd": 0.1445,
+  "corr_t2": 0.2914,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI519": {
+  "site": "HH",
+  "nmi_t2": 0.1102,
+  "nmi_pd": 0.128,
+  "corr_t2": 0.3657,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI532": {
+  "site": "IOP",
+  "nmi_t2": 0.172,
+  "nmi_pd": 0.1758,
+  "corr_t2": 0.5395,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI543": {
+  "site": "IOP",
+  "nmi_t2": 0.1857,
+  "nmi_pd": 0.1902,
+  "corr_t2": 0.5705,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI554": {
+  "site": "Guys",
+  "nmi_t2": 0.1094,
+  "nmi_pd": 0.1092,
+  "corr_t2": 0.2038,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI566": {
+  "site": "HH",
+  "nmi_t2": 0.1163,
+  "nmi_pd": 0.1403,
+  "corr_t2": 0.4723,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI577": {
+  "site": "HH",
+  "nmi_t2": 0.157,
+  "nmi_pd": 0.1741,
+  "corr_t2": 0.4814,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI591": {
+  "site": "Guys",
+  "nmi_t2": 0.1243,
+  "nmi_pd": 0.1351,
+  "corr_t2": 0.3722,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI601": {
+  "site": "HH",
+  "nmi_t2": 0.1352,
+  "nmi_pd": 0.1512,
+  "corr_t2": 0.4763,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI613": {
+  "site": "HH",
+  "nmi_t2": 0.1153,
+  "nmi_pd": 0.1354,
+  "corr_t2": 0.4362,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI626": {
+  "site": "Guys",
+  "nmi_t2": 0.0971,
+  "nmi_pd": 0.1172,
+  "corr_t2": 0.2048,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI637": {
+  "site": "HH",
+  "nmi_t2": 0.1158,
+  "nmi_pd": 0.1287,
+  "corr_t2": 0.4013,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI651": {
+  "site": "Guys",
+  "nmi_t2": 0.1005,
+  "nmi_pd": 0.1123,
+  "corr_t2": 0.3208,
+  "t2_source": "identity",
+  "pd_source": "registered"
+ },
+ "IXI014": {
+  "site": "HH",
+  "nmi_t2": 0.1497,
+  "nmi_pd": 0.1941,
+  "corr_t2": 0.5596,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI025": {
+  "site": "Guys",
+  "nmi_t2": 0.1304,
+  "nmi_pd": 0.1364,
+  "corr_t2": 0.279,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI036": {
+  "site": "Guys",
+  "nmi_t2": 0.0735,
+  "nmi_pd": 0.087,
+  "corr_t2": 0.2507,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI046": {
+  "site": "Guys",
+  "nmi_t2": 0.1395,
+  "nmi_pd": 0.1457,
+  "corr_t2": 0.428,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI057": {
+  "site": "HH",
+  "nmi_t2": 0.1482,
+  "nmi_pd": 0.1745,
+  "corr_t2": 0.4947,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI067": {
+  "site": "HH",
+  "nmi_t2": 0.1049,
+  "nmi_pd": 0.1394,
+  "corr_t2": 0.4199,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI077": {
+  "site": "Guys",
+  "nmi_t2": 0.1633,
+  "nmi_pd": 0.1683,
+  "corr_t2": 0.4377,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI088": {
+  "site": "Guys",
+  "nmi_t2": 0.1542,
+  "nmi_pd": 0.1621,
+  "corr_t2": 0.3451,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI098": {
+  "site": "Guys",
+  "nmi_t2": 0.0774,
+  "nmi_pd": 0.0995,
+  "corr_t2": 0.1299,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI108": {
+  "site": "Guys",
+  "nmi_t2": 0.0854,
+  "nmi_pd": 0.1008,
+  "corr_t2": 0.1562,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI119": {
+  "site": "Guys",
+  "nmi_t2": 0.1575,
+  "nmi_pd": 0.1616,
+  "corr_t2": 0.4306,
+  "t2_source": "identity",
+  "pd_source": "registered"
+ },
+ "IXI131": {
+  "site": "HH",
+  "nmi_t2": 0.1312,
+  "nmi_pd": 0.1617,
+  "corr_t2": 0.4793,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI142": {
+  "site": "Guys",
+  "nmi_t2": 0.1251,
+  "nmi_pd": 0.1328,
+  "corr_t2": 0.2957,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI156": {
+  "site": "Guys",
+  "nmi_t2": 0.0625,
+  "nmi_pd": 0.0699,
+  "corr_t2": 0.2496,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI166": {
+  "site": "Guys",
+  "nmi_t2": 0.1659,
+  "nmi_pd": 0.1772,
+  "corr_t2": 0.4424,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI177": {
+  "site": "Guys",
+  "nmi_t2": 0.1274,
+  "nmi_pd": 0.1389,
+  "corr_t2": 0.2934,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI189": {
+  "site": "Guys",
+  "nmi_t2": 0.1609,
+  "nmi_pd": 0.1729,
+  "corr_t2": 0.4459,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI200": {
+  "site": "Guys",
+  "nmi_t2": 0.1486,
+  "nmi_pd": 0.1587,
+  "corr_t2": 0.4099,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI211": {
+  "site": "HH",
+  "nmi_t2": 0.1082,
+  "nmi_pd": 0.1317,
+  "corr_t2": 0.3748,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI223": {
+  "site": "Guys",
+  "nmi_t2": 0.0897,
+  "nmi_pd": 0.0981,
+  "corr_t2": 0.1466,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI233": {
+  "site": "IOP",
+  "nmi_t2": 0.1584,
+  "nmi_pd": 0.2159,
+  "corr_t2": 0.6443,
+  "t2_source": "identity",
+  "pd_source": "registered"
+ },
+ "IXI246": {
+  "site": "Guys",
+  "nmi_t2": 0.1218,
+  "nmi_pd": 0.1345,
+  "corr_t2": 0.3566,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI256": {
+  "site": "HH",
+  "nmi_t2": 0.111,
+  "nmi_pd": 0.1232,
+  "corr_t2": 0.4661,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI266": {
+  "site": "Guys",
+  "nmi_t2": 0.1051,
+  "nmi_pd": 0.1211,
+  "corr_t2": 0.3498,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI279": {
+  "site": "Guys",
+  "nmi_t2": 0.0835,
+  "nmi_pd": 0.0978,
+  "corr_t2": 0.2939,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI291": {
+  "site": "IOP",
+  "nmi_t2": 0.2194,
+  "nmi_pd": 0.2324,
+  "corr_t2": 0.6609,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI302": {
+  "site": "HH",
+  "nmi_t2": 0.1294,
+  "nmi_pd": 0.1503,
+  "corr_t2": 0.4402,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI313": {
+  "site": "HH",
+  "nmi_t2": 0.0976,
+  "nmi_pd": 0.1117,
+  "corr_t2": 0.3582,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI324": {
+  "site": "Guys",
+  "nmi_t2": 0.1206,
+  "nmi_pd": 0.1187,
+  "corr_t2": 0.2172,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI334": {
+  "site": "HH",
+  "nmi_t2": 0.1473,
+  "nmi_pd": 0.1684,
+  "corr_t2": 0.4338,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI347": {
+  "site": "IOP",
+  "nmi_t2": 0.1901,
+  "nmi_pd": 0.2094,
+  "corr_t2": 0.6325,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI360": {
+  "site": "Guys",
+  "nmi_t2": 0.1626,
+  "nmi_pd": 0.1755,
+  "corr_t2": 0.4628,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI371": {
+  "site": "IOP",
+  "nmi_t2": 0.1826,
+  "nmi_pd": 0.2048,
+  "corr_t2": 0.6112,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI382": {
+  "site": "IOP",
+  "nmi_t2": 0.1795,
+  "nmi_pd": 0.1943,
+  "corr_t2": 0.5791,
+  "t2_source": "identity",
+  "pd_source": "registered"
+ },
+ "IXI392": {
+  "site": "Guys",
+  "nmi_t2": 0.1394,
+  "nmi_pd": 0.1441,
+  "corr_t2": 0.2222,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI402": {
+  "site": "Guys",
+  "nmi_t2": 0.1805,
+  "nmi_pd": 0.1962,
+  "corr_t2": 0.4759,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI412": {
+  "site": "Guys",
+  "nmi_t2": 0.1185,
+  "nmi_pd": 0.1257,
+  "corr_t2": 0.1547,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI423": {
+  "site": "IOP",
+  "nmi_t2": 0.2106,
+  "nmi_pd": 0.2166,
+  "corr_t2": 0.6858,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI433": {
+  "site": "IOP",
+  "nmi_t2": 0.1919,
+  "nmi_pd": 0.1943,
+  "corr_t2": 0.5717,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI443": {
+  "site": "HH",
+  "nmi_t2": 0.0597,
+  "nmi_pd": 0.0705,
+  "corr_t2": 0.2813,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI453": {
+  "site": "HH",
+  "nmi_t2": 0.0963,
+  "nmi_pd": 0.1046,
+  "corr_t2": 0.3102,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI463": {
+  "site": "IOP",
+  "nmi_t2": 0.1869,
+  "nmi_pd": 0.1776,
+  "corr_t2": 0.6002,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI476": {
+  "site": "IOP",
+  "nmi_t2": 0.1828,
+  "nmi_pd": 0.1866,
+  "corr_t2": 0.5677,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI486": {
+  "site": "Guys",
+  "nmi_t2": 0.1663,
+  "nmi_pd": 0.1746,
+  "corr_t2": 0.4537,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI496": {
+  "site": "Guys",
+  "nmi_t2": 0.1754,
+  "nmi_pd": 0.1819,
+  "corr_t2": 0.3481,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI507": {
+  "site": "Guys",
+  "nmi_t2": 0.1359,
+  "nmi_pd": 0.1285,
+  "corr_t2": 0.171,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI521": {
+  "site": "HH",
+  "nmi_t2": 0.1388,
+  "nmi_pd": 0.1487,
+  "corr_t2": 0.441,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI533": {
+  "site": "Guys",
+  "nmi_t2": 0.0687,
+  "nmi_pd": 0.0597,
+  "corr_t2": 0.0832,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI544": {
+  "site": "HH",
+  "nmi_t2": 0.1664,
+  "nmi_pd": 0.1885,
+  "corr_t2": 0.5628,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI555": {
+  "site": "Guys",
+  "nmi_t2": 0.1345,
+  "nmi_pd": 0.1338,
+  "corr_t2": 0.3073,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI567": {
+  "site": "HH",
+  "nmi_t2": 0.1877,
+  "nmi_pd": 0.1993,
+  "corr_t2": 0.5279,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI578": {
+  "site": "Guys",
+  "nmi_t2": 0.1075,
+  "nmi_pd": 0.1208,
+  "corr_t2": 0.3155,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI592": {
+  "site": "Guys",
+  "nmi_t2": 0.1044,
+  "nmi_pd": 0.1187,
+  "corr_t2": 0.2024,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI603": {
+  "site": "HH",
+  "nmi_t2": 0.1389,
+  "nmi_pd": 0.16,
+  "corr_t2": 0.4639,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI614": {
+  "site": "HH",
+  "nmi_t2": 0.183,
+  "nmi_pd": 0.2021,
+  "corr_t2": 0.5444,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI627": {
+  "site": "Guys",
+  "nmi_t2": 0.137,
+  "nmi_pd": 0.1416,
+  "corr_t2": 0.2985,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI638": {
+  "site": "HH",
+  "nmi_t2": 0.0908,
+  "nmi_pd": 0.104,
+  "corr_t2": 0.3158,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI652": {
+  "site": "Guys",
+  "nmi_t2": 0.1452,
+  "nmi_pd": 0.1528,
+  "corr_t2": 0.385,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI015": {
+  "site": "HH",
+  "nmi_t2": 0.1147,
+  "nmi_pd": 0.1445,
+  "corr_t2": 0.3953,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI026": {
+  "site": "Guys",
+  "nmi_t2": 0.1177,
+  "nmi_pd": 0.1307,
+  "corr_t2": 0.2748,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI037": {
+  "site": "Guys",
+  "nmi_t2": 0.0994,
+  "nmi_pd": 0.1098,
+  "corr_t2": 0.2126,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI048": {
+  "site": "HH",
+  "nmi_t2": 0.1076,
+  "nmi_pd": 0.121,
+  "corr_t2": 0.4145,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI058": {
+  "site": "Guys",
+  "nmi_t2": 0.111,
+  "nmi_pd": 0.1183,
+  "corr_t2": 0.2317,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI068": {
+  "site": "Guys",
+  "nmi_t2": 0.1776,
+  "nmi_pd": 0.1878,
+  "corr_t2": 0.3972,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI078": {
+  "site": "Guys",
+  "nmi_t2": 0.1326,
+  "nmi_pd": 0.1407,
+  "corr_t2": 0.2722,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI089": {
+  "site": "Guys",
+  "nmi_t2": 0.1336,
+  "nmi_pd": 0.1412,
+  "corr_t2": 0.26,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI099": {
+  "site": "Guys",
+  "nmi_t2": 0.1102,
+  "nmi_pd": 0.116,
+  "corr_t2": 0.2447,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI109": {
+  "site": "Guys",
+  "nmi_t2": 0.1303,
+  "nmi_pd": 0.1401,
+  "corr_t2": 0.336,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI120": {
+  "site": "Guys",
+  "nmi_t2": 0.1402,
+  "nmi_pd": 0.1496,
+  "corr_t2": 0.3613,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI132": {
+  "site": "HH",
+  "nmi_t2": 0.1105,
+  "nmi_pd": 0.1333,
+  "corr_t2": 0.4343,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI143": {
+  "site": "Guys",
+  "nmi_t2": 0.164,
+  "nmi_pd": 0.1735,
+  "corr_t2": 0.3957,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI157": {
+  "site": "Guys",
+  "nmi_t2": 0.1159,
+  "nmi_pd": 0.1256,
+  "corr_t2": 0.1891,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI167": {
+  "site": "HH",
+  "nmi_t2": 0.129,
+  "nmi_pd": 0.1511,
+  "corr_t2": 0.4229,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI178": {
+  "site": "Guys",
+  "nmi_t2": 0.124,
+  "nmi_pd": 0.1302,
+  "corr_t2": 0.2666,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI191": {
+  "site": "Guys",
+  "nmi_t2": 0.0808,
+  "nmi_pd": 0.0979,
+  "corr_t2": 0.2551,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI201": {
+  "site": "HH",
+  "nmi_t2": 0.1532,
+  "nmi_pd": 0.1874,
+  "corr_t2": 0.5581,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI212": {
+  "site": "HH",
+  "nmi_t2": 0.1115,
+  "nmi_pd": 0.1392,
+  "corr_t2": 0.4458,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI224": {
+  "site": "Guys",
+  "nmi_t2": 0.1666,
+  "nmi_pd": 0.1759,
+  "corr_t2": 0.4123,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI234": {
+  "site": "IOP",
+  "nmi_t2": 0.1474,
+  "nmi_pd": 0.1615,
+  "corr_t2": 0.5523,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI247": {
+  "site": "Guys",
+  "nmi_t2": 0.1248,
+  "nmi_pd": 0.1288,
+  "corr_t2": 0.3656,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI257": {
+  "site": "HH",
+  "nmi_t2": 0.0949,
+  "nmi_pd": 0.1016,
+  "corr_t2": 0.3204,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI267": {
+  "site": "HH",
+  "nmi_t2": 0.0907,
+  "nmi_pd": 0.1228,
+  "corr_t2": 0.3661,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI280": {
+  "site": "HH",
+  "nmi_t2": 0.1757,
+  "nmi_pd": 0.1919,
+  "corr_t2": 0.5311,
+  "t2_source": "identity",
+  "pd_source": "registered"
+ },
+ "IXI292": {
+  "site": "IOP",
+  "nmi_t2": 0.1855,
+  "nmi_pd": 0.1822,
+  "corr_t2": 0.6581,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI303": {
+  "site": "IOP",
+  "nmi_t2": 0.1851,
+  "nmi_pd": 0.1932,
+  "corr_t2": 0.6218,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI314": {
+  "site": "IOP",
+  "nmi_t2": 0.196,
+  "nmi_pd": 0.1979,
+  "corr_t2": 0.6298,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI325": {
+  "site": "Guys",
+  "nmi_t2": 0.1691,
+  "nmi_pd": 0.1659,
+  "corr_t2": 0.3281,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI335": {
+  "site": "HH",
+  "nmi_t2": 0.0896,
+  "nmi_pd": 0.1018,
+  "corr_t2": 0.2882,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI348": {
+  "site": "Guys",
+  "nmi_t2": 0.1565,
+  "nmi_pd": 0.1673,
+  "corr_t2": 0.4106,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI361": {
+  "site": "Guys",
+  "nmi_t2": 0.1306,
+  "nmi_pd": 0.1444,
+  "corr_t2": 0.3654,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI372": {
+  "site": "IOP",
+  "nmi_t2": 0.1746,
+  "nmi_pd": 0.1793,
+  "corr_t2": 0.6064,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI383": {
+  "site": "HH",
+  "nmi_t2": 0.1253,
+  "nmi_pd": 0.1425,
+  "corr_t2": 0.4164,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI393": {
+  "site": "Guys",
+  "nmi_t2": 0.1427,
+  "nmi_pd": 0.147,
+  "corr_t2": 0.2866,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI403": {
+  "site": "Guys",
+  "nmi_t2": 0.1527,
+  "nmi_pd": 0.1584,
+  "corr_t2": 0.4116,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI413": {
+  "site": "Guys",
+  "nmi_t2": 0.1258,
+  "nmi_pd": 0.127,
+  "corr_t2": 0.3577,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI424": {
+  "site": "IOP",
+  "nmi_t2": 0.1277,
+  "nmi_pd": 0.1623,
+  "corr_t2": 0.5349,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI434": {
+  "site": "IOP",
+  "nmi_t2": 0.2392,
+  "nmi_pd": 0.2413,
+  "corr_t2": 0.6594,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI444": {
+  "site": "HH",
+  "nmi_t2": 0.1225,
+  "nmi_pd": 0.1485,
+  "corr_t2": 0.4651,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI454": {
+  "site": "Guys",
+  "nmi_t2": 0.1133,
+  "nmi_pd": 0.1205,
+  "corr_t2": 0.3585,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI464": {
+  "site": "IOP",
+  "nmi_t2": 0.1296,
+  "nmi_pd": 0.1373,
+  "corr_t2": 0.4712,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI477": {
+  "site": "IOP",
+  "nmi_t2": 0.1595,
+  "nmi_pd": 0.1761,
+  "corr_t2": 0.5387,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI487": {
+  "site": "Guys",
+  "nmi_t2": 0.127,
+  "nmi_pd": 0.1334,
+  "corr_t2": 0.3943,
+  "t2_source": "identity",
+  "pd_source": "registered"
+ },
+ "IXI497": {
+  "site": "Guys",
+  "nmi_t2": 0.1254,
+  "nmi_pd": 0.1233,
+  "corr_t2": 0.2868,
+  "t2_source": "identity",
+  "pd_source": "registered"
+ },
+ "IXI508": {
+  "site": "HH",
+  "nmi_t2": 0.1401,
+  "nmi_pd": 0.1542,
+  "corr_t2": 0.4562,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI522": {
+  "site": "HH",
+  "nmi_t2": 0.1647,
+  "nmi_pd": 0.1827,
+  "corr_t2": 0.5411,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI534": {
+  "site": "Guys",
+  "nmi_t2": 0.0809,
+  "nmi_pd": 0.0876,
+  "corr_t2": 0.0622,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI546": {
+  "site": "HH",
+  "nmi_t2": 0.1393,
+  "nmi_pd": 0.155,
+  "corr_t2": 0.4701,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI556": {
+  "site": "HH",
+  "nmi_t2": 0.0814,
+  "nmi_pd": 0.0994,
+  "corr_t2": 0.332,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI568": {
+  "site": "HH",
+  "nmi_t2": 0.138,
+  "nmi_pd": 0.1586,
+  "corr_t2": 0.4847,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI579": {
+  "site": "Guys",
+  "nmi_t2": 0.1782,
+  "nmi_pd": 0.1818,
+  "corr_t2": 0.3973,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI593": {
+  "site": "Guys",
+  "nmi_t2": 0.2263,
+  "nmi_pd": 0.2363,
+  "corr_t2": 0.5878,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI605": {
+  "site": "HH",
+  "nmi_t2": 0.1363,
+  "nmi_pd": 0.1564,
+  "corr_t2": 0.4636,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI616": {
+  "site": "Guys",
+  "nmi_t2": 0.1482,
+  "nmi_pd": 0.1491,
+  "corr_t2": 0.3428,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI629": {
+  "site": "Guys",
+  "nmi_t2": 0.1272,
+  "nmi_pd": 0.1371,
+  "corr_t2": 0.2411,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI639": {
+  "site": "Guys",
+  "nmi_t2": 0.1419,
+  "nmi_pd": 0.1369,
+  "corr_t2": 0.0993,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI653": {
+  "site": "Guys",
+  "nmi_t2": 0.1425,
+  "nmi_pd": 0.1571,
+  "corr_t2": 0.3482,
   "t2_source": "identity",
   "pd_source": "identity"
  },
@@ -31,12 +2311,2308 @@
   "t2_source": "identity",
   "pd_source": "identity"
  },
- "IXI035": {
-  "site": "IOP",
-  "nmi_t2": 0.1403,
-  "nmi_pd": 0.1453,
-  "corr_t2": 0.5785,
+ "IXI027": {
+  "site": "Guys",
+  "nmi_t2": 0.1191,
+  "nmi_pd": 0.1247,
+  "corr_t2": 0.2966,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI038": {
+  "site": "Guys",
+  "nmi_t2": 0.1046,
+  "nmi_pd": 0.1191,
+  "corr_t2": 0.2491,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI049": {
+  "site": "HH",
+  "nmi_t2": 0.1269,
+  "nmi_pd": 0.1565,
+  "corr_t2": 0.4377,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI059": {
+  "site": "HH",
+  "nmi_t2": 0.1287,
+  "nmi_pd": 0.1563,
+  "corr_t2": 0.4739,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI069": {
+  "site": "Guys",
+  "nmi_t2": 0.153,
+  "nmi_pd": 0.1649,
+  "corr_t2": 0.4223,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI079": {
+  "site": "HH",
+  "nmi_t2": 0.1352,
+  "nmi_pd": 0.1721,
+  "corr_t2": 0.5059,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI090": {
+  "site": "Guys",
+  "nmi_t2": 0.1408,
+  "nmi_pd": 0.1461,
+  "corr_t2": 0.3481,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI100": {
+  "site": "Guys",
+  "nmi_t2": 0.1243,
+  "nmi_pd": 0.1377,
+  "corr_t2": 0.249,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI110": {
+  "site": "Guys",
+  "nmi_t2": 0.0958,
+  "nmi_pd": 0.1073,
+  "corr_t2": 0.1461,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI121": {
+  "site": "Guys",
+  "nmi_t2": 0.0918,
+  "nmi_pd": 0.1007,
+  "corr_t2": 0.2178,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI134": {
+  "site": "Guys",
+  "nmi_t2": 0.0869,
+  "nmi_pd": 0.0875,
+  "corr_t2": 0.2523,
   "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI144": {
+  "site": "Guys",
+  "nmi_t2": 0.1545,
+  "nmi_pd": 0.1648,
+  "corr_t2": 0.4144,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI158": {
+  "site": "Guys",
+  "nmi_t2": 0.1527,
+  "nmi_pd": 0.1548,
+  "corr_t2": 0.2744,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI168": {
+  "site": "HH",
+  "nmi_t2": 0.115,
+  "nmi_pd": 0.15,
+  "corr_t2": 0.4359,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI179": {
+  "site": "Guys",
+  "nmi_t2": 0.1123,
+  "nmi_pd": 0.1235,
+  "corr_t2": 0.2139,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI192": {
+  "site": "Guys",
+  "nmi_t2": 0.1607,
+  "nmi_pd": 0.1659,
+  "corr_t2": 0.3918,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI202": {
+  "site": "HH",
+  "nmi_t2": 0.1053,
+  "nmi_pd": 0.1354,
+  "corr_t2": 0.4637,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI213": {
+  "site": "HH",
+  "nmi_t2": 0.1498,
+  "nmi_pd": 0.18,
+  "corr_t2": 0.542,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI225": {
+  "site": "Guys",
+  "nmi_t2": 0.138,
+  "nmi_pd": 0.157,
+  "corr_t2": 0.3789,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI236": {
+  "site": "Guys",
+  "nmi_t2": 0.1537,
+  "nmi_pd": 0.1571,
+  "corr_t2": 0.3729,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI248": {
+  "site": "HH",
+  "nmi_t2": 0.1342,
+  "nmi_pd": 0.1561,
+  "corr_t2": 0.5184,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI258": {
+  "site": "HH",
+  "nmi_t2": 0.1598,
+  "nmi_pd": 0.178,
+  "corr_t2": 0.5739,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI268": {
+  "site": "Guys",
+  "nmi_t2": 0.1103,
+  "nmi_pd": 0.1155,
+  "corr_t2": 0.1672,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI282": {
+  "site": "HH",
+  "nmi_t2": 0.1203,
+  "nmi_pd": 0.1372,
+  "corr_t2": 0.4483,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI293": {
+  "site": "IOP",
+  "nmi_t2": 0.1944,
+  "nmi_pd": 0.2167,
+  "corr_t2": 0.6191,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI304": {
+  "site": "Guys",
+  "nmi_t2": 0.1946,
+  "nmi_pd": 0.2,
+  "corr_t2": 0.5293,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI315": {
+  "site": "IOP",
+  "nmi_t2": 0.2025,
+  "nmi_pd": 0.219,
+  "corr_t2": 0.6404,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI326": {
+  "site": "Guys",
+  "nmi_t2": 0.1686,
+  "nmi_pd": 0.1813,
+  "corr_t2": 0.4287,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI336": {
+  "site": "Guys",
+  "nmi_t2": 0.0907,
+  "nmi_pd": 0.0968,
+  "corr_t2": 0.0617,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI350": {
+  "site": "Guys",
+  "nmi_t2": 0.1307,
+  "nmi_pd": 0.1314,
+  "corr_t2": 0.1684,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI362": {
+  "site": "HH",
+  "nmi_t2": 0.1462,
+  "nmi_pd": 0.1759,
+  "corr_t2": 0.5292,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI373": {
+  "site": "IOP",
+  "nmi_t2": 0.1964,
+  "nmi_pd": 0.2091,
+  "corr_t2": 0.6629,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI384": {
+  "site": "HH",
+  "nmi_t2": 0.152,
+  "nmi_pd": 0.1543,
+  "corr_t2": 0.4718,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI394": {
+  "site": "Guys",
+  "nmi_t2": 0.0985,
+  "nmi_pd": 0.1034,
+  "corr_t2": 0.1551,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI404": {
+  "site": "Guys",
+  "nmi_t2": 0.099,
+  "nmi_pd": 0.1032,
+  "corr_t2": 0.1959,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI414": {
+  "site": "Guys",
+  "nmi_t2": 0.1573,
+  "nmi_pd": 0.164,
+  "corr_t2": 0.4024,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI425": {
+  "site": "IOP",
+  "nmi_t2": 0.1807,
+  "nmi_pd": 0.2066,
+  "corr_t2": 0.6368,
+  "t2_source": "identity",
+  "pd_source": "registered"
+ },
+ "IXI435": {
+  "site": "IOP",
+  "nmi_t2": 0.151,
+  "nmi_pd": 0.1483,
+  "corr_t2": 0.4797,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI445": {
+  "site": "HH",
+  "nmi_t2": 0.0996,
+  "nmi_pd": 0.12,
+  "corr_t2": 0.3508,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI455": {
+  "site": "Guys",
+  "nmi_t2": 0.1676,
+  "nmi_pd": 0.1774,
+  "corr_t2": 0.3807,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI465": {
+  "site": "HH",
+  "nmi_t2": 0.1288,
+  "nmi_pd": 0.1315,
+  "corr_t2": 0.3699,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI478": {
+  "site": "IOP",
+  "nmi_t2": 0.1633,
+  "nmi_pd": 0.1714,
+  "corr_t2": 0.5854,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI488": {
+  "site": "Guys",
+  "nmi_t2": 0.1276,
+  "nmi_pd": 0.1314,
+  "corr_t2": 0.3037,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI498": {
+  "site": "Guys",
+  "nmi_t2": 0.1806,
+  "nmi_pd": 0.1856,
+  "corr_t2": 0.4677,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI510": {
+  "site": "IOP",
+  "nmi_t2": 0.1904,
+  "nmi_pd": 0.2088,
+  "corr_t2": 0.6525,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI523": {
+  "site": "Guys",
+  "nmi_t2": 0.118,
+  "nmi_pd": 0.1289,
+  "corr_t2": 0.2614,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI535": {
+  "site": "Guys",
+  "nmi_t2": 0.1498,
+  "nmi_pd": 0.1522,
+  "corr_t2": 0.3492,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI547": {
+  "site": "IOP",
+  "nmi_t2": 0.2096,
+  "nmi_pd": 0.2442,
+  "corr_t2": 0.6588,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI558": {
+  "site": "Guys",
+  "nmi_t2": 0.1554,
+  "nmi_pd": 0.1642,
+  "corr_t2": 0.3998,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI569": {
+  "site": "Guys",
+  "nmi_t2": 0.1092,
+  "nmi_pd": 0.119,
+  "corr_t2": 0.204,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI582": {
+  "site": "Guys",
+  "nmi_t2": 0.1279,
+  "nmi_pd": 0.1376,
+  "corr_t2": 0.4338,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI594": {
+  "site": "Guys",
+  "nmi_t2": 0.0892,
+  "nmi_pd": 0.1022,
+  "corr_t2": 0.0574,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI606": {
+  "site": "HH",
+  "nmi_t2": 0.0968,
+  "nmi_pd": 0.1226,
+  "corr_t2": 0.3778,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI617": {
+  "site": "Guys",
+  "nmi_t2": 0.101,
+  "nmi_pd": 0.1155,
+  "corr_t2": 0.1851,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI630": {
+  "site": "Guys",
+  "nmi_t2": 0.0901,
+  "nmi_pd": 0.0954,
+  "corr_t2": 0.0808,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI640": {
+  "site": "Guys",
+  "nmi_t2": 0.1152,
+  "nmi_pd": 0.1091,
+  "corr_t2": 0.1759,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI661": {
+  "site": "HH",
+  "nmi_t2": 0.1524,
+  "nmi_pd": 0.175,
+  "corr_t2": 0.5002,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI017": {
+  "site": "Guys",
+  "nmi_t2": 0.1381,
+  "nmi_pd": 0.148,
+  "corr_t2": 0.2948,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI028": {
+  "site": "Guys",
+  "nmi_t2": 0.0587,
+  "nmi_pd": 0.0861,
+  "corr_t2": 0.1043,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI039": {
+  "site": "HH",
+  "nmi_t2": 0.0645,
+  "nmi_pd": 0.1042,
+  "corr_t2": 0.2448,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI050": {
+  "site": "Guys",
+  "nmi_t2": 0.1097,
+  "nmi_pd": 0.1105,
+  "corr_t2": 0.0155,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI060": {
+  "site": "Guys",
+  "nmi_t2": 0.1119,
+  "nmi_pd": 0.13,
+  "corr_t2": 0.2735,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI070": {
+  "site": "Guys",
+  "nmi_t2": 0.164,
+  "nmi_pd": 0.1698,
+  "corr_t2": 0.4276,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI080": {
+  "site": "HH",
+  "nmi_t2": 0.1629,
+  "nmi_pd": 0.1884,
+  "corr_t2": 0.5432,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI091": {
+  "site": "Guys",
+  "nmi_t2": 0.107,
+  "nmi_pd": 0.1194,
+  "corr_t2": 0.2244,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI101": {
+  "site": "Guys",
+  "nmi_t2": 0.089,
+  "nmi_pd": 0.1026,
+  "corr_t2": 0.1578,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI111": {
+  "site": "Guys",
+  "nmi_t2": 0.0889,
+  "nmi_pd": 0.104,
+  "corr_t2": 0.1893,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI122": {
+  "site": "Guys",
+  "nmi_t2": 0.0992,
+  "nmi_pd": 0.1388,
+  "corr_t2": 0.4028,
+  "t2_source": "identity",
+  "pd_source": "registered"
+ },
+ "IXI135": {
+  "site": "Guys",
+  "nmi_t2": 0.0956,
+  "nmi_pd": 0.1079,
+  "corr_t2": 0.222,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI145": {
+  "site": "Guys",
+  "nmi_t2": 0.0791,
+  "nmi_pd": 0.0751,
+  "corr_t2": -0.0429,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI159": {
+  "site": "HH",
+  "nmi_t2": 0.1105,
+  "nmi_pd": 0.1563,
+  "corr_t2": 0.4647,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI169": {
+  "site": "Guys",
+  "nmi_t2": 0.1525,
+  "nmi_pd": 0.1494,
+  "corr_t2": 0.3001,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI180": {
+  "site": "HH",
+  "nmi_t2": 0.1309,
+  "nmi_pd": 0.1702,
+  "corr_t2": 0.4895,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI193": {
+  "site": "Guys",
+  "nmi_t2": 0.1272,
+  "nmi_pd": 0.1357,
+  "corr_t2": 0.3394,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI204": {
+  "site": "HH",
+  "nmi_t2": 0.1449,
+  "nmi_pd": 0.1751,
+  "corr_t2": 0.5102,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI214": {
+  "site": "HH",
+  "nmi_t2": 0.1515,
+  "nmi_pd": 0.1954,
+  "corr_t2": 0.5392,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI226": {
+  "site": "HH",
+  "nmi_t2": 0.1256,
+  "nmi_pd": 0.1535,
+  "corr_t2": 0.4625,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI237": {
+  "site": "Guys",
+  "nmi_t2": 0.1963,
+  "nmi_pd": 0.2064,
+  "corr_t2": 0.4592,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI249": {
+  "site": "Guys",
+  "nmi_t2": 0.1222,
+  "nmi_pd": 0.1322,
+  "corr_t2": 0.2601,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI259": {
+  "site": "HH",
+  "nmi_t2": 0.1378,
+  "nmi_pd": 0.1448,
+  "corr_t2": 0.4722,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI269": {
+  "site": "Guys",
+  "nmi_t2": 0.1411,
+  "nmi_pd": 0.1445,
+  "corr_t2": 0.384,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI284": {
+  "site": "HH",
+  "nmi_t2": 0.1369,
+  "nmi_pd": 0.1562,
+  "corr_t2": 0.4772,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI294": {
+  "site": "IOP",
+  "nmi_t2": 0.1872,
+  "nmi_pd": 0.2039,
+  "corr_t2": 0.6316,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI305": {
+  "site": "IOP",
+  "nmi_t2": 0.2221,
+  "nmi_pd": 0.2326,
+  "corr_t2": 0.6587,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI316": {
+  "site": "HH",
+  "nmi_t2": 0.1179,
+  "nmi_pd": 0.1349,
+  "corr_t2": 0.4476,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI327": {
+  "site": "HH",
+  "nmi_t2": 0.0824,
+  "nmi_pd": 0.1035,
+  "corr_t2": 0.2706,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI337": {
+  "site": "IOP",
+  "nmi_t2": 0.2457,
+  "nmi_pd": 0.2592,
+  "corr_t2": 0.7248,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI351": {
+  "site": "Guys",
+  "nmi_t2": 0.1469,
+  "nmi_pd": 0.1576,
+  "corr_t2": 0.4209,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI363": {
+  "site": "HH",
+  "nmi_t2": 0.1196,
+  "nmi_pd": 0.1424,
+  "corr_t2": 0.4543,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI375": {
+  "site": "Guys",
+  "nmi_t2": 0.1296,
+  "nmi_pd": 0.134,
+  "corr_t2": 0.3294,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI385": {
+  "site": "HH",
+  "nmi_t2": 0.114,
+  "nmi_pd": 0.1278,
+  "corr_t2": 0.4328,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI395": {
+  "site": "IOP",
+  "nmi_t2": 0.1285,
+  "nmi_pd": 0.1324,
+  "corr_t2": 0.5092,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI405": {
+  "site": "Guys",
+  "nmi_t2": 0.1034,
+  "nmi_pd": 0.104,
+  "corr_t2": 0.1541,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI415": {
+  "site": "Guys",
+  "nmi_t2": 0.1573,
+  "nmi_pd": 0.1569,
+  "corr_t2": 0.3375,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI426": {
+  "site": "IOP",
+  "nmi_t2": 0.1352,
+  "nmi_pd": 0.1506,
+  "corr_t2": 0.5423,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI436": {
+  "site": "HH",
+  "nmi_t2": 0.1304,
+  "nmi_pd": 0.155,
+  "corr_t2": 0.4769,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI446": {
+  "site": "HH",
+  "nmi_t2": 0.1466,
+  "nmi_pd": 0.1615,
+  "corr_t2": 0.4246,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI456": {
+  "site": "Guys",
+  "nmi_t2": 0.1515,
+  "nmi_pd": 0.1562,
+  "corr_t2": 0.3907,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI467": {
+  "site": "Guys",
+  "nmi_t2": 0.114,
+  "nmi_pd": 0.1266,
+  "corr_t2": 0.2797,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI479": {
+  "site": "Guys",
+  "nmi_t2": 0.1289,
+  "nmi_pd": 0.1447,
+  "corr_t2": 0.3831,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI489": {
+  "site": "Guys",
+  "nmi_t2": 0.1437,
+  "nmi_pd": 0.1448,
+  "corr_t2": 0.2726,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI499": {
+  "site": "Guys",
+  "nmi_t2": 0.1146,
+  "nmi_pd": 0.1191,
+  "corr_t2": 0.1865,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI511": {
+  "site": "HH",
+  "nmi_t2": 0.1471,
+  "nmi_pd": 0.1525,
+  "corr_t2": 0.4204,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI524": {
+  "site": "HH",
+  "nmi_t2": 0.1544,
+  "nmi_pd": 0.1718,
+  "corr_t2": 0.4922,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI536": {
+  "site": "Guys",
+  "nmi_t2": 0.1555,
+  "nmi_pd": 0.1605,
+  "corr_t2": 0.3901,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI548": {
+  "site": "IOP",
+  "nmi_t2": 0.2015,
+  "nmi_pd": 0.2181,
+  "corr_t2": 0.6112,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI559": {
+  "site": "HH",
+  "nmi_t2": 0.2124,
+  "nmi_pd": 0.2082,
+  "corr_t2": 0.5291,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI571": {
+  "site": "IOP",
+  "nmi_t2": 0.2155,
+  "nmi_pd": 0.2345,
+  "corr_t2": 0.6527,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI584": {
+  "site": "Guys",
+  "nmi_t2": 0.1129,
+  "nmi_pd": 0.1184,
+  "corr_t2": 0.2426,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI595": {
+  "site": "IOP",
+  "nmi_t2": 0.2339,
+  "nmi_pd": 0.2459,
+  "corr_t2": 0.6412,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI607": {
+  "site": "Guys",
+  "nmi_t2": 0.1383,
+  "nmi_pd": 0.1363,
+  "corr_t2": 0.199,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI618": {
+  "site": "Guys",
+  "nmi_t2": 0.0487,
+  "nmi_pd": 0.0586,
+  "corr_t2": 0.171,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI631": {
+  "site": "HH",
+  "nmi_t2": 0.1128,
+  "nmi_pd": 0.1316,
+  "corr_t2": 0.4446,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI641": {
+  "site": "Guys",
+  "nmi_t2": 0.1227,
+  "nmi_pd": 0.1275,
+  "corr_t2": 0.182,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI019": {
+  "site": "Guys",
+  "nmi_t2": 0.0801,
+  "nmi_pd": 0.0754,
+  "corr_t2": 0.0995,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI029": {
+  "site": "Guys",
+  "nmi_t2": 0.1058,
+  "nmi_pd": 0.1158,
+  "corr_t2": 0.2374,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI040": {
+  "site": "Guys",
+  "nmi_t2": 0.1654,
+  "nmi_pd": 0.1667,
+  "corr_t2": 0.3629,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI051": {
+  "site": "HH",
+  "nmi_t2": 0.1571,
+  "nmi_pd": 0.1884,
+  "corr_t2": 0.4998,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI061": {
+  "site": "Guys",
+  "nmi_t2": 0.1347,
+  "nmi_pd": 0.1506,
+  "corr_t2": 0.3337,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI071": {
+  "site": "Guys",
+  "nmi_t2": 0.1537,
+  "nmi_pd": 0.1709,
+  "corr_t2": 0.4611,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI081": {
+  "site": "Guys",
+  "nmi_t2": 0.125,
+  "nmi_pd": 0.1344,
+  "corr_t2": 0.2085,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI092": {
+  "site": "HH",
+  "nmi_t2": 0.115,
+  "nmi_pd": 0.1477,
+  "corr_t2": 0.4702,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI102": {
+  "site": "HH",
+  "nmi_t2": 0.1354,
+  "nmi_pd": 0.1654,
+  "corr_t2": 0.5084,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI112": {
+  "site": "Guys",
+  "nmi_t2": 0.1124,
+  "nmi_pd": 0.1232,
+  "corr_t2": 0.2774,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI123": {
+  "site": "Guys",
+  "nmi_t2": 0.1649,
+  "nmi_pd": 0.1766,
+  "corr_t2": 0.5114,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI136": {
+  "site": "HH",
+  "nmi_t2": 0.0772,
+  "nmi_pd": 0.1209,
+  "corr_t2": 0.3626,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI146": {
+  "site": "HH",
+  "nmi_t2": 0.1091,
+  "nmi_pd": 0.1396,
+  "corr_t2": 0.4323,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI160": {
+  "site": "HH",
+  "nmi_t2": 0.1256,
+  "nmi_pd": 0.1309,
+  "corr_t2": 0.4634,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI170": {
+  "site": "Guys",
+  "nmi_t2": 0.154,
+  "nmi_pd": 0.1655,
+  "corr_t2": 0.4196,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI181": {
+  "site": "Guys",
+  "nmi_t2": 0.0967,
+  "nmi_pd": 0.1088,
+  "corr_t2": 0.1531,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI194": {
+  "site": "Guys",
+  "nmi_t2": 0.1328,
+  "nmi_pd": 0.1386,
+  "corr_t2": 0.2987,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI205": {
+  "site": "HH",
+  "nmi_t2": 0.1092,
+  "nmi_pd": 0.1353,
+  "corr_t2": 0.4466,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI216": {
+  "site": "HH",
+  "nmi_t2": 0.0913,
+  "nmi_pd": 0.115,
+  "corr_t2": 0.3853,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI227": {
+  "site": "Guys",
+  "nmi_t2": 0.1245,
+  "nmi_pd": 0.1406,
+  "corr_t2": 0.2893,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI238": {
+  "site": "IOP",
+  "nmi_t2": 0.2253,
+  "nmi_pd": 0.2386,
+  "corr_t2": 0.6705,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI250": {
+  "site": "Guys",
+  "nmi_t2": 0.1324,
+  "nmi_pd": 0.1435,
+  "corr_t2": 0.4078,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI260": {
+  "site": "HH",
+  "nmi_t2": 0.0883,
+  "nmi_pd": 0.1058,
+  "corr_t2": 0.3865,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI270": {
+  "site": "Guys",
+  "nmi_t2": 0.0925,
+  "nmi_pd": 0.0995,
+  "corr_t2": 0.2669,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI285": {
+  "site": "Guys",
+  "nmi_t2": 0.0949,
+  "nmi_pd": 0.0987,
+  "corr_t2": 0.1644,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI295": {
+  "site": "HH",
+  "nmi_t2": 0.1279,
+  "nmi_pd": 0.1469,
+  "corr_t2": 0.4842,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI306": {
+  "site": "IOP",
+  "nmi_t2": 0.2295,
+  "nmi_pd": 0.2434,
+  "corr_t2": 0.6793,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI317": {
+  "site": "Guys",
+  "nmi_t2": 0.1474,
+  "nmi_pd": 0.1569,
+  "corr_t2": 0.3063,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI328": {
+  "site": "HH",
+  "nmi_t2": 0.1333,
+  "nmi_pd": 0.1485,
+  "corr_t2": 0.4479,
+  "t2_source": "identity",
+  "pd_source": "registered"
+ },
+ "IXI338": {
+  "site": "HH",
+  "nmi_t2": 0.1203,
+  "nmi_pd": 0.1265,
+  "corr_t2": 0.4546,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI353": {
+  "site": "HH",
+  "nmi_t2": 0.1486,
+  "nmi_pd": 0.1739,
+  "corr_t2": 0.5153,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI364": {
+  "site": "Guys",
+  "nmi_t2": 0.1178,
+  "nmi_pd": 0.1234,
+  "corr_t2": 0.2554,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI376": {
+  "site": "Guys",
+  "nmi_t2": 0.1749,
+  "nmi_pd": 0.1805,
+  "corr_t2": 0.3878,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI386": {
+  "site": "HH",
+  "nmi_t2": 0.1723,
+  "nmi_pd": 0.1923,
+  "corr_t2": 0.5263,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI396": {
+  "site": "HH",
+  "nmi_t2": 0.1293,
+  "nmi_pd": 0.1519,
+  "corr_t2": 0.4813,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI406": {
+  "site": "Guys",
+  "nmi_t2": 0.1337,
+  "nmi_pd": 0.135,
+  "corr_t2": 0.2521,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI416": {
+  "site": "Guys",
+  "nmi_t2": 0.1442,
+  "nmi_pd": 0.1591,
+  "corr_t2": 0.3652,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI427": {
+  "site": "IOP",
+  "nmi_t2": 0.1682,
+  "nmi_pd": 0.1713,
+  "corr_t2": 0.5877,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI437": {
+  "site": "HH",
+  "nmi_t2": 0.1503,
+  "nmi_pd": 0.1651,
+  "corr_t2": 0.4769,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI447": {
+  "site": "Guys",
+  "nmi_t2": 0.1588,
+  "nmi_pd": 0.1516,
+  "corr_t2": 0.3416,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI457": {
+  "site": "Guys",
+  "nmi_t2": 0.1331,
+  "nmi_pd": 0.1431,
+  "corr_t2": 0.2806,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI468": {
+  "site": "Guys",
+  "nmi_t2": 0.1225,
+  "nmi_pd": 0.1188,
+  "corr_t2": 0.225,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI480": {
+  "site": "Guys",
+  "nmi_t2": 0.1669,
+  "nmi_pd": 0.1772,
+  "corr_t2": 0.4204,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI490": {
+  "site": "Guys",
+  "nmi_t2": 0.1449,
+  "nmi_pd": 0.1505,
+  "corr_t2": 0.3408,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI501": {
+  "site": "Guys",
+  "nmi_t2": 0.1709,
+  "nmi_pd": 0.1738,
+  "corr_t2": 0.3667,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI512": {
+  "site": "Guys",
+  "nmi_t2": 0.1045,
+  "nmi_pd": 0.1068,
+  "corr_t2": 0.2225,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI525": {
+  "site": "HH",
+  "nmi_t2": 0.1051,
+  "nmi_pd": 0.1207,
+  "corr_t2": 0.4148,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI537": {
+  "site": "HH",
+  "nmi_t2": 0.1238,
+  "nmi_pd": 0.1413,
+  "corr_t2": 0.3841,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI549": {
+  "site": "Guys",
+  "nmi_t2": 0.1477,
+  "nmi_pd": 0.1502,
+  "corr_t2": 0.4145,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI560": {
+  "site": "Guys",
+  "nmi_t2": 0.1341,
+  "nmi_pd": 0.1391,
+  "corr_t2": 0.3182,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI572": {
+  "site": "HH",
+  "nmi_t2": 0.1772,
+  "nmi_pd": 0.1917,
+  "corr_t2": 0.5536,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI585": {
+  "site": "Guys",
+  "nmi_t2": 0.1225,
+  "nmi_pd": 0.127,
+  "corr_t2": 0.3849,
+  "t2_source": "identity",
+  "pd_source": "registered"
+ },
+ "IXI596": {
+  "site": "IOP",
+  "nmi_t2": 0.1684,
+  "nmi_pd": 0.1861,
+  "corr_t2": 0.6307,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI608": {
+  "site": "HH",
+  "nmi_t2": 0.1083,
+  "nmi_pd": 0.1224,
+  "corr_t2": 0.3671,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI619": {
+  "site": "Guys",
+  "nmi_t2": 0.1215,
+  "nmi_pd": 0.1341,
+  "corr_t2": 0.2927,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI632": {
+  "site": "HH",
+  "nmi_t2": 0.1145,
+  "nmi_pd": 0.1358,
+  "corr_t2": 0.4096,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI642": {
+  "site": "Guys",
+  "nmi_t2": 0.0934,
+  "nmi_pd": 0.1058,
+  "corr_t2": 0.2465,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI020": {
+  "site": "Guys",
+  "nmi_t2": 0.1016,
+  "nmi_pd": 0.1183,
+  "corr_t2": 0.1665,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI030": {
+  "site": "Guys",
+  "nmi_t2": 0.1244,
+  "nmi_pd": 0.1407,
+  "corr_t2": 0.2865,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI041": {
+  "site": "Guys",
+  "nmi_t2": 0.093,
+  "nmi_pd": 0.1122,
+  "corr_t2": 0.0748,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI052": {
+  "site": "HH",
+  "nmi_t2": 0.1246,
+  "nmi_pd": 0.1637,
+  "corr_t2": 0.4718,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI062": {
+  "site": "Guys",
+  "nmi_t2": 0.0771,
+  "nmi_pd": 0.1033,
+  "corr_t2": 0.2177,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI072": {
+  "site": "HH",
+  "nmi_t2": 0.0918,
+  "nmi_pd": 0.0929,
+  "corr_t2": 0.3492,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI083": {
+  "site": "HH",
+  "nmi_t2": 0.0904,
+  "nmi_pd": 0.1225,
+  "corr_t2": 0.4055,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI093": {
+  "site": "HH",
+  "nmi_t2": 0.1202,
+  "nmi_pd": 0.1407,
+  "corr_t2": 0.384,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI103": {
+  "site": "Guys",
+  "nmi_t2": 0.1285,
+  "nmi_pd": 0.1292,
+  "corr_t2": 0.2211,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI113": {
+  "site": "Guys",
+  "nmi_t2": 0.1718,
+  "nmi_pd": 0.1824,
+  "corr_t2": 0.4496,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI126": {
+  "site": "HH",
+  "nmi_t2": 0.1008,
+  "nmi_pd": 0.1289,
+  "corr_t2": 0.3737,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI137": {
+  "site": "HH",
+  "nmi_t2": 0.1183,
+  "nmi_pd": 0.1482,
+  "corr_t2": 0.4674,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI148": {
+  "site": "HH",
+  "nmi_t2": 0.107,
+  "nmi_pd": 0.1419,
+  "corr_t2": 0.3854,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI161": {
+  "site": "HH",
+  "nmi_t2": 0.1382,
+  "nmi_pd": 0.1527,
+  "corr_t2": 0.4816,
+  "t2_source": "identity",
+  "pd_source": "registered"
+ },
+ "IXI172": {
+  "site": "Guys",
+  "nmi_t2": 0.0993,
+  "nmi_pd": 0.0998,
+  "corr_t2": 0.1013,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI183": {
+  "site": "Guys",
+  "nmi_t2": 0.1221,
+  "nmi_pd": 0.1279,
+  "corr_t2": 0.2235,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI195": {
+  "site": "HH",
+  "nmi_t2": 0.1084,
+  "nmi_pd": 0.1278,
+  "corr_t2": 0.4475,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI206": {
+  "site": "HH",
+  "nmi_t2": 0.1544,
+  "nmi_pd": 0.1554,
+  "corr_t2": 0.5586,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI217": {
+  "site": "HH",
+  "nmi_t2": 0.1017,
+  "nmi_pd": 0.1209,
+  "corr_t2": 0.3749,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI228": {
+  "site": "Guys",
+  "nmi_t2": 0.1578,
+  "nmi_pd": 0.1648,
+  "corr_t2": 0.382,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI239": {
+  "site": "HH",
+  "nmi_t2": 0.1181,
+  "nmi_pd": 0.1334,
+  "corr_t2": 0.4426,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI251": {
+  "site": "Guys",
+  "nmi_t2": 0.1421,
+  "nmi_pd": 0.1463,
+  "corr_t2": 0.3345,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI261": {
+  "site": "HH",
+  "nmi_t2": 0.0748,
+  "nmi_pd": 0.0949,
+  "corr_t2": 0.3195,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI274": {
+  "site": "HH",
+  "nmi_t2": 0.124,
+  "nmi_pd": 0.1307,
+  "corr_t2": 0.4145,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI286": {
+  "site": "Guys",
+  "nmi_t2": 0.1239,
+  "nmi_pd": 0.1317,
+  "corr_t2": 0.3473,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI296": {
+  "site": "HH",
+  "nmi_t2": 0.1423,
+  "nmi_pd": 0.1656,
+  "corr_t2": 0.4787,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI307": {
+  "site": "IOP",
+  "nmi_t2": 0.1599,
+  "nmi_pd": 0.1665,
+  "corr_t2": 0.576,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI318": {
+  "site": "Guys",
+  "nmi_t2": 0.1071,
+  "nmi_pd": 0.1104,
+  "corr_t2": 0.169,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI329": {
+  "site": "HH",
+  "nmi_t2": 0.1247,
+  "nmi_pd": 0.1415,
+  "corr_t2": 0.4407,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI340": {
+  "site": "IOP",
+  "nmi_t2": 0.1537,
+  "nmi_pd": 0.1629,
+  "corr_t2": 0.5559,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI354": {
+  "site": "HH",
+  "nmi_t2": 0.1074,
+  "nmi_pd": 0.1337,
+  "corr_t2": 0.4122,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI365": {
+  "site": "Guys",
+  "nmi_t2": 0.1603,
+  "nmi_pd": 0.1573,
+  "corr_t2": 0.3245,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI377": {
+  "site": "Guys",
+  "nmi_t2": 0.1511,
+  "nmi_pd": 0.1587,
+  "corr_t2": 0.3739,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI387": {
+  "site": "HH",
+  "nmi_t2": 0.1577,
+  "nmi_pd": 0.1701,
+  "corr_t2": 0.4947,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI397": {
+  "site": "Guys",
+  "nmi_t2": 0.1492,
+  "nmi_pd": 0.1575,
+  "corr_t2": 0.4615,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI407": {
+  "site": "Guys",
+  "nmi_t2": 0.1326,
+  "nmi_pd": 0.1366,
+  "corr_t2": 0.2172,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI417": {
+  "site": "Guys",
+  "nmi_t2": 0.093,
+  "nmi_pd": 0.1077,
+  "corr_t2": 0.2906,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI428": {
+  "site": "Guys",
+  "nmi_t2": 0.1707,
+  "nmi_pd": 0.1768,
+  "corr_t2": 0.4263,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI438": {
+  "site": "HH",
+  "nmi_t2": 0.1008,
+  "nmi_pd": 0.1269,
+  "corr_t2": 0.3649,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI448": {
+  "site": "HH",
+  "nmi_t2": 0.1467,
+  "nmi_pd": 0.1547,
+  "corr_t2": 0.4315,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI458": {
+  "site": "Guys",
+  "nmi_t2": 0.0949,
+  "nmi_pd": 0.0943,
+  "corr_t2": 0.1678,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI469": {
+  "site": "IOP",
+  "nmi_t2": 0.1957,
+  "nmi_pd": 0.215,
+  "corr_t2": 0.6454,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI481": {
+  "site": "HH",
+  "nmi_t2": 0.0931,
+  "nmi_pd": 0.1179,
+  "corr_t2": 0.3787,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI491": {
+  "site": "Guys",
+  "nmi_t2": 0.1595,
+  "nmi_pd": 0.1675,
+  "corr_t2": 0.3684,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI502": {
+  "site": "Guys",
+  "nmi_t2": 0.1419,
+  "nmi_pd": 0.1525,
+  "corr_t2": 0.3865,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI515": {
+  "site": "HH",
+  "nmi_t2": 0.1693,
+  "nmi_pd": 0.1857,
+  "corr_t2": 0.5384,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI526": {
+  "site": "HH",
+  "nmi_t2": 0.1435,
+  "nmi_pd": 0.1591,
+  "corr_t2": 0.5431,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI538": {
+  "site": "HH",
+  "nmi_t2": 0.1387,
+  "nmi_pd": 0.1512,
+  "corr_t2": 0.4285,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI550": {
+  "site": "Guys",
+  "nmi_t2": 0.1023,
+  "nmi_pd": 0.1052,
+  "corr_t2": 0.3777,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI561": {
+  "site": "IOP",
+  "nmi_t2": 0.1364,
+  "nmi_pd": 0.1444,
+  "corr_t2": 0.5195,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI573": {
+  "site": "IOP",
+  "nmi_t2": 0.2168,
+  "nmi_pd": 0.228,
+  "corr_t2": 0.6613,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI586": {
+  "site": "HH",
+  "nmi_t2": 0.1191,
+  "nmi_pd": 0.1446,
+  "corr_t2": 0.446,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI597": {
+  "site": "IOP",
+  "nmi_t2": 0.1872,
+  "nmi_pd": 0.199,
+  "corr_t2": 0.6043,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI609": {
+  "site": "HH",
+  "nmi_t2": 0.1373,
+  "nmi_pd": 0.1578,
+  "corr_t2": 0.4807,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI621": {
+  "site": "Guys",
+  "nmi_t2": 0.1262,
+  "nmi_pd": 0.1403,
+  "corr_t2": 0.348,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI633": {
+  "site": "HH",
+  "nmi_t2": 0.1452,
+  "nmi_pd": 0.1618,
+  "corr_t2": 0.4886,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI643": {
+  "site": "HH",
+  "nmi_t2": 0.1113,
+  "nmi_pd": 0.133,
+  "corr_t2": 0.4008,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI021": {
+  "site": "Guys",
+  "nmi_t2": 0.1433,
+  "nmi_pd": 0.1503,
+  "corr_t2": 0.3328,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI031": {
+  "site": "Guys",
+  "nmi_t2": 0.14,
+  "nmi_pd": 0.14,
+  "corr_t2": 0.3019,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI042": {
+  "site": "Guys",
+  "nmi_t2": 0.1019,
+  "nmi_pd": 0.1257,
+  "corr_t2": 0.3685,
+  "t2_source": "identity",
+  "pd_source": "registered"
+ },
+ "IXI053": {
+  "site": "Guys",
+  "nmi_t2": 0.0984,
+  "nmi_pd": 0.1109,
+  "corr_t2": 0.0821,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI063": {
+  "site": "Guys",
+  "nmi_t2": 0.0823,
+  "nmi_pd": 0.0912,
+  "corr_t2": 0.1024,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI073": {
+  "site": "Guys",
+  "nmi_t2": 0.1158,
+  "nmi_pd": 0.1197,
+  "corr_t2": 0.2627,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI084": {
+  "site": "Guys",
+  "nmi_t2": 0.1305,
+  "nmi_pd": 0.1386,
+  "corr_t2": 0.3854,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI094": {
+  "site": "HH",
+  "nmi_t2": 0.1196,
+  "nmi_pd": 0.1416,
+  "corr_t2": 0.4404,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI104": {
+  "site": "HH",
+  "nmi_t2": 0.1196,
+  "nmi_pd": 0.1409,
+  "corr_t2": 0.4705,
+  "t2_source": "identity",
+  "pd_source": "registered"
+ },
+ "IXI114": {
+  "site": "Guys",
+  "nmi_t2": 0.1394,
+  "nmi_pd": 0.1433,
+  "corr_t2": 0.3297,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI127": {
+  "site": "HH",
+  "nmi_t2": 0.1604,
+  "nmi_pd": 0.1858,
+  "corr_t2": 0.5555,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI138": {
+  "site": "Guys",
+  "nmi_t2": 0.1031,
+  "nmi_pd": 0.0618,
+  "corr_t2": 0.2179,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI150": {
+  "site": "HH",
+  "nmi_t2": 0.1641,
+  "nmi_pd": 0.1927,
+  "corr_t2": 0.5574,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI162": {
+  "site": "HH",
+  "nmi_t2": 0.097,
+  "nmi_pd": 0.1147,
+  "corr_t2": 0.3514,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI173": {
+  "site": "HH",
+  "nmi_t2": 0.1407,
+  "nmi_pd": 0.1861,
+  "corr_t2": 0.5049,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI184": {
+  "site": "Guys",
+  "nmi_t2": 0.1224,
+  "nmi_pd": 0.1344,
+  "corr_t2": 0.3132,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI196": {
+  "site": "Guys",
+  "nmi_t2": 0.1346,
+  "nmi_pd": 0.1426,
+  "corr_t2": 0.34,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI207": {
+  "site": "Guys",
+  "nmi_t2": 0.15,
+  "nmi_pd": 0.1513,
+  "corr_t2": 0.3481,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI218": {
+  "site": "HH",
+  "nmi_t2": 0.1112,
+  "nmi_pd": 0.1404,
+  "corr_t2": 0.4315,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI229": {
+  "site": "Guys",
+  "nmi_t2": 0.1224,
+  "nmi_pd": 0.1309,
+  "corr_t2": 0.3187,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI240": {
+  "site": "Guys",
+  "nmi_t2": 0.0922,
+  "nmi_pd": 0.1089,
+  "corr_t2": 0.141,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI252": {
+  "site": "HH",
+  "nmi_t2": 0.1039,
+  "nmi_pd": 0.127,
+  "corr_t2": 0.4311,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI262": {
+  "site": "HH",
+  "nmi_t2": 0.1597,
+  "nmi_pd": 0.1712,
+  "corr_t2": 0.502,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI275": {
+  "site": "HH",
+  "nmi_t2": 0.1297,
+  "nmi_pd": 0.1336,
+  "corr_t2": 0.4969,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI287": {
+  "site": "Guys",
+  "nmi_t2": 0.1493,
+  "nmi_pd": 0.1545,
+  "corr_t2": 0.2345,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI297": {
+  "site": "Guys",
+  "nmi_t2": 0.0953,
+  "nmi_pd": 0.101,
+  "corr_t2": 0.3227,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI308": {
+  "site": "Guys",
+  "nmi_t2": 0.1046,
+  "nmi_pd": 0.1145,
+  "corr_t2": 0.2026,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI319": {
+  "site": "Guys",
+  "nmi_t2": 0.1181,
+  "nmi_pd": 0.1161,
+  "corr_t2": 0.2328,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI330": {
+  "site": "Guys",
+  "nmi_t2": 0.0654,
+  "nmi_pd": 0.0761,
+  "corr_t2": 0.0789,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI341": {
+  "site": "Guys",
+  "nmi_t2": 0.1229,
+  "nmi_pd": 0.1264,
+  "corr_t2": 0.2758,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI356": {
+  "site": "HH",
+  "nmi_t2": 0.1248,
+  "nmi_pd": 0.1443,
+  "corr_t2": 0.4716,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI367": {
+  "site": "Guys",
+  "nmi_t2": 0.1489,
+  "nmi_pd": 0.1528,
+  "corr_t2": 0.3898,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI378": {
+  "site": "IOP",
+  "nmi_t2": 0.1337,
+  "nmi_pd": 0.1386,
+  "corr_t2": 0.5851,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI388": {
+  "site": "IOP",
+  "nmi_t2": 0.1206,
+  "nmi_pd": 0.1279,
+  "corr_t2": 0.5109,
+  "t2_source": "identity",
+  "pd_source": "registered"
+ },
+ "IXI398": {
+  "site": "Guys",
+  "nmi_t2": 0.1602,
+  "nmi_pd": 0.1739,
+  "corr_t2": 0.4692,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI408": {
+  "site": "Guys",
+  "nmi_t2": 0.1736,
+  "nmi_pd": 0.1821,
+  "corr_t2": 0.4284,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI418": {
+  "site": "Guys",
+  "nmi_t2": 0.145,
+  "nmi_pd": 0.1514,
+  "corr_t2": 0.375,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI429": {
+  "site": "Guys",
+  "nmi_t2": 0.165,
+  "nmi_pd": 0.171,
+  "corr_t2": 0.4282,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI439": {
+  "site": "HH",
+  "nmi_t2": 0.1644,
+  "nmi_pd": 0.1858,
+  "corr_t2": 0.5192,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI449": {
+  "site": "Guys",
+  "nmi_t2": 0.1014,
+  "nmi_pd": 0.111,
+  "corr_t2": 0.2673,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI459": {
+  "site": "Guys",
+  "nmi_t2": 0.1915,
+  "nmi_pd": 0.2027,
+  "corr_t2": 0.5165,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI470": {
+  "site": "IOP",
+  "nmi_t2": 0.1344,
+  "nmi_pd": 0.1458,
+  "corr_t2": 0.5423,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI482": {
+  "site": "HH",
+  "nmi_t2": 0.1319,
+  "nmi_pd": 0.1428,
+  "corr_t2": 0.4551,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI492": {
+  "site": "Guys",
+  "nmi_t2": 0.1187,
+  "nmi_pd": 0.1407,
+  "corr_t2": 0.3714,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI503": {
+  "site": "Guys",
+  "nmi_t2": 0.0759,
+  "nmi_pd": 0.0867,
+  "corr_t2": 0.1202,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI516": {
+  "site": "HH",
+  "nmi_t2": 0.1244,
+  "nmi_pd": 0.1409,
+  "corr_t2": 0.4513,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI527": {
+  "site": "HH",
+  "nmi_t2": 0.094,
+  "nmi_pd": 0.1128,
+  "corr_t2": 0.4179,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI539": {
+  "site": "Guys",
+  "nmi_t2": 0.0863,
+  "nmi_pd": 0.091,
+  "corr_t2": 0.2514,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI551": {
+  "site": "Guys",
+  "nmi_t2": 0.125,
+  "nmi_pd": 0.1323,
+  "corr_t2": 0.2823,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI562": {
+  "site": "Guys",
+  "nmi_t2": 0.2175,
+  "nmi_pd": 0.2204,
+  "corr_t2": 0.4923,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI574": {
+  "site": "IOP",
+  "nmi_t2": 0.1871,
+  "nmi_pd": 0.1849,
+  "corr_t2": 0.607,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI587": {
+  "site": "Guys",
+  "nmi_t2": 0.117,
+  "nmi_pd": 0.1279,
+  "corr_t2": 0.2484,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI598": {
+  "site": "HH",
+  "nmi_t2": 0.1068,
+  "nmi_pd": 0.1249,
+  "corr_t2": 0.4331,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI610": {
+  "site": "HH",
+  "nmi_t2": 0.0938,
+  "nmi_pd": 0.1187,
+  "corr_t2": 0.3719,
+  "t2_source": "registered",
+  "pd_source": "identity"
+ },
+ "IXI622": {
+  "site": "Guys",
+  "nmi_t2": 0.1096,
+  "nmi_pd": 0.1161,
+  "corr_t2": 0.2192,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI634": {
+  "site": "HH",
+  "nmi_t2": 0.1228,
+  "nmi_pd": 0.1446,
+  "corr_t2": 0.4436,
+  "t2_source": "registered",
+  "pd_source": "registered"
+ },
+ "IXI644": {
+  "site": "Guys",
+  "nmi_t2": 0.133,
+  "nmi_pd": 0.1408,
+  "corr_t2": 0.3125,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI002": {
+  "site": "Guys",
+  "nmi_t2": 0.1338,
+  "nmi_pd": 0.1456,
+  "corr_t2": 0.3869,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI013": {
+  "site": "HH",
+  "nmi_t2": 0.1064,
+  "nmi_pd": 0.1269,
+  "corr_t2": 0.3915,
+  "t2_source": "identity",
+  "pd_source": "identity"
+ },
+ "IXI662": {
+  "site": "Guys",
+  "nmi_t2": 0.1143,
+  "nmi_pd": 0.1197,
+  "corr_t2": 0.1712,
+  "t2_source": "identity",
   "pd_source": "identity"
  }
 }

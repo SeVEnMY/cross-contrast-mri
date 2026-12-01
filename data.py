@@ -120,3 +120,127 @@ class ValSliceDataset(Dataset):
         # (B, 1, H, W) prediction as (1, B, H, W) and silently corrupts
         # every masked metric (caught in the first smoke run, 2026-12-01)
         return x, y, target, torch.from_numpy(mask)[None]
+
+
+# --------------------------------------------------------------------------
+# Task 2 — one source contrast corrupted (or dropped); see corruptions.py
+# --------------------------------------------------------------------------
+from corruptions import (ARTIFACTS, LEVELS, corrupt,  # noqa: E402
+                         reliability_from_severity)
+
+EVAL_SEED = 20261201  # fixes every evaluation corruption draw
+
+
+class Task2TrainDataset(Dataset):
+    """Task 1 sampling plus an online degradation of one source contrast.
+
+    Per item (seeded by (seed, epoch, idx), so reproducible and independent
+    of worker assignment): with probability ``p_clean`` both sources stay
+    clean; with ``p_drop`` one source is dropped (zero-filled, reliability
+    0); otherwise one source gets one artifact family at a severity drawn
+    uniformly from [min_severity, 1]. Returns ``x`` (2, H, W), ``y``
+    (1, H, W), ``target`` and the true per-source reliability ``r`` (2,).
+    """
+
+    def __init__(self, slices_dir, subjects, seed=0, p_clean=0.2,
+                 p_drop=0.15, min_severity=0.05, artifacts=ARTIFACTS):
+        self.store = _SliceStore(slices_dir, subjects)
+        self.seed = seed
+        self.epoch = 0
+        self.p_clean = p_clean
+        self.p_drop = p_drop
+        self.min_severity = min_severity
+        self.artifacts = tuple(artifacts)
+
+    def __len__(self):
+        return len(self.store)
+
+    def set_epoch(self, epoch):
+        self.epoch = epoch
+
+    def __getitem__(self, idx):
+        rng = np.random.default_rng([self.seed, self.epoch, idx])
+        stack = self.store.slice_contrasts(idx)
+        target = int(rng.integers(0, 3))
+        if rng.random() < 0.5:
+            stack = stack[:, :, ::-1]
+        src = [c for c in range(3) if c != target]
+        x = np.ascontiguousarray(stack[src])
+        y = np.ascontiguousarray(stack[target:target + 1])
+        r = np.ones(2, dtype=np.float32)
+        u = rng.random()
+        k = int(rng.integers(0, 2))
+        if u < self.p_clean:
+            pass
+        elif u < self.p_clean + self.p_drop:
+            x[k] = 0.0
+            r[k] = 0.0
+        else:
+            art = self.artifacts[int(rng.integers(0, len(self.artifacts)))]
+            sev = float(rng.uniform(self.min_severity, 1.0))
+            x[k] = corrupt(x[k], art, sev, rng)
+            r[k] = reliability_from_severity(sev)
+        return (torch.from_numpy(x), torch.from_numpy(y), target,
+                torch.from_numpy(r))
+
+
+class Task2EvalDataset(Dataset):
+    """Deterministic Task 2 evaluation set: every slice x every target.
+
+    ``condition``:
+      - ``"clean"``                both sources clean
+      - ``"mixed"``                per item, a fixed pseudo-random artifact
+                                   family and one of the three levels
+                                   (the per-epoch validation condition)
+      - ``(artifact, severity)``   that artifact at that severity
+    ``action``: ``"keep"`` feeds the corrupted source; ``"drop"`` zero-fills
+    it instead (reliability 0) — the discard arm of the threshold analysis.
+
+    Which source is affected depends only on (slice, target), so every
+    condition and both actions degrade the same source of the same item,
+    and every model sees identical corruptions.
+    """
+
+    def __init__(self, slices_dir=None, subjects=None, condition="clean",
+                 action="keep", store=None, limit_items=None):
+        self.store = store if store is not None \
+            else _SliceStore(slices_dir, subjects)
+        self.condition = condition
+        self.action = action
+        items = [(i, t) for i in range(len(self.store)) for t in range(3)]
+        if limit_items and limit_items < len(items):
+            step = len(items) // limit_items
+            items = items[::step][:limit_items]
+        self.items = items
+
+    def __len__(self):
+        return len(self.items)
+
+    def __getitem__(self, j):
+        i, target = self.items[j]
+        stack = self.store.slice_contrasts(i)
+        src = [c for c in range(3) if c != target]
+        x = np.ascontiguousarray(stack[src])
+        y = np.ascontiguousarray(stack[target:target + 1])
+        mask = brain_mask(stack[target])
+        r = np.ones(2, dtype=np.float32)
+        pick = np.random.default_rng([EVAL_SEED, i, target])
+        k = int(pick.integers(0, 2))
+        mixed_art = int(pick.integers(0, len(ARTIFACTS)))
+        mixed_lvl = int(pick.integers(0, len(LEVELS)))
+        if self.condition != "clean":
+            if self.condition == "mixed":
+                art, sev = ARTIFACTS[mixed_art], LEVELS[mixed_lvl][1]
+            else:
+                art, sev = self.condition
+            if self.action == "drop":
+                x[k] = 0.0
+                r[k] = 0.0
+            else:
+                rng = np.random.default_rng(
+                    [EVAL_SEED, i, target, ARTIFACTS.index(art),
+                     int(round(sev * 1000))])
+                x[k] = corrupt(x[k], art, sev, rng)
+                r[k] = reliability_from_severity(sev)
+        return (torch.from_numpy(x), torch.from_numpy(y), target,
+                torch.from_numpy(mask)[None], torch.from_numpy(r))

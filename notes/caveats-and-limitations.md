@@ -71,6 +71,20 @@ design rationale; this file is the disclosure checklist.
    protocol. We re-run SynDiff on our splits; any table quoting literature
    numbers must carry this caveat.
 
+9a. **Motion simulation is an in-plane approximation.** Task 2 motion is
+    simulated per 2D slice (k-space lines assembled from rigidly moved
+    copies of the slice: in-plane rotation + translation). Through-plane
+    motion and 3D rotation are not modelled, and the simulation is our own
+    implementation of the TorchIO `RandomMotion` idea, not a call to
+    TorchIO. Ghosting / bias field / Rician follow the TorchIO / MONAI
+    models but are likewise re-implemented (`corruptions.py`). Item 8's
+    wording ("TorchIO `RandomMotion`") must be adjusted accordingly.
+9b. **Corrupted inputs are not re-normalized.** A corrupted source keeps
+    the z-score parameters of its clean volume; a real corrupted scan
+    would be normalized from its own statistics.
+9c. **Task 2 models receive the target contrast as an input code**; Task 1
+    baselines do not (see TRAINING.md, Task 2).
+
 ## C. Limitations (state in Discussion)
 
 10. **Healthy volunteers only.** IXI contains no pathology; claims are

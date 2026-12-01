@@ -165,3 +165,54 @@ projected total queue cost ≈ $25–30 at $0.70/hr.
   (`gen_*_<epoch>.pth` / `content.pth` in
   `external/syndiff_out/syndiff_t1t2/`) under the metric conventions
   above, as single-source translations (T2→T1 and T1→T2).
+
+## Task 2 — corrupted-source synthesis (implemented 2026-12-01, not yet run)
+
+Code: `corruptions.py`, `reliability.py`, `train_task2.py`,
+`eval_task2.py`, `configs/nafnet32_task2_{blind,oracle,inferred}_seed0.yaml`,
+Task 2 datasets at the end of `data.py`. `train.py` is untouched. Status at
+the time of writing: the corruption code and dataset logic were exercised
+off-pod on synthetic data (numpy only); **nothing involving torch has been
+run yet** — `scripts/smoke_task2.sh` is the first execution.
+
+Decisions as implemented (the three open items in the project context,
+taken at their recommended defaults; each is one config/code switch):
+
+1. **Inferred-reliability supervision: direct.** A small head regresses
+   the true per-source reliability (auxiliary L1, `loss.reliability_weight`);
+   the synthesis loss also back-propagates into the head unless
+   `task2.detach_reliability: true`.
+2. **Corruption level: slice-level, online, on CPU** in the dataloader
+   (`corruptions.py`, pure numpy; ~1–12 ms per slice). Ghosting and bias
+   field match the TorchIO models; Rician matches the MONAI model; motion
+   is an in-plane slice-FFT approximation of TorchIO `RandomMotion`.
+   TorchIO/MONAI themselves are not dependencies.
+3. **Reliability representation: one scalar per source**, broadcast to a
+   constant map: 1 = clean, 0 = dropped, `1 - 0.9 * severity` if corrupted.
+
+Things that differ from Task 1 and must be stated in the paper:
+
+- **Target code.** Every Task 2 model also receives a one-hot of the
+  target contrast (3 constant maps). With a source dropped, the target is
+  no longer identifiable from the inputs ([T1, 0] could ask for T2 or PD).
+  Task 1 baselines do not have this input, so Task 1 and Task 2 clean-input
+  numbers come from slightly different models.
+- **Training mix** per sample: 20% both clean, 15% one source dropped,
+  65% one source corrupted (one of four artifact families, severity
+  ~ U[0.05, 1]). Only one source is ever degraded.
+- **Severity scale** (strength at severity 1; levels mild / moderate /
+  severe = 1/3, 2/3, 1): Rician sigma = 20% of mean brain signal; bias
+  peak log-gain 0.6 (gain 0.55–1.82); ghosting attenuates every n-th line
+  (n in 4–10) by 80%; motion up to 8° / 8 px with 90% of k-space lines
+  acquired while displaced. For motion, severity scales both amplitude
+  and the displaced share of k-space — amplitude alone saturates.
+- **No re-normalization** after corruption: the corrupted slice keeps the
+  clean volume's z-score parameters.
+- **Validation during training**: `clean` and `mixed` (a fixed
+  pseudo-random artifact x level per item), full val split; `best.pt` is
+  chosen on `mixed_psnr_avg`. The severity grid and keep-vs-drop
+  comparison come from `eval_task2.py` afterwards; it also accepts Task 1
+  checkpoints (keep conditions only) as the no-augmentation reference.
+
+Pod smoke test (CPU only, separate clone, results pushed to the branch
+`results/task2-smoke`): see the header of `scripts/smoke_task2.sh`.

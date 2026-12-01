@@ -1,0 +1,23 @@
+# Task 1 baseline: NAFNet-width32, seed 0. Shared recipe — see TRAINING.md.
+run_name: nafnet32_task1_seed0
+model: nafnet32
+seed: 0
+data:
+  slices_dir: data/slices
+  splits_dir: splits
+train:
+  epochs: 20            # finalized 2026-11-30 from full-data timing runs: U-Net 0.08 s/step, NAFNet ~0.165 s/step (2,267 steps/epoch) + ~1.5 min/epoch full-val overhead -> ~1.5 hr (U-Net) + ~2.6 hr (NAFNet) sequential, ~$2.90 total at $0.70/hr. 20 kept for cross-baseline consistency.
+  batch_size: 16
+  lr: 0.0002
+  min_lr: 0.000001
+  warmup_steps: 500
+  weight_decay: 0.0001
+  betas: [0.9, 0.999]
+  grad_clip: 1.0
+  amp: true             # bf16 autocast
+  num_workers: 4
+val:
+  batch_size: 32
+  lpips_subjects: 12    # LPIPS on a fixed 12-subject val subset; PSNR/SSIM full val
+loss:
+  ssim_weight: 1.0      # loss = L1 + 1.0 * (1 - SSIM), full image, z-score space

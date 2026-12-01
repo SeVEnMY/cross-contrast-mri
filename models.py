@@ -1,6 +1,6 @@
 """Baseline models for cross-contrast MRI synthesis (Task 1 / Task 2).
 
-Two architectures, both mapping a 2-channel input (the two available
+Three architectures, all mapping a 2-channel input (the two available
 contrasts, z-scored) to a 1-channel prediction of the held-out contrast:
 
 - ``UNet``: the field's standard 2D U-Net workhorse, modernized in the usual
@@ -18,7 +18,27 @@ contrasts, z-scored) to a 1-channel prediction of the held-out contrast:
   Citation: Chen et al., ECCV 2022. The official implementation is
   MIT-licensed (https://github.com/megvii-research/NAFNet).
 
-Both baselines predict the target contrast directly (no global residual):
+- ``Restormer``: a clean-room implementation of the architecture from
+  Zamir et al., "Restormer: Efficient Transformer for High-Resolution
+  Image Restoration", CVPR 2022 (arXiv:2111.09881), in the official
+  configuration (dim 48, encoder/latent blocks [4, 6, 6, 8], refinement
+  4, heads [1, 2, 4, 8], GDFN expansion 2.66, WithBias LayerNorm):
+  Transformer blocks built from MDTA (multi-DConv-head transposed
+  self-attention — attention across channels, with depthwise-conv
+  QKV projections) and GDFN (gated depthwise-conv feed-forward), a
+  4-level encoder-decoder with PixelUnshuffle/PixelShuffle resampling
+  (the same Downsample/Upsample modules as NAFNet above) and 1x1
+  channel-reduction after the level-3/2 skip concatenations.
+  Implemented here from the paper's description; no code was copied
+  from the official repository. One deliberate deviation: the paper's
+  global residual (output = prediction + input image) is dropped —
+  our input and target are different contrasts with different channel
+  counts, so an identity shortcut does not exist (same reasoning as
+  the other baselines). Citation: Zamir et al., CVPR 2022. The
+  official implementation is Apache-2.0-licensed
+  (https://github.com/swz30/Restormer).
+
+All baselines predict the target contrast directly (no global residual):
 the input has 2 channels and the target is a *different* contrast, so an
 identity shortcut does not exist. Residual prediction enters with the
 proposed method (DESIGN.md section 4), not the baselines.
@@ -231,16 +251,201 @@ class NAFNet(nn.Module):
         return self.ending(x)
 
 
+# --------------------------------------------------------------------------
+# Restormer (Zamir et al., CVPR 2022) — official configuration
+# --------------------------------------------------------------------------
+
+class BiasFreeLayerNorm(nn.Module):
+    """LayerNorm over channels at each spatial location, without mean
+    subtraction or bias (Restormer's BiasFree variant)."""
+
+    def __init__(self, channels, eps=1e-5):
+        super().__init__()
+        self.weight = nn.Parameter(torch.ones(channels))
+        self.eps = eps
+
+    def forward(self, x):
+        var = x.var(dim=1, keepdim=True, unbiased=False)
+        x = x / torch.sqrt(var + self.eps)
+        return x * self.weight[None, :, None, None]
+
+
+class WithBiasLayerNorm(nn.Module):
+    """LayerNorm over channels at each spatial location, with learnable
+    weight and bias (Restormer's default WithBias variant)."""
+
+    def __init__(self, channels, eps=1e-5):
+        super().__init__()
+        self.weight = nn.Parameter(torch.ones(channels))
+        self.bias = nn.Parameter(torch.zeros(channels))
+        self.eps = eps
+
+    def forward(self, x):
+        mu = x.mean(dim=1, keepdim=True)
+        var = x.var(dim=1, keepdim=True, unbiased=False)
+        x = (x - mu) / torch.sqrt(var + self.eps)
+        return x * self.weight[None, :, None, None] + self.bias[None, :, None, None]
+
+
+def _restormer_norm(kind, channels):
+    if kind == "BiasFree":
+        return BiasFreeLayerNorm(channels)
+    return WithBiasLayerNorm(channels)
+
+
+class MDTA(nn.Module):
+    """Multi-DConv-head transposed self-attention.
+
+    Q/K/V come from 1x1 convs followed by 3x3 depthwise convs; attention
+    is computed across the channel dimension (per head, over that head's
+    channel slice), with L2-normalized Q/K and a learnable per-head
+    temperature. Cost is linear in spatial size, which is what makes the
+    transformer usable at 256x256.
+    """
+
+    def __init__(self, dim, num_heads, bias=False):
+        super().__init__()
+        self.num_heads = num_heads
+        self.temperature = nn.Parameter(torch.ones(num_heads, 1, 1))
+        self.qkv = nn.Conv2d(dim, dim * 3, 1, bias=bias)
+        self.qkv_dw = nn.Conv2d(dim * 3, dim * 3, 3, padding=1,
+                                groups=dim * 3, bias=bias)
+        self.proj = nn.Conv2d(dim, dim, 1, bias=bias)
+
+    def forward(self, x):
+        b, c, h, w = x.shape
+        q, k, v = self.qkv_dw(self.qkv(x)).chunk(3, dim=1)
+        head_dim = c // self.num_heads
+        q = q.reshape(b, self.num_heads, head_dim, h * w)
+        k = k.reshape(b, self.num_heads, head_dim, h * w)
+        v = v.reshape(b, self.num_heads, head_dim, h * w)
+        q = F.normalize(q, dim=-1)
+        k = F.normalize(k, dim=-1)
+        attn = torch.softmax((q @ k.transpose(-2, -1)) * self.temperature,
+                             dim=-1)
+        out = (attn @ v).reshape(b, c, h, w)
+        return self.proj(out)
+
+
+class GDFN(nn.Module):
+    """Gated-DConv feed-forward network: project in to 2x hidden
+    channels, depthwise 3x3 conv, split, GELU-gate one half by the
+    other, project out."""
+
+    def __init__(self, dim, expansion=2.66, bias=False):
+        super().__init__()
+        hidden = int(dim * expansion)
+        self.proj_in = nn.Conv2d(dim, hidden * 2, 1, bias=bias)
+        self.dw = nn.Conv2d(hidden * 2, hidden * 2, 3, padding=1,
+                            groups=hidden * 2, bias=bias)
+        self.proj_out = nn.Conv2d(hidden, dim, 1, bias=bias)
+
+    def forward(self, x):
+        a, b = self.dw(self.proj_in(x)).chunk(2, dim=1)
+        return self.proj_out(F.gelu(a) * b)
+
+
+class TransformerBlock(nn.Module):
+    def __init__(self, dim, num_heads, expansion=2.66, bias=False,
+                 norm_type="WithBias"):
+        super().__init__()
+        self.norm1 = _restormer_norm(norm_type, dim)
+        self.attn = MDTA(dim, num_heads, bias=bias)
+        self.norm2 = _restormer_norm(norm_type, dim)
+        self.ffn = GDFN(dim, expansion=expansion, bias=bias)
+
+    def forward(self, x):
+        x = x + self.attn(self.norm1(x))
+        return x + self.ffn(self.norm2(x))
+
+
+class Restormer(nn.Module):
+    """Restormer, official configuration: dim 48, encoder/latent blocks
+    [4, 6, 6, 8], 4 refinement blocks, heads [1, 2, 4, 8].
+
+    4-level encoder-decoder. Skip features are concatenated; 1x1 convs
+    halve the channels after the level-3 and level-2 concatenations,
+    while the level-1 decoder and refinement stage run at 2*dim on the
+    concatenated features, as in the original. No global input residual
+    (see module docstring).
+
+    Gradient checkpointing is applied per Transformer block during
+    training (``grad_ckpt``): at batch 16 on full 256x256 slices the
+    uncheckpointed activations exceed 32 GB (the official training
+    recipe uses 128x128 crops). Checkpointing is a pure memory
+    implementation detail — same batch, loss, and optimizer trajectory
+    up to the usual nondeterminism — at roughly +1 forward of recompute
+    per block in the backward pass.
+    """
+
+    def __init__(self, in_ch=2, out_ch=1, dim=48,
+                 num_blocks=(4, 6, 6, 8), num_refinement_blocks=4,
+                 heads=(1, 2, 4, 8), expansion=2.66, bias=False,
+                 norm_type="WithBias", grad_ckpt=True):
+        super().__init__()
+        self.grad_ckpt = grad_ckpt
+
+        def stage(d, n, h):
+            return nn.ModuleList([
+                TransformerBlock(d, h, expansion=expansion, bias=bias,
+                                 norm_type=norm_type) for _ in range(n)])
+
+        self.patch_embed = nn.Conv2d(in_ch, dim, 3, padding=1, bias=bias)
+
+        self.encoder1 = stage(dim, num_blocks[0], heads[0])
+        self.down1 = Downsample(dim)
+        self.encoder2 = stage(dim * 2, num_blocks[1], heads[1])
+        self.down2 = Downsample(dim * 2)
+        self.encoder3 = stage(dim * 4, num_blocks[2], heads[2])
+        self.down3 = Downsample(dim * 4)
+        self.latent = stage(dim * 8, num_blocks[3], heads[3])
+
+        self.up3 = Upsample(dim * 8)
+        self.reduce3 = nn.Conv2d(dim * 8, dim * 4, 1, bias=bias)
+        self.decoder3 = stage(dim * 4, num_blocks[2], heads[2])
+        self.up2 = Upsample(dim * 4)
+        self.reduce2 = nn.Conv2d(dim * 4, dim * 2, 1, bias=bias)
+        self.decoder2 = stage(dim * 2, num_blocks[1], heads[1])
+        self.up1 = Upsample(dim * 2)
+        self.decoder1 = stage(dim * 2, num_blocks[0], heads[0])
+        self.refinement = stage(dim * 2, num_refinement_blocks, heads[0])
+        self.output = nn.Conv2d(dim * 2, out_ch, 3, padding=1, bias=bias)
+
+    def _run_stage(self, blocks, x):
+        for blk in blocks:
+            if self.grad_ckpt and x.requires_grad:
+                x = torch.utils.checkpoint.checkpoint(
+                    blk, x, use_reentrant=False)
+            else:
+                x = blk(x)
+        return x
+
+    def forward(self, x):
+        e1 = self._run_stage(self.encoder1, self.patch_embed(x))
+        e2 = self._run_stage(self.encoder2, self.down1(e1))
+        e3 = self._run_stage(self.encoder3, self.down2(e2))
+        lat = self._run_stage(self.latent, self.down3(e3))
+        d3 = self._run_stage(
+            self.decoder3, self.reduce3(torch.cat([self.up3(lat), e3], dim=1)))
+        d2 = self._run_stage(
+            self.decoder2, self.reduce2(torch.cat([self.up2(d3), e2], dim=1)))
+        d1 = self._run_stage(
+            self.decoder1, torch.cat([self.up1(d2), e1], dim=1))
+        return self.output(self._run_stage(self.refinement, d1))
+
+
 def build_model(name, in_ch=2, out_ch=1):
     if name == "unet":
         return UNet(in_ch=in_ch, out_ch=out_ch, base=64)
     if name == "nafnet32":
         return NAFNet(in_ch=in_ch, out_ch=out_ch, width=32)
+    if name == "restormer":
+        return Restormer(in_ch=in_ch, out_ch=out_ch, dim=48)
     raise ValueError(f"unknown model {name!r}")
 
 
 if __name__ == "__main__":
-    for name in ("unet", "nafnet32"):
+    for name in ("unet", "nafnet32", "restormer"):
         m = build_model(name)
         n = sum(p.numel() for p in m.parameters())
         y = m(torch.randn(2, 2, 256, 256))

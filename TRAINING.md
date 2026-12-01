@@ -2,7 +2,10 @@
 
 Week-1 scope: **Task 1 baselines only** (missing-contrast synthesis, clean
 inputs): U-Net and NAFNet-width32, seed 0 first. Task 2 / the proposed
-method come in week 2 (DESIGN.md sections 3–4).
+method come in week 2 (DESIGN.md sections 3–4). The baseline table is
+completed by the overnight queue of 2026-12-01 (U-Net / NAFNet seeds 1–2,
+Restormer seed 0, then a bounded SynDiff reproduction) — see
+"Overnight baseline-completion queue" below.
 
 ## Environment (RunPod RTX 5090 pod)
 
@@ -38,7 +41,14 @@ method come in week 2 (DESIGN.md sections 3–4).
   Measured on the pod (full-data timing runs, 2026-11-30): U-Net
   0.08 s/step, NAFNet-width32 ~0.165 s/step, full-val overhead ~1.5 min
   per epoch -> 20 epochs ≈ 1.5 hr (U-Net) / ≈ 2.6 hr (NAFNet). Epochs
-  finalized at 20 for both.
+  finalized at 20 for both. Restormer (timing run 2026-12-01, step
+  times from log-timestamp intervals — the in-log EMA understates
+  them): 1.53 s/step, full-val overhead 6.6 min per epoch -> 20 epochs
+  ≈ 21.5 hr. Restormer is ~8.5x NAFNet-width32's FLOPs at 256x256,
+  which the step times reflect; it trains at the shared batch 16 only
+  because of per-block gradient checkpointing (a pure memory measure,
+  see models.py) — without it, activations exceed 32 GB (the official
+  recipe trains on 128x128 crops).
 - Seeds fix weight init, shuffle order, and target/flip draws. Runs are
   not bitwise deterministic (AMP/cudnn benchmarking).
 
@@ -77,3 +87,81 @@ final numbers), per target contrast and averaged:
   the paper's description; no code copied from the official
   (MIT-licensed) repository. Both baselines predict the target directly —
   no identity residual exists for cross-contrast prediction.
+- Restormer: clean-room implementation in `models.py` of Zamir et al.,
+  "Restormer: Efficient Transformer for High-Resolution Image
+  Restoration", CVPR 2022, in the official configuration (dim 48,
+  encoder/latent blocks [4, 6, 6, 8], 4 refinement blocks, heads
+  [1, 2, 4, 8], GDFN expansion 2.66, WithBias LayerNorm, bias-free
+  convs; 26.1M params in our 2-in/1-out adaptation, matching the
+  official 26.13M). Blocks are MDTA (channel-transposed attention with
+  depthwise-conv QKV) + GDFN; resampling reuses the PixelUnshuffle /
+  PixelShuffle modules. Written from the paper's description; no code
+  copied from the official (Apache-2.0) repository. Two documented
+  deviations, both forced by our task rather than preference: (i) the
+  paper's global input residual is dropped (different in/out
+  contrasts, as for the other baselines); (ii) per-block gradient
+  checkpointing at batch 16 on full slices (memory only — see above).
+
+## Overnight baseline-completion queue (launched 2026-12-01 05:27 UTC)
+
+`scripts/run_overnight1.sh` on the pod, sequential, continues past a
+failed run (exit codes logged to `runs/overnight1_chain.log`):
+
+| # | run | projected duration |
+|---|-----|--------------------|
+| 1 | unet_task1_seed1 | ~82 min |
+| 2 | unet_task1_seed2 | ~82 min |
+| 3 | nafnet32_task1_seed1 | ~149 min |
+| 4 | nafnet32_task1_seed2 | ~149 min |
+| 5 | restormer_task1_seed0 | ~21.5 hr |
+
+then `scripts/run_overnight2_syndiff.sh` waits for the chain and starts
+the SynDiff run below. Projected chain finish ≈ 2026-12-02 10:40 UTC;
+projected total queue cost ≈ $25–30 at $0.70/hr.
+
+## SynDiff reproduction (external code — NOT in this repo)
+
+- Source: https://github.com/icon-lab/SynDiff (official PyTorch
+  implementation of Özbey et al., "Unsupervised Medical Image
+  Translation with Adversarial Diffusion Models", IEEE TMI 2023 /
+  arXiv:2207.08208), cloned on the pod at `external/SynDiff`, commit
+  `fff3d8449e8c7ba38339be2f9ffd4aa5572beb4b`. License: MIT-style,
+  (c) 2022 ICON Lab (LICENSE file in the clone). The clone is an
+  external dependency and is deliberately not vendored into this repo.
+  Pod-side launch helper: `external/run_syndiff.sh` (env-parameterized;
+  also not in this repo). Environment additions in `/workspace/venv-train`:
+  `h5py`, `scikit-image`, `ninja` (SynDiff's StyleGAN-derived backbones
+  JIT-compile a C++ extension; the venv bin dir must be on PATH when
+  launching or torch cannot find ninja).
+- Adaptation (`scripts/export_syndiff_data.py`, in this repo): SynDiff
+  is a one-source→one-target, unpaired/cycle-consistent translator, so
+  it cannot consume our 2-source Task 1 inputs; we reproduce it on the
+  canonical IXI pair **T1↔T2** (both directions in one run, as in the
+  paper). Data: our slices exported to SynDiff's `.mat` format
+  (`data_<phase>_<CONTRAST>.mat`, variable `data_fs`, HDF5), values
+  mapped from our z-score window [-4, +4] to [0, 1]; slices are stored
+  transposed so SynDiff's loader returns them unflipped — the export
+  round-trips through SynDiff's own `LoadDataSet` with max|diff| = 0.
+  Splits are ours (train subjects from splits/train.txt; val = first
+  3 val subjects capped to 128 slices, only to feed SynDiff's internal
+  val loop).
+- Bounded budget (documented deviation from the official recipe): the
+  official IXI command trains 500 epochs at batch 1 on a small subset.
+  A smoke run on the pod (2,000 slices, GPU shared with the baseline
+  chain) measured **>4.5 s/step** — SynDiff's step runs ~12 network
+  passes including 4-step diffusion sampling. Our run is therefore
+  step-capped: **3,600 train slices (the first ~40 train subjects —
+  comparable in size to the authors' published 40-subject IXI cohort)
+  × 3 epochs = 10,800 steps** (launched with `--num_epoch 2`;
+  SynDiff's loop runs num_epoch+1 epochs), ≈ 7–13.5 hr depending on
+  the uncontended step rate, inside the ~14 hr cap. All other
+  hyperparameters are the official IXI ones (batch 1, ngf 64,
+  num_channels_dae 64, ch_mult 1 1 2 2 4 4, num_timesteps 4, EMA
+  0.999, lr_d 1e-4, lr_g 1.6e-4, lazy_reg 10, R1 gamma 1).
+- Metrics caveat: SynDiff's internal val PSNR uses its own
+  mean-normalized [0, 1] protocol and is **not** comparable to our
+  masked z-score metrics. Our benchmark numbers for SynDiff will be
+  computed offline from its saved generator checkpoints
+  (`gen_*_<epoch>.pth` / `content.pth` in
+  `external/syndiff_out/syndiff_t1t2/`) under the metric conventions
+  above, as single-source translations (T2→T1 and T1→T2).

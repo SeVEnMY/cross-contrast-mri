@@ -35,8 +35,8 @@ The test split is touched only for final paper numbers.
 | U-Net | 29.90 ± 0.01 | 0.7521 ± 0.0006 | 0.0831 ± 0.0012 |
 | NAFNet-width32 | 29.71 ± 0.02 | 0.7454 ± 0.0009 | 0.0760 ± 0.0005 |
 
-Reading: distortion metrics are near-tied (U-Net +0.19 dB PSNR, within
-single-seed noise at seed level but consistent across all three seeds);
+Reading: U-Net's +0.19 dB PSNR lead is a real gap, not noise — per-model
+seed std is only 0.01–0.02 dB, and the ordering holds in all three seeds.
 NAFNet is clearly ahead on perception (LPIPS ≈ 9% lower). Per-contrast
 pattern is the same for both models: PD easiest (~34.2 dB), T2 next
 (~31.2–31.4 dB), T1 hardest (~23.8–24.1 dB, SSIM ~0.54–0.55). Full

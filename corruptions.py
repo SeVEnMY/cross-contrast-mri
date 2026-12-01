@@ -52,6 +52,12 @@ MOTION_ROT_MAX_DEG = 8.0
 MOTION_TRANS_MAX_PX = 8.0
 MOTION_EVENTS_RANGE = (1, 3)  # number of movements during the "scan"
 MOTION_REF_MIN = 0.10       # share of central k-space lines unmoved at s=1
+MOTION_BAND = "linear"      # how the unmoved band shrinks with severity:
+#   "linear"     share = 1 - (1 - REF_MIN) * s
+#   "geometric"  share = REF_MIN ** s   (log-spaced; k-space energy is
+#                concentrated at the centre, so this spreads the image
+#                error far more evenly over severity on real brains)
+# Choose with scripts/calibrate_corruptions.py on real slices.
 
 MASK_MARGIN = 0.3           # same margin as data.brain_mask
 
@@ -141,6 +147,13 @@ def _rigid(m, deg, ty, tx):
     return out
 
 
+def motion_ref_share(severity):
+    """Share of central phase-encode lines that keep the reference pose."""
+    if MOTION_BAND == "geometric":
+        return MOTION_REF_MIN ** severity
+    return 1.0 - (1.0 - MOTION_REF_MIN) * severity
+
+
 def motion(m, severity, rng):
     axis = int(rng.integers(0, 2))
     n_events = int(rng.integers(MOTION_EVENTS_RANGE[0],
@@ -155,7 +168,7 @@ def motion(m, severity, rng):
     # reference band shrinks from all lines (s -> 0) to MOTION_REF_MIN of
     # them (s = 1). Amplitude alone saturates once the displaced lines
     # decorrelate, which would flatten the severity curve.
-    half = int(round((1.0 - (1.0 - MOTION_REF_MIN) * severity) * n / 2))
+    half = int(round(motion_ref_share(severity) * n / 2))
     centre = n // 2
     lines = np.arange(n)
     moved = (lines < centre - half) | (lines > centre + half)

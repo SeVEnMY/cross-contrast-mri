@@ -1,0 +1,117 @@
+fatal: not a git repository (or any of the parent directories): .git
+commit  on e14e1ad76e9b, 4 cpus
+Mem:             440          29         264           0         150         410
+20540 MiB, 32607 MiB, 99 %
+torch 2.8.0+cu128 numpy 2.5.4
+
+=== [16:27:35Z] corruptions
+self-test on real slice from data/slices/IXI041.npz
+  motion    mild      sev 0.33  brain RMSE 0.023  20.3 ms/slice
+  motion    moderate  sev 0.67  brain RMSE 0.156  20.5 ms/slice
+  motion    severe    sev 1.00  brain RMSE 0.698  21.4 ms/slice
+  motion    severity-monotone: OK
+  ghosting  mild      sev 0.33  brain RMSE 0.067  3.3 ms/slice
+  ghosting  moderate  sev 0.67  brain RMSE 0.133  3.3 ms/slice
+  ghosting  severe    sev 1.00  brain RMSE 0.200  3.3 ms/slice
+  ghosting  severity-monotone: OK
+  bias      mild      sev 0.33  brain RMSE 0.059  1.8 ms/slice
+  bias      moderate  sev 0.67  brain RMSE 0.119  1.7 ms/slice
+  bias      severe    sev 1.00  brain RMSE 0.180  1.7 ms/slice
+  bias      severity-monotone: OK
+  rician    mild      sev 0.33  brain RMSE 0.124  2.8 ms/slice
+  rician    moderate  sev 0.67  brain RMSE 0.246  2.5 ms/slice
+  rician    severe    sev 1.00  brain RMSE 0.367  2.3 ms/slice
+  rician    severity-monotone: OK
+  deterministic given rng: OK; severity 0 is identity: OK
+  grid (rows: motion, ghosting, bias, rician; cols: clean, mild, moderate, severe) -> runs/task2_smoke/corruption_grid.png
+SELFTEST PASS
+=== corruptions exit 0
+
+=== [16:27:36Z] loader_bench
+BENCH workers=4 1003 samples/s (16 ms per batch of 16); r mean 0.81, x finite True
+=== loader_bench exit 0
+
+=== [16:27:41Z] train_blind
+[16:27:42] run smoke_task2_blind: device=cpu config={'run_name': 'nafnet32_task2_blind_seed0', 'model': 'nafnet32', 'seed': 0, 'task2': {'mode': 'blind', 'p_clean': 0.2, 'p_drop': 0.15, 'min_severity': 0.05, 'detach_reliability': False}, 'data': {'slices_dir': 'data/slices', 'splits_dir': 'splits'}, 'train': {'epochs': 20, 'batch_size': 16, 'lr': 0.0002, 'min_lr': 1e-06, 'warmup_steps': 500, 'weight_decay': 0.0001, 'betas': [0.9, 0.999], 'grad_clip': 1.0, 'amp': True, 'num_workers': 4}, 'val': {'batch_size': 32, 'lpips_subjects': 12}, 'loss': {'ssim_weight': 1.0, 'reliability_weight': 1.0}}
+[16:27:42] subjects: train 2, val 1
+[16:27:42] dataset loaded in 0s: 180 train slices, 12 val items/condition
+[16:27:42] model nafnet32 mode=blind: 34.42M params
+[16:27:46] epoch 0 step 1/6 l1 0.9401 ssim_loss 1.1678 rel_l1 0.0000 lr 8.00e-07 2.787s/step
+[16:27:48] epoch 0 step 2/6 l1 0.9459 ssim_loss 1.1158 rel_l1 0.0000 lr 1.20e-06 2.753s/step
+[16:27:50] epoch 0 step 3/6 l1 1.0099 ssim_loss 1.1533 rel_l1 0.0000 lr 1.60e-06 2.712s/step
+[16:27:52] epoch 0 step 4/6 l1 1.0537 ssim_loss 1.1661 rel_l1 0.0000 lr 2.00e-06 2.667s/step
+[16:27:54] epoch 0 step 5/6 l1 1.0643 ssim_loss 1.1676 rel_l1 0.0000 lr 2.40e-06 2.624s/step
+[16:28:10] epoch 0 done: clean_psnr_t1 19.1302 clean_ssim_t1 0.0304 clean_psnr_t2 17.2263 clean_ssim_t2 -0.1630 clean_psnr_pd 18.4624 clean_ssim_pd -0.1298 clean_psnr_avg 18.2730 clean_ssim_avg -0.0874 mixed_psnr_t1 19.1326 mixed_ssim_t1 0.0314 mixed_psnr_t2 17.2040 mixed_ssim_t2 -0.1563 mixed_psnr_pd 18.4697 mixed_ssim_pd -0.1296 mixed_psnr_avg 18.2688 mixed_ssim_avg -0.0849
+[16:28:13] new best mixed_psnr_avg 18.2688 -> best.pt
+[16:28:14] checkpoint round-trip: max|diff| vs in-memory model = 0.00e+00
+[16:28:14] SUMMARY run=smoke_task2_blind mode=blind steps=6 sec_per_step=2.584 best_mixed_psnr=18.2688 total_min=0.5
+=== train_blind exit 0
+
+=== [16:28:15Z] train_oracle
+[16:28:16] run smoke_task2_oracle: device=cpu config={'run_name': 'nafnet32_task2_oracle_seed0', 'model': 'nafnet32', 'seed': 0, 'task2': {'mode': 'oracle', 'p_clean': 0.2, 'p_drop': 0.15, 'min_severity': 0.05, 'detach_reliability': False}, 'data': {'slices_dir': 'data/slices', 'splits_dir': 'splits'}, 'train': {'epochs': 20, 'batch_size': 16, 'lr': 0.0002, 'min_lr': 1e-06, 'warmup_steps': 500, 'weight_decay': 0.0001, 'betas': [0.9, 0.999], 'grad_clip': 1.0, 'amp': True, 'num_workers': 4}, 'val': {'batch_size': 32, 'lpips_subjects': 12}, 'loss': {'ssim_weight': 1.0, 'reliability_weight': 1.0}}
+[16:28:16] subjects: train 2, val 1
+[16:28:17] dataset loaded in 0s: 180 train slices, 12 val items/condition
+[16:28:17] model nafnet32 mode=oracle: 34.43M params
+[16:28:20] epoch 0 step 1/6 l1 0.6507 ssim_loss 0.6484 rel_l1 0.0000 lr 8.00e-07 2.719s/step
+[16:28:22] epoch 0 step 2/6 l1 0.7180 ssim_loss 0.7296 rel_l1 0.0000 lr 1.20e-06 2.689s/step
+[16:28:24] epoch 0 step 3/6 l1 0.7394 ssim_loss 0.7187 rel_l1 0.0000 lr 1.60e-06 2.649s/step
+[16:28:26] epoch 0 step 4/6 l1 0.7734 ssim_loss 0.7345 rel_l1 0.0000 lr 2.00e-06 2.607s/step
+[16:28:28] epoch 0 step 5/6 l1 0.7865 ssim_loss 0.7473 rel_l1 0.0000 lr 2.40e-06 2.567s/step
+[16:28:43] epoch 0 done: clean_psnr_t1 19.1276 clean_ssim_t1 0.0332 clean_psnr_t2 17.1821 clean_ssim_t2 0.0315 clean_psnr_pd 18.6058 clean_ssim_pd 0.0005 clean_psnr_avg 18.3052 clean_ssim_avg 0.0217 mixed_psnr_t1 19.1635 mixed_ssim_t1 0.0488 mixed_psnr_t2 17.5829 mixed_ssim_t2 0.1153 mixed_psnr_pd 19.1419 mixed_ssim_pd 0.0764 mixed_psnr_avg 18.6294 mixed_ssim_avg 0.0802
+[16:28:46] new best mixed_psnr_avg 18.6294 -> best.pt
+[16:28:47] checkpoint round-trip: max|diff| vs in-memory model = 0.00e+00
+[16:28:47] SUMMARY run=smoke_task2_oracle mode=oracle steps=6 sec_per_step=2.531 best_mixed_psnr=18.6294 total_min=0.5
+=== train_oracle exit 0
+
+=== [16:28:48Z] train_inferred
+[16:28:49] run smoke_task2_inferred: device=cpu config={'run_name': 'nafnet32_task2_inferred_seed0', 'model': 'nafnet32', 'seed': 0, 'task2': {'mode': 'inferred', 'p_clean': 0.2, 'p_drop': 0.15, 'min_severity': 0.05, 'detach_reliability': False}, 'data': {'slices_dir': 'data/slices', 'splits_dir': 'splits'}, 'train': {'epochs': 20, 'batch_size': 16, 'lr': 0.0002, 'min_lr': 1e-06, 'warmup_steps': 500, 'weight_decay': 0.0001, 'betas': [0.9, 0.999], 'grad_clip': 1.0, 'amp': True, 'num_workers': 4}, 'val': {'batch_size': 32, 'lpips_subjects': 12}, 'loss': {'ssim_weight': 1.0, 'reliability_weight': 1.0}}
+[16:28:49] subjects: train 2, val 1
+[16:28:49] dataset loaded in 0s: 180 train slices, 12 val items/condition
+[16:28:49] model nafnet32 mode=inferred: 34.68M params
+[16:28:53] epoch 0 step 1/6 l1 0.6949 ssim_loss 0.7407 rel_l1 0.4401 lr 8.00e-07 2.806s/step
+[16:28:55] epoch 0 step 2/6 l1 0.7568 ssim_loss 0.8013 rel_l1 0.4963 lr 1.20e-06 2.772s/step
+[16:28:57] epoch 0 step 3/6 l1 0.7830 ssim_loss 0.7970 rel_l1 0.5389 lr 1.60e-06 2.730s/step
+[16:28:59] epoch 0 step 4/6 l1 0.8193 ssim_loss 0.8067 rel_l1 0.5630 lr 2.00e-06 2.687s/step
+[16:29:01] epoch 0 step 5/6 l1 0.8312 ssim_loss 0.8129 rel_l1 0.5566 lr 2.40e-06 2.644s/step
+[16:29:17] epoch 0 done: clean_psnr_t1 19.1469 clean_ssim_t1 0.0759 clean_psnr_t2 17.8075 clean_ssim_t2 0.1513 clean_psnr_pd 19.6990 clean_ssim_pd 0.1472 clean_psnr_avg 18.8844 clean_ssim_avg 0.1248 clean_r_mae 0.6559 mixed_psnr_t1 19.1553 mixed_ssim_t1 0.0757 mixed_psnr_t2 17.8333 mixed_ssim_t2 0.1509 mixed_psnr_pd 19.6929 mixed_ssim_pd 0.1469 mixed_psnr_avg 18.8938 mixed_ssim_avg 0.1245 mixed_r_mae 0.4520
+[16:29:20] new best mixed_psnr_avg 18.8938 -> best.pt
+[16:29:21] checkpoint round-trip: max|diff| vs in-memory model = 0.00e+00
+[16:29:21] SUMMARY run=smoke_task2_inferred mode=inferred steps=6 sec_per_step=2.604 best_mixed_psnr=18.8938 total_min=0.5
+=== train_inferred exit 0
+
+=== [16:29:22Z] eval_inferred
+eval smoke_task2_inferred (last.pt, epoch 0, mode inferred) on val: 1 subjects
+  clean                    psnr 19.088 ssim 0.0761 r_mae 0.6778  [3s]
+  drop                     psnr 19.087 ssim 0.0649 r_mae 0.5005  [6s]
+  motion/mild/keep         psnr 19.089 ssim 0.0762 r_mae 0.5272  [9s]
+  motion/moderate/keep     psnr 19.089 ssim 0.0763 r_mae 0.3786  [12s]
+  motion/severe/keep       psnr 19.083 ssim 0.0761 r_mae 0.4501  [15s]
+  ghosting/mild/keep       psnr 19.091 ssim 0.0763 r_mae 0.5274  [18s]
+  ghosting/moderate/keep   psnr 19.098 ssim 0.0765 r_mae 0.3767  [21s]
+  ghosting/severe/keep     psnr 19.090 ssim 0.0765 r_mae 0.4563  [24s]
+  bias/mild/keep           psnr 19.088 ssim 0.0759 r_mae 0.5284  [27s]
+  bias/moderate/keep       psnr 19.083 ssim 0.0768 r_mae 0.3826  [30s]
+  bias/severe/keep         psnr 19.085 ssim 0.0761 r_mae 0.4566  [33s]
+  rician/mild/keep         psnr 19.091 ssim 0.0758 r_mae 0.5317  [36s]
+  rician/moderate/keep     psnr 19.089 ssim 0.0746 r_mae 0.3828  [39s]
+  rician/severe/keep       psnr 19.085 ssim 0.0731 r_mae 0.4584  [42s]
+
+PSNR (avg over targets):  clean 19.09   drop 19.09
+  artifact       mild  moderate    severe
+  motion        19.09     19.09     19.08
+  ghosting      19.09     19.10     19.09
+  bias          19.09     19.08     19.09
+  rician        19.09     19.09     19.08
+-> /workspace/task2/runs/smoke_task2_inferred/eval_task2_val.json
+=== eval_inferred exit 0
+
+SMOKE RESULT: ALL STEPS PASSED
+fatal: not a git repository (or any of the parent directories): .git
+fatal: repository '' does not exist
+task2/scripts/smoke_task2.sh: line 64: cd: /tmp/tmp.lssaiC9C3D/r: No such file or directory
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+PUBLISH FAILED - paste the lines above starting at 'SMOKE RESULT' back to Claude

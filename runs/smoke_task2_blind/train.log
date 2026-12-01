@@ -1,0 +1,13 @@
+[16:27:42] run smoke_task2_blind: device=cpu config={'run_name': 'nafnet32_task2_blind_seed0', 'model': 'nafnet32', 'seed': 0, 'task2': {'mode': 'blind', 'p_clean': 0.2, 'p_drop': 0.15, 'min_severity': 0.05, 'detach_reliability': False}, 'data': {'slices_dir': 'data/slices', 'splits_dir': 'splits'}, 'train': {'epochs': 20, 'batch_size': 16, 'lr': 0.0002, 'min_lr': 1e-06, 'warmup_steps': 500, 'weight_decay': 0.0001, 'betas': [0.9, 0.999], 'grad_clip': 1.0, 'amp': True, 'num_workers': 4}, 'val': {'batch_size': 32, 'lpips_subjects': 12}, 'loss': {'ssim_weight': 1.0, 'reliability_weight': 1.0}}
+[16:27:42] subjects: train 2, val 1
+[16:27:42] dataset loaded in 0s: 180 train slices, 12 val items/condition
+[16:27:42] model nafnet32 mode=blind: 34.42M params
+[16:27:46] epoch 0 step 1/6 l1 0.9401 ssim_loss 1.1678 rel_l1 0.0000 lr 8.00e-07 2.787s/step
+[16:27:48] epoch 0 step 2/6 l1 0.9459 ssim_loss 1.1158 rel_l1 0.0000 lr 1.20e-06 2.753s/step
+[16:27:50] epoch 0 step 3/6 l1 1.0099 ssim_loss 1.1533 rel_l1 0.0000 lr 1.60e-06 2.712s/step
+[16:27:52] epoch 0 step 4/6 l1 1.0537 ssim_loss 1.1661 rel_l1 0.0000 lr 2.00e-06 2.667s/step
+[16:27:54] epoch 0 step 5/6 l1 1.0643 ssim_loss 1.1676 rel_l1 0.0000 lr 2.40e-06 2.624s/step
+[16:28:10] epoch 0 done: clean_psnr_t1 19.1302 clean_ssim_t1 0.0304 clean_psnr_t2 17.2263 clean_ssim_t2 -0.1630 clean_psnr_pd 18.4624 clean_ssim_pd -0.1298 clean_psnr_avg 18.2730 clean_ssim_avg -0.0874 mixed_psnr_t1 19.1326 mixed_ssim_t1 0.0314 mixed_psnr_t2 17.2040 mixed_ssim_t2 -0.1563 mixed_psnr_pd 18.4697 mixed_ssim_pd -0.1296 mixed_psnr_avg 18.2688 mixed_ssim_avg -0.0849
+[16:28:13] new best mixed_psnr_avg 18.2688 -> best.pt
+[16:28:14] checkpoint round-trip: max|diff| vs in-memory model = 0.00e+00
+[16:28:14] SUMMARY run=smoke_task2_blind mode=blind steps=6 sec_per_step=2.584 best_mixed_psnr=18.2688 total_min=0.5

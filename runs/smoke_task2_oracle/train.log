@@ -1,0 +1,13 @@
+[16:28:16] run smoke_task2_oracle: device=cpu config={'run_name': 'nafnet32_task2_oracle_seed0', 'model': 'nafnet32', 'seed': 0, 'task2': {'mode': 'oracle', 'p_clean': 0.2, 'p_drop': 0.15, 'min_severity': 0.05, 'detach_reliability': False}, 'data': {'slices_dir': 'data/slices', 'splits_dir': 'splits'}, 'train': {'epochs': 20, 'batch_size': 16, 'lr': 0.0002, 'min_lr': 1e-06, 'warmup_steps': 500, 'weight_decay': 0.0001, 'betas': [0.9, 0.999], 'grad_clip': 1.0, 'amp': True, 'num_workers': 4}, 'val': {'batch_size': 32, 'lpips_subjects': 12}, 'loss': {'ssim_weight': 1.0, 'reliability_weight': 1.0}}
+[16:28:16] subjects: train 2, val 1
+[16:28:17] dataset loaded in 0s: 180 train slices, 12 val items/condition
+[16:28:17] model nafnet32 mode=oracle: 34.43M params
+[16:28:20] epoch 0 step 1/6 l1 0.6507 ssim_loss 0.6484 rel_l1 0.0000 lr 8.00e-07 2.719s/step
+[16:28:22] epoch 0 step 2/6 l1 0.7180 ssim_loss 0.7296 rel_l1 0.0000 lr 1.20e-06 2.689s/step
+[16:28:24] epoch 0 step 3/6 l1 0.7394 ssim_loss 0.7187 rel_l1 0.0000 lr 1.60e-06 2.649s/step
+[16:28:26] epoch 0 step 4/6 l1 0.7734 ssim_loss 0.7345 rel_l1 0.0000 lr 2.00e-06 2.607s/step
+[16:28:28] epoch 0 step 5/6 l1 0.7865 ssim_loss 0.7473 rel_l1 0.0000 lr 2.40e-06 2.567s/step
+[16:28:43] epoch 0 done: clean_psnr_t1 19.1276 clean_ssim_t1 0.0332 clean_psnr_t2 17.1821 clean_ssim_t2 0.0315 clean_psnr_pd 18.6058 clean_ssim_pd 0.0005 clean_psnr_avg 18.3052 clean_ssim_avg 0.0217 mixed_psnr_t1 19.1635 mixed_ssim_t1 0.0488 mixed_psnr_t2 17.5829 mixed_ssim_t2 0.1153 mixed_psnr_pd 19.1419 mixed_ssim_pd 0.0764 mixed_psnr_avg 18.6294 mixed_ssim_avg 0.0802
+[16:28:46] new best mixed_psnr_avg 18.6294 -> best.pt
+[16:28:47] checkpoint round-trip: max|diff| vs in-memory model = 0.00e+00
+[16:28:47] SUMMARY run=smoke_task2_oracle mode=oracle steps=6 sec_per_step=2.531 best_mixed_psnr=18.6294 total_min=0.5

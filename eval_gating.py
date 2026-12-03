@@ -14,6 +14,10 @@ therefore split by where the "which" comes from:
   blind               blind output (no gating)
   oracle_true         oracle with the true r (ceiling)
   always_anchor       anchor known by protocol, flag always applied
+  always_anchor_wrong flag always applied, but on the CLEAN source: the case
+                      where the protocol reference is the one that got
+                      corrupted (a fixed reference contrast is right only
+                      when corruption never hits it)
   gate_anchor_known   flagged ? anchor flag on the truly corrupted source : blind
   gate_drop_known     flagged ? blind with the corrupted source dropped : blind
   gate_anchor_guess   flagged ? anchor flag on the GUESSED source : blind
@@ -152,7 +156,8 @@ def main():
     summ = {"tau": tau, "guess_rule": "more influential source is corrupted"
             if more_influential else "less influential source is corrupted",
             "conditions": {}}
-    pols = ("blind", "oracle_true", "always_anchor", "gate_anchor_known",
+    pols = ("blind", "oracle_true", "always_anchor", "always_anchor_wrong",
+            "gate_anchor_known",
             "gate_drop_known", "gate_anchor_guess", "gate_drop_guess",
             "gate_anchor_random")
     for name, o in raw.items():
@@ -165,6 +170,7 @@ def main():
              ("blind", "blind_dropk", "blind_dropo", "or_true", "or_ck", "or_co")}
         pol = {"blind": P["blind"], "oracle_true": P["or_true"],
                "always_anchor": P["or_ck"],
+               "always_anchor_wrong": P["or_co"],
                "gate_anchor_known": np.where(flag, P["or_ck"], P["blind"]),
                "gate_drop_known": np.where(flag, P["blind_dropk"], P["blind"]),
                "gate_anchor_guess": np.where(

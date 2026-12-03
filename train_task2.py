@@ -35,8 +35,9 @@ import yaml
 from PIL import Image
 from torch.utils.data import DataLoader
 
-from data import (CONTRASTS, Task2EvalDataset, Task2TrainDataset,
-                  _SliceStore, read_split)
+from corruptions import ARTIFACTS
+from data import (CONTRASTS, TASK2_ARTIFACTS, Task2EvalDataset,
+                  Task2TrainDataset, _SliceStore, read_split)
 from metrics import LPIPSScorer, masked_psnr, masked_ssim, ssim_loss
 from reliability import build_task2_model
 
@@ -189,15 +190,19 @@ def main():
         val_subjects = val_subjects[:args.limit_val_subjects]
     log.log(f"subjects: train {len(train_subjects)}, val {len(val_subjects)}")
 
+    artifacts = tuple(t2.get("artifacts", ARTIFACTS))
+    assert all(a in TASK2_ARTIFACTS for a in artifacts), artifacts
     t0 = time.time()
     train_ds = Task2TrainDataset(
         slices_dir, train_subjects, seed=seed, p_clean=t2["p_clean"],
-        p_drop=t2["p_drop"], min_severity=t2["min_severity"])
+        p_drop=t2["p_drop"], min_severity=t2["min_severity"],
+        artifacts=artifacts)
     val_store = _SliceStore(slices_dir, val_subjects)
     mask_protocol = cfg["val"].get("mask", "head_fov")
     val_sets = {c: Task2EvalDataset(store=val_store, condition=c,
                                     limit_items=args.limit_val_items,
-                                    mask_protocol=mask_protocol)
+                                    mask_protocol=mask_protocol,
+                                    artifacts=artifacts)
                 for c in ("clean", "mixed")}
     log.log(f"dataset loaded in {time.time()-t0:.0f}s: {len(train_ds)} "
             f"train slices, {len(val_sets['clean'])} val items/condition")
@@ -211,7 +216,8 @@ def main():
         lpips_store = _SliceStore(
             slices_dir, val_subjects[:cfg["val"]["lpips_subjects"]])
         lpips_ds = Task2EvalDataset(store=lpips_store, condition="mixed",
-                                    mask_protocol=mask_protocol)
+                                    mask_protocol=mask_protocol,
+                                    artifacts=artifacts)
         lpips_loader = eval_loader(lpips_ds)
         lpips_scorer = LPIPSScorer(device)
         log.log(f"LPIPS (mixed) on {len(lpips_store.subjects)} val subjects "
@@ -242,6 +248,8 @@ def main():
         opt, lambda s: lr_at(s) / tc["lr"])
     ssim_w = cfg["loss"]["ssim_weight"]
     rel_w = cfg["loss"]["reliability_weight"]
+    rel_loss = cfg["loss"].get("reliability_loss", "l1")
+    assert rel_loss in ("l1", "bce"), rel_loss
 
     best_psnr = -1.0
     step = 0
@@ -272,7 +280,11 @@ def main():
                 loss = l1 + ssim_w * ss
                 rel = None
                 if r_hat is not None:
-                    rel = F.l1_loss(r_hat.float(), r)
+                    if rel_loss == "bce":
+                        rel = F.binary_cross_entropy_with_logits(
+                            model.r_logit.float(), r)
+                    else:
+                        rel = F.l1_loss(r_hat.float(), r)
                     loss = loss + rel_w * rel
             opt.zero_grad(set_to_none=True)
             loss.backward()

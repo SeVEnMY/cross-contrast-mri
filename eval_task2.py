@@ -5,7 +5,8 @@ draws for every model — see data.Task2EvalDataset):
 
 - ``clean``                      both sources clean
 - ``<artifact>/<level>/keep``    one source corrupted, fed to the model
-                                 (4 artifacts x mild / moderate / severe)
+                                 (4 image artifacts + through-plane
+                                 misalignment, x mild / moderate / severe)
 - ``drop``                       the same source discarded (zero-filled,
                                  reliability 0) — independent of artifact
 
@@ -29,7 +30,8 @@ import torch
 from torch.utils.data import DataLoader
 
 from corruptions import ARTIFACTS, LEVELS
-from data import MASK_PROTOCOLS, Task2EvalDataset, _SliceStore, read_split
+from data import (MASK_PROTOCOLS, TASK2_ARTIFACTS, Task2EvalDataset,
+                  _SliceStore, read_split)
 from metrics import LPIPSScorer
 from reliability import Task1Adapter, load_checkpoint_model
 from train_task2 import evaluate
@@ -85,7 +87,7 @@ def main():
         pass
     elif not is_task1:
         conditions.append(("drop", (ARTIFACTS[0], 1.0), "drop"))
-    for art in ARTIFACTS if not args.only_clean else ():
+    for art in TASK2_ARTIFACTS if not args.only_clean else ():
         for name, sev in LEVELS:
             conditions.append((f"{art}/{name}/keep", (art, sev), "keep"))
 
@@ -122,7 +124,7 @@ def main():
               + (f"   drop {results['drop']['psnr_avg']:.2f}"
                  if "drop" in results else ""))
         print(f"  {'artifact':9s} " + " ".join(f"{n:>9s}" for n, _ in LEVELS))
-        for art in ARTIFACTS:
+        for art in TASK2_ARTIFACTS:
             print(f"  {art:9s} " + " ".join(
                 f"{results[f'{art}/{n}/keep']['psnr_avg']:9.2f}"
                 for n, _ in LEVELS))

@@ -15,10 +15,16 @@ entering as constant feature maps concatenated to the 2 source channels:
                    alone).
     - ``oracle``   the true reliabilities (ceiling).
     - ``inferred`` reliabilities predicted from the input by a small head,
-                   supervised directly with the true values (auxiliary L1);
-                   the headline configuration. With
-                   ``detach_reliability`` the synthesis loss does not
-                   back-propagate into the head.
+                   supervised directly with the true values; the headline
+                   configuration. With ``detach_reliability`` the synthesis
+                   loss does not back-propagate into the head.
+                   Loss (config ``loss.reliability_loss``): ``l1`` on the
+                   sigmoid output was used in the first seed-0 run and
+                   COLLAPSED — more than half of all targets are exactly
+                   1, so the L1-optimal constant is 1 and the saturated
+                   sigmoid then has no gradient; the head output 1 for
+                   every corrupted source. ``bce`` (on logits, soft
+                   targets) is the fix and the default for new configs.
 
 DESIGN.md's "residual prediction" is not applicable: input and target are
 different contrasts, so no identity path exists (as for the baselines).
@@ -33,7 +39,7 @@ MODES = ("blind", "oracle", "inferred")
 
 
 class ReliabilityHead(nn.Module):
-    """(B, 5, H, W) sources + target code -> (B, 2) reliabilities in [0, 1]."""
+    """(B, 5, H, W) sources + target code -> (B, 2) reliability LOGITS."""
 
     def __init__(self, in_ch=5, width=32):
         super().__init__()
@@ -49,7 +55,7 @@ class ReliabilityHead(nn.Module):
     def forward(self, x):
         f = self.features(x)
         f = torch.cat([f.mean(dim=(2, 3)), f.amax(dim=(2, 3))], dim=1)
-        return torch.sigmoid(self.fc(f.float()))
+        return self.fc(f.float())  # logits
 
 
 class ReliabilityConditionedNet(nn.Module):
@@ -62,6 +68,7 @@ class ReliabilityConditionedNet(nn.Module):
         in_ch = 2 + 3 + (0 if mode == "blind" else 2)
         self.backbone = build_model(backbone, in_ch=in_ch, out_ch=1)
         self.head = ReliabilityHead() if mode == "inferred" else None
+        self.r_logit = None
 
     def forward(self, x, target, r_true=None):
         """x (B, 2, H, W); target (B,) long; r_true (B, 2), used only by
@@ -73,7 +80,10 @@ class ReliabilityConditionedNet(nn.Module):
         if self.mode == "oracle":
             r = r_true
         elif self.mode == "inferred":
-            r_hat = self.head(inp)
+            # logits are kept for the loss: a BCE on logits cannot stall
+            # the way L1 on a saturated sigmoid did in the first seed-0 run
+            self.r_logit = self.head(inp)
+            r_hat = torch.sigmoid(self.r_logit)
             r = r_hat.detach() if self.detach_reliability else r_hat
         if self.mode != "blind":
             inp = torch.cat(

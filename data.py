@@ -66,6 +66,15 @@ class _SliceStore:
         s, i = self.index[flat_idx]
         return self.stacks[s][:, i].astype(np.float32)
 
+    def neighbor(self, flat_idx, contrast, offset):
+        """One contrast of the slice ``offset`` positions away in the same
+        subject, or None if that position is outside the stored stack."""
+        s, i = self.index[flat_idx]
+        j = i + offset
+        if 0 <= j < self.stacks[s].shape[1]:
+            return self.stacks[s][contrast, j].astype(np.float32)
+        return None
+
 
 class TrainSliceDataset(Dataset):
     """Random-target Task 1 samples with horizontal-flip augmentation.
@@ -129,6 +138,35 @@ from corruptions import (ARTIFACTS, LEVELS, corrupt,  # noqa: E402
                          reliability_from_severity)
 
 EVAL_SEED = 20261201  # fixes every evaluation corruption draw
+
+# Through-plane misalignment (added 2026-12-02, "Task 2b"): the affected
+# source is replaced by the same contrast from a neighbouring slice of the
+# same subject, 1 / 2 / 3 slices away for mild / moderate / severe. It
+# models residual inter-scan misregistration along the slice axis. Unlike
+# the four image-level artifacts it is NOT identifiable from the inputs:
+# each source is a genuine clean slice (no resampling, no interpolation
+# trace), so when the two sources disagree nothing says which one matches
+# the target. Only side information (the reliability input) can.
+MISALIGN = "misalign"
+MISALIGN_MAX_SLICES = 3
+TASK2_ARTIFACTS = ARTIFACTS + (MISALIGN,)  # indices of the first four are
+#                                            fixed: they seed eval draws
+
+
+def misalign_offset(severity):
+    """Slice offset for a severity in (0, 1]: 1, 2 or 3."""
+    return max(1, int(np.ceil(severity * MISALIGN_MAX_SLICES - 1e-9)))
+
+
+def misaligned_source(store, flat_idx, contrast, severity, sign):
+    """(neighbour slice, effective severity). Falls back to the opposite
+    direction at the edge of the stored stack."""
+    k = misalign_offset(severity)
+    for sg in (sign, -sign):
+        nb = store.neighbor(flat_idx, contrast, sg * k)
+        if nb is not None:
+            return nb, k / MISALIGN_MAX_SLICES
+    raise ValueError("stack shorter than the misalignment offset")
 MASK_PROTOCOLS = ("head", "head_fov")
 
 
@@ -196,7 +234,8 @@ class Task2TrainDataset(Dataset):
         rng = np.random.default_rng([self.seed, self.epoch, idx])
         stack = self.store.slice_contrasts(idx)
         target = int(rng.integers(0, 3))
-        if rng.random() < 0.5:
+        flipped = rng.random() < 0.5
+        if flipped:
             stack = stack[:, :, ::-1]
         src = [c for c in range(3) if c != target]
         x = np.ascontiguousarray(stack[src])
@@ -212,7 +251,12 @@ class Task2TrainDataset(Dataset):
         else:
             art = self.artifacts[int(rng.integers(0, len(self.artifacts)))]
             sev = float(rng.uniform(self.min_severity, 1.0))
-            x[k] = corrupt(x[k], art, sev, rng)
+            if art == MISALIGN:
+                sign = 1 if rng.random() < 0.5 else -1
+                nb, sev = misaligned_source(self.store, idx, src[k], sev, sign)
+                x[k] = nb[:, ::-1] if flipped else nb
+            else:
+                x[k] = corrupt(x[k], art, sev, rng)
             r[k] = reliability_from_severity(sev)
         return (torch.from_numpy(x), torch.from_numpy(y), target,
                 torch.from_numpy(r))
@@ -227,6 +271,7 @@ class Task2EvalDataset(Dataset):
                                    family and one of the three levels
                                    (the per-epoch validation condition)
       - ``(artifact, severity)``   that artifact at that severity
+                                   (``"misalign"``: a neighbouring slice)
     ``action``: ``"keep"`` feeds the corrupted source; ``"drop"`` zero-fills
     it instead (reliability 0) — the discard arm of the threshold analysis.
 
@@ -237,9 +282,12 @@ class Task2EvalDataset(Dataset):
 
     def __init__(self, slices_dir=None, subjects=None, condition="clean",
                  action="keep", store=None, limit_items=None,
-                 mask_protocol="head_fov"):
+                 mask_protocol="head_fov", artifacts=ARTIFACTS):
         assert mask_protocol in MASK_PROTOCOLS, mask_protocol
         self.mask_protocol = mask_protocol
+        # families the "mixed" condition draws from; the default (the four
+        # image-level artifacts) keeps the original mixed condition intact
+        self.artifacts = tuple(artifacts)
         self.store = store if store is not None \
             else _SliceStore(slices_dir, subjects)
         self.condition = condition
@@ -263,11 +311,11 @@ class Task2EvalDataset(Dataset):
         r = np.ones(2, dtype=np.float32)
         pick = np.random.default_rng([EVAL_SEED, i, target])
         k = int(pick.integers(0, 2))
-        mixed_art = int(pick.integers(0, len(ARTIFACTS)))
+        mixed_art = int(pick.integers(0, len(self.artifacts)))
         mixed_lvl = int(pick.integers(0, len(LEVELS)))
         if self.condition != "clean":
             if self.condition == "mixed":
-                art, sev = ARTIFACTS[mixed_art], LEVELS[mixed_lvl][1]
+                art, sev = self.artifacts[mixed_art], LEVELS[mixed_lvl][1]
             else:
                 art, sev = self.condition
             if self.action == "drop":
@@ -275,9 +323,14 @@ class Task2EvalDataset(Dataset):
                 r[k] = 0.0
             else:
                 rng = np.random.default_rng(
-                    [EVAL_SEED, i, target, ARTIFACTS.index(art),
+                    [EVAL_SEED, i, target, TASK2_ARTIFACTS.index(art),
                      int(round(sev * 1000))])
-                x[k] = corrupt(x[k], art, sev, rng)
+                if art == MISALIGN:
+                    sign = 1 if rng.random() < 0.5 else -1
+                    x[k], sev = misaligned_source(self.store, i, src[k],
+                                                  sev, sign)
+                else:
+                    x[k] = corrupt(x[k], art, sev, rng)
                 r[k] = reliability_from_severity(sev)
         return (torch.from_numpy(x), torch.from_numpy(y), target,
                 torch.from_numpy(mask)[None], torch.from_numpy(r))

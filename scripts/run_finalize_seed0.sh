@@ -1,8 +1,8 @@
 #!/bin/bash
 # Seed-0 finalisation chain (eval only, no training):
-#   1. false-designation cost by flagged source / contrast (val)
-#   2. uncertainty eval on val again, now saving pixel samples
-#   3. calibration of b / TTA / LOSO intervals on equal terms (val)
+#   1. uncertainty eval on val again, now saving pixel samples
+#   2. calibration of b / TTA / LOSO intervals on equal terms (val)
+#   3. false-designation cost by flagged source / contrast (val)
 #   4. TEST split, everything fitted on val beforehand:
 #      Task 2b grids (blind / oracle / inferred) + Task 1 reference,
 #      counterfactual r, uncertainty eval, gating; calibration report
@@ -24,9 +24,9 @@ run_step() {
   return $rc
 }
 
-run_step designation_val $PY eval_designation.py --split val
 run_step unc_val $PY eval_uncertainty_full.py --split val
 run_step calib_val $PY calib_analysis.py
+run_step designation_val $PY eval_designation.py --split val
 
 for mode in blind oracle inferred; do
   run_step "grid_test_$mode" $PY eval_task2.py \

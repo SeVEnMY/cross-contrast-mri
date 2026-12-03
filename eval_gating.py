@@ -32,6 +32,10 @@ genuine slices; nothing in the input says which matches the target grid).
 All policy PSNRs are on the second half of the subjects.
 
     python eval_gating.py
+    python eval_gating.py --split test --fit-from runs/gating_val.json
+
+With --fit-from, tau and the guess rule come from that (validation) result
+and every subject of --split is reported.
 """
 import argparse
 import json
@@ -106,6 +110,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--blind", default="nafnet32_task2b_blind_seed0")
     p.add_argument("--oracle", default="nafnet32_task2b_oracle_seed0")
+    p.add_argument("--split", default="val", choices=["val", "test"])
+    p.add_argument("--fit-from", default=None)
     p.add_argument("--subjects", type=int, default=None)
     p.add_argument("--limit-items", type=int, default=None)
     p.add_argument("--batch-size", type=int, default=32)
@@ -117,7 +123,7 @@ def main():
     blind, oracle = load(args.blind, dev), load(args.oracle, dev)
     assert blind.mode == "blind" and oracle.mode == "oracle"
 
-    subjects = read_split(ROOT / "splits/val.txt")
+    subjects = read_split(ROOT / f"splits/{args.split}.txt")
     if args.subjects:
         subjects = subjects[:args.subjects]
     t0 = time.time()
@@ -146,14 +152,22 @@ def main():
               f" oracle {o['psnr_or_true'].mean():.3f}  [{time.time()-t0:.0f}s]",
               flush=True)
 
-    A = {n: o["subj"] < half for n, o in raw.items()}
-    tau = float(np.percentile(raw["clean"]["loso"][A["clean"]], 95))
     corr_names = [n for n in raw if n != "clean"]
-    acc_a = np.concatenate([(raw[n]["infl_k"] > raw[n]["infl_o"])[A[n]]
-                            for n in corr_names]).mean()
-    more_influential = bool(acc_a >= 0.5)  # rule direction, chosen on half A
+    if args.fit_from:
+        fitted = json.loads(Path(args.fit_from).read_text())
+        A = {n: np.zeros(len(o["subj"]), bool) for n, o in raw.items()}
+        tau = float(fitted["tau"])
+        more_influential = fitted["guess_rule"].startswith("more")
+        acc_a = float("nan")
+    else:
+        A = {n: o["subj"] < half for n, o in raw.items()}
+        tau = float(np.percentile(raw["clean"]["loso"][A["clean"]], 95))
+        acc_a = np.concatenate([(raw[n]["infl_k"] > raw[n]["infl_o"])[A[n]]
+                                for n in corr_names]).mean()
+        more_influential = bool(acc_a >= 0.5)  # rule direction, from half A
 
-    summ = {"tau": tau, "guess_rule": "more influential source is corrupted"
+    summ = {"split": args.split, "fit_from": args.fit_from,
+            "n_subjects": len(subjects), "tau": tau, "guess_rule": "more influential source is corrupted"
             if more_influential else "less influential source is corrupted",
             "conditions": {}}
     pols = ("blind", "oracle_true", "always_anchor", "always_anchor_wrong",
@@ -191,10 +205,13 @@ def main():
         r["n_halfB"] = int(B.sum())
         summ["conditions"][name] = r
 
-    print(f"\ntau (95th pct of clean LOSO, first half) = {tau:.4f}; guess rule:"
-          f" {summ['guess_rule']} (half-A accuracy {acc_a:.3f})")
+    print(f"\ntau = {tau:.4f} ("
+          + (f"from {args.fit_from}" if args.fit_from else
+             "95th pct of clean LOSO, first half") + f"); guess rule: "
+          f"{summ['guess_rule']} (fit accuracy {acc_a:.3f})")
     names = list(raw)
-    print("\nPSNR, second half of subjects")
+    print("\nPSNR, " + ("all subjects" if args.fit_from
+                         else "second half of subjects"))
     print(f"  {'policy':20s} " + " ".join(f"{n[:11]:>11s}" for n in names))
     for k in pols:
         print(f"  {k:20s} " + " ".join(
@@ -207,7 +224,7 @@ def main():
         print(f"  {k:20s} " + " ".join(
             f"{summ['conditions'][n]['recovered'][k]:11.3f}"
             for n in names if n.startswith("misalign")))
-    out = ROOT / "runs" / "gating_val.json"
+    out = ROOT / "runs" / f"gating_{args.split}.json"
     out.write_text(json.dumps(summ, indent=1))
     print(f"\n-> {out}  [{time.time()-t0:.0f}s]")
 

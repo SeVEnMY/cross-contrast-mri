@@ -22,6 +22,13 @@ share of error in the top-10% most uncertain pixels, calibration) use the
 evaluation mask (head_fov), which needs the target.
 
     python eval_uncertainty_full.py --run nafnet32_unc_blind_seed0
+    python eval_uncertainty_full.py --split test \
+        --fit-from runs/nafnet32_unc_blind_seed0/eval_uncertainty_full_val.json
+
+With --fit-from, the calibration factor comes from that (validation) result
+and every subject of --split is an evaluation subject. A random sample of
+evaluation-mask pixels (|err|, b, tta, loso, second-half flag) is saved for
+calib_analysis.py.
 """
 import argparse
 import json
@@ -105,7 +112,7 @@ def coverage(hist_row, c):
 
 
 @torch.no_grad()
-def run_condition(model, ds, subj, half, dev, bs, nw):
+def run_condition(model, ds, subj, half, dev, bs, nw, npix=768):
     dl = DataLoader(ds, batch_size=bs, shuffle=False, num_workers=nw)
     cols = {}
     hist = torch.zeros(2, NBINS, device=dev)
@@ -113,6 +120,8 @@ def run_condition(model, ds, subj, half, dev, bs, nw):
     rn = torch.zeros(2, device=dev)
     b_edges = torch.logspace(-3, 1, 21, device=dev)
     calib = torch.zeros(3, 20, device=dev)    # second half: sum b, sum err, n
+    gen = torch.Generator(device=dev).manual_seed(0)
+    pix = []
     off = 0
     for x, y, target, mask, _ in dl:
         n = x.shape[0]
@@ -144,6 +153,15 @@ def run_condition(model, ds, subj, half, dev, bs, nw):
         for k, v in vals.items():
             cols.setdefault(k, []).append(v[valid].float().cpu())
         mv = m & valid[:, None, None]
+        idx_all = mv.nonzero(as_tuple=False)
+        if len(idx_all):
+            pick = torch.randint(0, len(idx_all), (npix,), generator=gen,
+                                 device=dev)
+            bi, hi, wi = idx_all[pick].T
+            pix.append(torch.stack(
+                [e[bi, hi, wi], b[bi, hi, wi], maps["tta"][bi, hi, wi],
+                 maps["loso"][bi, hi, wi], (sb[bi] >= half).float()],
+                1).float().cpu())
         for h in (0, 1):
             sel = mv & ((sb >= half) == bool(h))[:, None, None]
             ratio = e[sel] / b[sel]
@@ -161,13 +179,17 @@ def run_condition(model, ds, subj, half, dev, bs, nw):
         calib[2].index_add_(0, idx, torch.ones_like(bb))
     out = {k: torch.cat(v).numpy() for k, v in cols.items()}
     return (out, hist.cpu().numpy(), rsum.cpu().numpy(), rn.cpu().numpy(),
-            calib.cpu().numpy())
+            calib.cpu().numpy(), torch.cat(pix).numpy())
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--run", default="nafnet32_unc_blind_seed0")
-    p.add_argument("--subjects", type=int, default=None, help="None = all val")
+    p.add_argument("--split", default="val", choices=["val", "test"])
+    p.add_argument("--fit-from", default=None,
+                   help="JSON of a validation run: take the calibration "
+                        "factor from it instead of fitting on this split")
+    p.add_argument("--subjects", type=int, default=None, help="None = all")
     p.add_argument("--limit-items", type=int, default=None)
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--num-workers", type=int, default=8)
@@ -185,12 +207,14 @@ def main():
     model = model.to(dev).eval()
     assert model.mode == "blind", model.mode
 
-    subjects = read_split(ROOT / "splits/val.txt")
+    subjects = read_split(ROOT / f"splits/{args.split}.txt")
     if args.subjects:
         subjects = subjects[:args.subjects]
     t0 = time.time()
     store = _SliceStore(ROOT / "data/slices", subjects)
-    half = len(subjects) // 2
+    fitted = json.loads(Path(args.fit_from).read_text())["pooled"] \
+        if args.fit_from else None
+    half = 0 if fitted else len(subjects) // 2
     std = dict(store=store, limit_items=args.limit_items)
     conds = [("clean", Task2EvalDataset(condition="clean", **std)),
              ("drop", Task2EvalDataset(condition=("rician", 1.0),
@@ -208,15 +232,17 @@ def main():
               ("tp/s3", RegResEval(condition=("tp", 3), **std)),
               ("tp/s5", RegResEval(condition=("tp", 5), **std)),
               ("ip0/s5", RegResEval(condition=("ip0", 5), **std))]
-    print(f"uncertainty eval {args.run}: {len(subjects)} val subjects "
-          f"(calibration fit on first {half}), store {time.time()-t0:.0f}s",
+    print(f"uncertainty eval {args.run}: {len(subjects)} {args.split} "
+          f"subjects (calibration " + (f"from {args.fit_from}" if fitted else
+          f"fit on first {half}") + f"), store {time.time()-t0:.0f}s",
           flush=True)
 
-    raw, hists, rsums, rns, calibs = {}, {}, {}, {}, {}
+    raw, hists, rsums, rns, calibs, pixs = {}, {}, {}, {}, {}, {}
     for name, ds in conds:
         subj = np.array([store.index[i][0] for i, _ in ds.items])
-        o, h, rs, rn, cb = run_condition(model, ds, subj, half, dev,
-                                         args.batch_size, args.num_workers)
+        o, h, rs, rn, cb, px = run_condition(model, ds, subj, half, dev,
+                                             args.batch_size, args.num_workers)
+        pixs[name] = px
         raw[name], hists[name], rsums[name], rns[name], calibs[name] = \
             o, h, rs, rn, cb
         print(f"  {name:13s} n {len(o['err'])} psnr {o['psnr'].mean():.3f} "
@@ -224,8 +250,12 @@ def main():
               f"[{time.time()-t0:.0f}s]", flush=True)
 
     clean = raw["clean"]
-    c_clean = float(rsums["clean"][0] / rns["clean"][0])
-    c_all = float(sum(rsums[k][0] for k in raw) / sum(rns[k][0] for k in raw))
+    if fitted:
+        c_clean, c_all = float(fitted["c_clean"]), float(fitted["c_all"])
+    else:
+        c_clean = float(rsums["clean"][0] / rns["clean"][0])
+        c_all = float(sum(rsums[k][0] for k in raw)
+                      / sum(rns[k][0] for k in raw))
     summ = {}
     for name, o in raw.items():
         r = {"n": int(len(o["err"])), "psnr": float(o["psnr"].mean()),
@@ -294,12 +324,16 @@ def main():
               f"{r['cov90_cclean']:6.3f} {r['cov90_call']:9.3f} "
               f"{r['c_needed_halfB']:8.3f}")
 
-    out = run_dir / "eval_uncertainty_full.json"
-    out.write_text(json.dumps({"run": args.run, "n_subjects": len(subjects),
+    out = run_dir / f"eval_uncertainty_full_{args.split}.json"
+    out.write_text(json.dumps({"run": args.run, "split": args.split,
+                               "fit_from": args.fit_from,
+                               "n_subjects": len(subjects),
                                "pooled": pool, "conditions": summ}, indent=1))
-    np.savez_compressed(run_dir / "eval_uncertainty_full_items.npz",
+    np.savez_compressed(run_dir / f"eval_uncertainty_full_items_{args.split}.npz",
                         **{f"{n}__{k}": v for n, o in raw.items()
                            for k, v in o.items()})
+    np.savez_compressed(run_dir / f"eval_uncertainty_full_pix_{args.split}.npz",
+                        **{f"{n}__pix": v for n, v in pixs.items()})
     print(f"\n-> {out}  [{time.time()-t0:.0f}s]")
 
 

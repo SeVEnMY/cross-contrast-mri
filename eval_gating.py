@@ -112,6 +112,8 @@ def main():
     p.add_argument("--oracle", default="nafnet32_task2b_oracle_seed0")
     p.add_argument("--split", default="val", choices=["val", "test"])
     p.add_argument("--fit-from", default=None)
+    p.add_argument("--tag", default="",
+                   help="suffix for the output file, e.g. _seed1")
     p.add_argument("--subjects", type=int, default=None)
     p.add_argument("--limit-items", type=int, default=None)
     p.add_argument("--batch-size", type=int, default=32)
@@ -224,7 +226,7 @@ def main():
         print(f"  {k:20s} " + " ".join(
             f"{summ['conditions'][n]['recovered'][k]:11.3f}"
             for n in names if n.startswith("misalign")))
-    out = ROOT / "runs" / f"gating_{args.split}.json"
+    out = ROOT / "runs" / f"gating_{args.split}{args.tag}.json"
     out.write_text(json.dumps(summ, indent=1))
     print(f"\n-> {out}  [{time.time()-t0:.0f}s]")
 

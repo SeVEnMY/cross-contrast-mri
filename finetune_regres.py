@@ -113,6 +113,9 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--init", required=True, choices=["blind", "oracle"])
     p.add_argument("--run-name", required=True)
+    p.add_argument("--seed", type=int, default=0,
+                   help="seed of the Task 2b run to start from; also seeds "
+                        "this fine-tune (0 reproduces the original run)")
     p.add_argument("--epochs", type=int, default=4)
     p.add_argument("--lr", type=float, default=5e-5)
     p.add_argument("--batch-size", type=int, default=16)
@@ -124,10 +127,10 @@ def main():
     p.add_argument("--device", default="cuda")
     args = p.parse_args()
     dev = args.device
-    torch.manual_seed(0)
+    torch.manual_seed(args.seed)
     torch.backends.cudnn.benchmark = True
 
-    src_run = ROOT / "runs" / f"nafnet32_task2b_{args.init}_seed0"
+    src_run = ROOT / "runs" / f"nafnet32_task2b_{args.init}_seed{args.seed}"
     ckpt = torch.load(src_run / "best.pt", map_location=dev)
     cfg, t2 = ckpt["config"], ckpt["config"]["task2"]
     model = load_checkpoint_model(ckpt).to(dev)
@@ -143,7 +146,8 @@ def main():
     train_subjects = read_split(ROOT / "splits/train.txt")
     if args.limit_train_subjects:
         train_subjects = train_subjects[:args.limit_train_subjects]
-    ds = RegResTrainDataset(ROOT / "data/slices", train_subjects, seed=1,
+    ds = RegResTrainDataset(ROOT / "data/slices", train_subjects,
+                            seed=1 + 100 * args.seed,
                             p_clean=t2["p_clean"], p_drop=t2["p_drop"],
                             min_severity=t2["min_severity"],
                             artifacts=tuple(t2["artifacts"]))

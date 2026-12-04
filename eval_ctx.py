@@ -18,6 +18,17 @@ Policies (fixed reference, as in eval_anchor.py):
   gate_flag       loso>tau ? always_flag : blind
   <anchor alias>  <alias>_good    (<alias>_good + <alias>_bad) / 2
   <blind alias>   <alias>
+  mi_blind        mi_good         (mi_good + mi_bad) / 2
+Classical baseline (needs W >= 1): knowing the anchor, re-select the other
+source's slice as the one of its 2W+1 window with the highest normalised
+mutual information with the anchor's centre slice (32-bin joint histogram
+over the anchor's foreground), then run the 2D blind network on the pair
+(mi_good: anchor = 1 - k, mi_bad: anchor = k). ``mi_acc`` is how often the
+good-anchor pick is the right slice (|picked offset + shift| <= 0.5; the
+centre for unshifted conditions).
+Extra eval-only conditions misalign_f05/f15/f25: non-integer offsets of
+0.5 / 1.5 / 2.5 slices (linear interpolation of the two neighbours, so the
+right slice is not in the window): robustness to partial volume.
 Differences are reported with a 95% subject-cluster bootstrap interval.
 Per-item PSNRs are saved next to the JSON (``.npz``) for later policies.
 
@@ -34,7 +45,7 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from context import ContextEvalDataset, centre_channels, sub_window
+from context import FRAC, ContextEvalDataset, centre_channels, sub_window
 from data import EVAL_SEED, MISALIGN, _SliceStore, read_split
 from eval_anchor import FLAG_R, boot_ci, load
 from eval_uncertainty_full import mmean, src_mask
@@ -48,15 +59,45 @@ def run_context(run):
     return int(ck["config"]["task2"].get("context", 0))
 
 
+def nmi_pick(ref, cands, nb=32):
+    """Index (B,) of the candidate slice (B, C, H, W) with the highest
+    normalised mutual information (H(a)+H(b))/H(a,b) with ``ref`` (B, H, W),
+    over ``ref``'s foreground."""
+    B, C = cands.shape[:2]
+    fg = src_mask(ref[:, None]).flatten(1).float()            # (B, P)
+
+    def quant(v):
+        f = v.flatten(-2)
+        lo, hi = f.amin(-1, keepdim=True), f.amax(-1, keepdim=True)
+        return ((f - lo) / (hi - lo + 1e-6) * (nb - 1)).round().long() \
+            .clamp(0, nb - 1)
+
+    idx = quant(ref)[:, None, :] * nb + quant(cands)          # (B, C, P)
+    w = fg[:, None, :].expand(B, C, fg.shape[1]).contiguous()
+    joint = torch.zeros(B, C, nb * nb, device=ref.device)
+    joint.scatter_add_(2, idx, w)
+    p = joint.view(B, C, nb, nb)
+    p = p / p.sum((-1, -2), keepdim=True).clamp(min=1)
+
+    def ent(q, dims):
+        return -(q * torch.log(q.clamp(min=1e-12))).sum(dims)
+
+    nmi = (ent(p.sum(-1), -1) + ent(p.sum(-2), -1)) / \
+        ent(p, (-1, -2)).clamp(min=1e-6)
+    return nmi.argmax(1)
+
+
 @torch.no_grad()
 def run_condition(blind, oracle, extras, ds, W, dev, bs, nw, corrupted):
     dl = DataLoader(ds, batch_size=bs, shuffle=False, num_workers=nw)
     cc = centre_channels(W)
+    n_w = 2 * W + 1
     cols = {}
-    for x, y, target, mask, r, k in dl:
+    for x, y, target, mask, r, k, shift in dl:
         n = x.shape[0]
         x, y, target = x.to(dev), y.to(dev)[:, 0], target.to(dev)
         r, k = r.to(dev).float(), k.to(dev).long()
+        shift = shift.to(dev).float()
         ar = torch.arange(n, device=dev)
         if corrupted:
             assert bool((r[ar, k] < 1.0).all()), "source index mismatch"
@@ -87,6 +128,20 @@ def run_condition(blind, oracle, extras, ds, W, dev, bs, nw, corrupted):
                     outs[f"{alias}_bad"] = net(xm, target, a_bad)[0]
                 else:
                     outs[alias] = net(xm, target)[0]
+        picks = {}
+        if W >= 1:
+            for tag, anc in (("good", 1 - k), ("bad", k)):
+                other = 1 - anc
+                xs = x.float()
+                ref = xs[ar, anc * n_w + W]
+                cands = torch.stack([xs[ar, other * n_w + d]
+                                     for d in range(n_w)], 1)
+                pk = nmi_pick(ref, cands)
+                xm2 = x2.clone()
+                xm2[ar, other] = cands[ar, pk].to(x2.dtype)
+                with autocast(dev):
+                    outs[f"mi_{tag}"] = blind(xm2, target)[0]
+                picks[tag] = pk.float() - W
         outs = {a: v.float()[:, 0] for a, v in outs.items()}
         valid = m.flatten(1).sum(1) >= 100
         vals = {f"psnr_{a}": 10 * torch.log10(
@@ -96,6 +151,10 @@ def run_condition(blind, oracle, extras, ds, W, dev, bs, nw, corrupted):
                              ms)
         vals["target"] = target.float()
         vals["k"] = k.float()
+        vals["shift"] = shift
+        if picks:
+            vals["mi_pick"] = picks["good"]
+            vals["mi_hit"] = ((picks["good"] + shift).abs() <= 0.5).float()
         for a, v in vals.items():
             cols.setdefault(a, []).append(v[valid].float().cpu())
         cols.setdefault("_valid_idx", []).append(valid.cpu())
@@ -117,7 +176,7 @@ def main():
     p.add_argument("--subjects", type=int, default=None)
     p.add_argument("--limit-items", type=int, default=None)
     p.add_argument("--conditions", default=None,
-                   help="comma list of condition names (default: all 12)")
+                   help="comma list of condition names (default: all 15)")
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--num-workers", type=int, default=8)
     p.add_argument("--device", default="cuda")
@@ -148,6 +207,8 @@ def main():
               for a in ("rician", "motion", "bias", "ghosting")]
     conds += [(f"{a}/mod", (a, 2 / 3))
               for a in ("rician", "motion", "bias", "ghosting")]
+    conds += [(f"misalign_f{int(o * 10):02d}", (FRAC, o))
+              for o in (0.5, 1.5, 2.5)]
     if args.conditions:
         keep = set(args.conditions.split(","))
         conds = [c for c in conds if c[0] in keep]
@@ -165,7 +226,8 @@ def main():
     npz = {}
     for name, cond in conds:
         ds = ContextEvalDataset(store=store, condition=cond,
-                                limit_items=args.limit_items, context=W)
+                                limit_items=args.limit_items, context=W,
+                                return_shift=True)
         subj_all = np.array([store.index[i][0] for i, _ in ds.items])
         o = run_condition(blind, oracle, extras, ds, W, dev,
                           args.batch_size, args.num_workers,
@@ -186,14 +248,24 @@ def main():
                 pol[f"{alias}_refcorrupt"] = b
             else:
                 pol[alias] = P[alias]
+        refs = ["blind", "always_flag", "gate_flag", "oracle_true"]
+        if "mi_good" in P:
+            pol["mi_blind"] = P["mi_good"] if mis else \
+                0.5 * (P["mi_good"] + P["mi_bad"])
+            refs.append("mi_blind")
         res = {a: float(v.mean()) for a, v in pol.items()}
         res["flag_rate"] = float(flag.mean())
         res["n"] = int(len(flag))
+        if "mi_hit" in o:
+            res["mi_acc"] = float(o["mi_hit"].mean())
         res["diff"] = {}
         for alias in extras:
-            for ref in ("blind", "always_flag", "gate_flag", "oracle_true"):
+            for ref in refs:
                 res["diff"][f"{alias}-{ref}"] = boot_ci(
                     pol[alias] - pol[ref], o["subj"])
+        if "mi_blind" in pol:
+            res["diff"]["mi_blind-blind"] = boot_ci(
+                pol["mi_blind"] - pol["blind"], o["subj"])
         for a, b in pairs:
             res["diff"][f"{a}-{b}"] = boot_ci(pol[a] - pol[b], o["subj"])
         res["per_target"] = {
@@ -205,6 +277,7 @@ def main():
             npz[f"{name.replace('/', '_')}|{a}"] = v
         line = " ".join(f"{a} {res[a]:.3f}" for a in
                         ["blind", "oracle_true", "always_flag", "gate_flag"]
+                        + [a for a in ("mi_blind", "mi_acc") if a in res]
                         + list(extras))
         print(f"  {name:13s} n {res['n']:5d} {line}  [{time.time()-t0:.0f}s]",
               flush=True)

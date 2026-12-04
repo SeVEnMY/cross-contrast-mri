@@ -67,6 +67,33 @@ def window(store, flat_idx, contrast, shift, W):
     return store.stacks[s][contrast, js].astype(np.float32)
 
 
+FRAC = "misalign_frac"   # eval-only condition: (FRAC, offset in slices)
+
+
+def frac_shift(store, flat_idx, offset, sign):
+    """Signed non-integer shift whose centre stays inside the stack
+    (flips the sign at the stack edge, like misalign_shift)."""
+    s, i = store.index[flat_idx]
+    n = store.stacks[s].shape[1]
+    for sg in (sign, -sign):
+        if 0 <= i + sg * offset <= n - 1:
+            return sg * offset
+    raise ValueError("stack shorter than the offset")
+
+
+def window_frac(store, flat_idx, contrast, shift, W):
+    """Like ``window`` for a non-integer shift: each position is the linear
+    interpolation of its two neighbouring slices (partial volume)."""
+    s, i = store.index[flat_idx]
+    n = store.stacks[s].shape[1]
+    pos = np.clip(i + shift + np.arange(-W, W + 1), 0, n - 1)
+    lo = np.floor(pos).astype(int)
+    hi = np.minimum(lo + 1, n - 1)
+    f = (pos - lo).astype(np.float32)[:, None, None]
+    st = store.stacks[s][contrast]
+    return (1 - f) * st[lo].astype(np.float32) + f * st[hi].astype(np.float32)
+
+
 def corrupt_window(win, W, art, sev, rng, base):
     """Corrupt every slice of one source's window. The centre is corrupted
     with ``rng`` exactly as the 2D datasets do; the neighbours with their
@@ -146,11 +173,14 @@ class ContextTrainDataset(Task2TrainDataset):
 class ContextEvalDataset(Task2EvalDataset):
     """Task2EvalDataset with (2(2W+1), H, W) context inputs. Returns
     (x, y, target, mask, r, k): k is the affected source of the item (the
-    aligned / anchor source of a misalignment item is 1 - k)."""
+    aligned / anchor source of a misalignment item is 1 - k); with
+    ``return_shift`` also the signed through-plane shift of source k (0 for
+    other conditions). Accepts the eval-only condition (FRAC, offset)."""
 
-    def __init__(self, *args, context=3, **kw):
+    def __init__(self, *args, context=3, return_shift=False, **kw):
         super().__init__(*args, **kw)
         self.W = int(context)
+        self.return_shift = return_shift
 
     def __getitem__(self, j):
         W = self.W
@@ -165,7 +195,21 @@ class ContextEvalDataset(Task2EvalDataset):
         k = int(pick.integers(0, 2))
         mixed_art = int(pick.integers(0, len(self.artifacts)))
         mixed_lvl = int(pick.integers(0, len(LEVELS)))
-        if self.condition != "clean":
+        shift = 0.0
+        if isinstance(self.condition, tuple) and self.condition[0] == FRAC:
+            # evaluation-only: a non-integer through-plane offset (partial
+            # volume); the right slice is not in the window, only its
+            # neighbours' interpolations are
+            assert self.action == "keep"
+            off = float(self.condition[1])
+            rng = np.random.default_rng([EVAL_SEED, i, target, 77,
+                                         int(round(off * 1000))])
+            sign = 1 if rng.random() < 0.5 else -1
+            shift = frac_shift(self.store, i, off, sign)
+            wins[k] = window_frac(self.store, i, src[k], shift, W)
+            r[k] = reliability_from_severity(
+                min(1.0, off / MISALIGN_MAX_SLICES))
+        elif self.condition != "clean":
             if self.condition == "mixed":
                 art, sev = self.artifacts[mixed_art], LEVELS[mixed_lvl][1]
             else:
@@ -186,5 +230,6 @@ class ContextEvalDataset(Task2EvalDataset):
                     wins[k] = corrupt_window(wins[k], W, art, sev, rng, base)
                 r[k] = reliability_from_severity(sev)
         x = np.ascontiguousarray(np.concatenate(wins, axis=0))
-        return (torch.from_numpy(x), torch.from_numpy(y), target,
-                torch.from_numpy(mask)[None], torch.from_numpy(r), k)
+        out = (torch.from_numpy(x), torch.from_numpy(y), target,
+               torch.from_numpy(mask)[None], torch.from_numpy(r), k)
+        return out + (float(shift),) if self.return_shift else out

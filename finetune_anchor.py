@@ -130,7 +130,7 @@ def quick_val(model, store, dev, limit_items, num_workers):
     for name, cond in (("clean", "clean"), ("misalign3", (MISALIGN, 1.0))):
         ds = Task2EvalDataset(condition=cond, store=store,
                               limit_items=limit_items)
-        dl = DataLoader(ds, batch_size=32, shuffle=False,
+        dl = DataLoader(ds, batch_size=16, shuffle=False,
                         num_workers=num_workers)
         acc = {"anchor": [], "zero": []}
         for x, y, target, mask, r in dl:
@@ -164,6 +164,9 @@ def main():
     p.add_argument("--epochs", type=int, default=6)
     p.add_argument("--lr", type=float, default=1e-4)
     p.add_argument("--batch-size", type=int, default=16)
+    p.add_argument("--accum", type=int, default=1,
+                   help="micro-batches per optimizer step (NAFNet uses "
+                        "LayerNorm, so batch 8 x accum 2 == batch 16)")
     p.add_argument("--num-workers", type=int, default=4)
     p.add_argument("--max-steps", type=int, default=None)
     p.add_argument("--limit-train-subjects", type=int, default=None)
@@ -204,7 +207,7 @@ def main():
     val_store = _SliceStore(ROOT / "data/slices",
                             read_split(ROOT / "splits/val.txt")
                             [:args.val_subjects])
-    steps_per_epoch = len(ds) // args.batch_size
+    steps_per_epoch = len(ds) // (args.batch_size * args.accum)
     total = steps_per_epoch * args.epochs
     if args.max_steps:
         total = min(total, args.max_steps)
@@ -237,7 +240,8 @@ def main():
                             generator=torch.Generator().manual_seed(
                                 1000 * args.seed + epoch))
         model.train()
-        run_l1 = run_n = 0
+        run_l1 = run_n = micro = 0
+        opt.zero_grad(set_to_none=True)
         for x, y, target, code in loader:
             x, y = x.to(dev, non_blocking=True), y.to(dev, non_blocking=True)
             target, code = target.to(dev), code.to(dev)
@@ -245,13 +249,16 @@ def main():
                 pred, _ = model(x, target, code)
                 l1 = F.l1_loss(pred.float(), y)
                 loss = l1 + ssim_loss(pred.float(), y)
-            opt.zero_grad(set_to_none=True)
-            loss.backward()
+            (loss / args.accum).backward()
+            run_l1 += l1.item()
+            run_n += 1
+            micro += 1
+            if micro % args.accum:
+                continue
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
             sched.step()
-            run_l1 += l1.item()
-            run_n += 1
+            opt.zero_grad(set_to_none=True)
             step += 1
             if step % 200 == 0 or step <= 3:
                 log(f"epoch {epoch} step {step}/{total} l1 {run_l1/run_n:.4f}"

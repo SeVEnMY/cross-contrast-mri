@@ -60,19 +60,24 @@ class ReliabilityHead(nn.Module):
 
 class ReliabilityConditionedNet(nn.Module):
     def __init__(self, backbone="nafnet32", mode="inferred",
-                 detach_reliability=False):
+                 detach_reliability=False, n_src=2):
         super().__init__()
         assert mode in MODES, mode
+        assert n_src == 2 or mode in ("blind", "anchor"), (mode, n_src)
         self.mode = mode
         self.detach_reliability = detach_reliability
-        in_ch = 2 + 3 + (0 if mode == "blind" else 2)
+        # n_src > 2: through-plane context (context.py), 2 x (2W+1) slices,
+        # source 0's window first, then source 1's
+        self.n_src = n_src
+        in_ch = n_src + 3 + (0 if mode == "blind" else 2)
         self.backbone = build_model(backbone, in_ch=in_ch, out_ch=1)
         self.head = ReliabilityHead() if mode == "inferred" else None
         self.r_logit = None
 
     def forward(self, x, target, r_true=None):
-        """x (B, 2, H, W); target (B,) long; r_true (B, 2), used only by
-        ``oracle``. Returns (prediction, r_hat or None)."""
+        """x (B, n_src, H, W); target (B,) long; r_true (B, 2), used by
+        ``oracle`` (reliabilities) and ``anchor`` (geometry code). Returns
+        (prediction, r_hat or None)."""
         b, _, h, w = x.shape
         code = F.one_hot(target.long(), 3).to(x.dtype)
         inp = torch.cat([x, code[:, :, None, None].expand(b, 3, h, w)], dim=1)
@@ -113,7 +118,8 @@ def build_task2_model(cfg):
     t2 = cfg["task2"]
     return ReliabilityConditionedNet(
         backbone=cfg["model"], mode=t2["mode"],
-        detach_reliability=t2.get("detach_reliability", False))
+        detach_reliability=t2.get("detach_reliability", False),
+        n_src=2 * (2 * int(t2.get("context", 0)) + 1))
 
 
 def load_checkpoint_model(ckpt):

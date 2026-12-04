@@ -1,0 +1,234 @@
+"""Paired evaluation of context ("2.5D") and anchor models against the 2D
+Task 2b blind / oracle networks and the reliability-flag policies.
+
+Same items, same affected source k, same corruptions and the same LOSO
+detector as eval_gating.py / eval_anchor.py: the 2D networks read the
+centre channels of the context input, which are bit-identical to the 2D
+datasets (context.py), so the blind / oracle / flag numbers here reproduce
+eval_anchor.py's exactly (a built-in check).
+
+Per item, base passes (2D, as in eval_anchor.py):
+  blind, blind_dropk, blind_dropo, or_true, or_ck, or_co, loso
+Per extra run (``--runs``; mode and window read from its config):
+  anchor mode   <alias>_good (anchor = 1 - k), <alias>_bad (anchor = k)
+  blind mode    <alias>
+Policies (fixed reference, as in eval_anchor.py):
+                  misalign        intensity / clean
+  always_flag     or_ck           (or_ck + or_co) / 2
+  gate_flag       loso>tau ? always_flag : blind
+  <anchor alias>  <alias>_good    (<alias>_good + <alias>_bad) / 2
+  <blind alias>   <alias>
+Differences are reported with a 95% subject-cluster bootstrap interval.
+Per-item PSNRs are saved next to the JSON (``.npz``) for later policies.
+
+    python eval_ctx.py --split val --runs nafnet32_anchorft_seed0:aft,\
+nafnet32_ctx3_blind_seed0:b25,nafnet32_ctx3_anchor_seed0:a25 \
+        --pairs a25:b25,a25:aft --tag _ctx
+"""
+import argparse
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch.utils.data import DataLoader
+
+from context import ContextEvalDataset, centre_channels, sub_window
+from data import EVAL_SEED, MISALIGN, _SliceStore, read_split
+from eval_anchor import FLAG_R, boot_ci, load
+from eval_uncertainty_full import mmean, src_mask
+from train_task2 import autocast
+
+ROOT = Path(__file__).parent
+
+
+def run_context(run):
+    ck = torch.load(ROOT / "runs" / run / "best.pt", map_location="cpu")
+    return int(ck["config"]["task2"].get("context", 0))
+
+
+@torch.no_grad()
+def run_condition(blind, oracle, extras, ds, W, dev, bs, nw, corrupted):
+    dl = DataLoader(ds, batch_size=bs, shuffle=False, num_workers=nw)
+    cc = centre_channels(W)
+    cols = {}
+    for x, y, target, mask, r, k in dl:
+        n = x.shape[0]
+        x, y, target = x.to(dev), y.to(dev)[:, 0], target.to(dev)
+        r, k = r.to(dev).float(), k.to(dev).long()
+        ar = torch.arange(n, device=dev)
+        if corrupted:
+            assert bool((r[ar, k] < 1.0).all()), "source index mismatch"
+        x2 = x[:, cc]
+        m = mask.to(dev)[:, 0].float() > 0.5
+        mf, ms = m.float(), src_mask(x2).float()
+        xk, xo = x2.clone(), x2.clone()
+        xk[ar, k] = 0.0
+        xo[ar, 1 - k] = 0.0
+        ones = torch.ones_like(r)
+        rck, rco = ones.clone(), ones.clone()
+        rck[ar, k] = FLAG_R
+        rco[ar, 1 - k] = FLAG_R
+        a_good = torch.zeros_like(r)
+        a_good[ar, 1 - k] = 1.0
+        a_bad = 1.0 - a_good
+        with autocast(dev):
+            outs = {"blind": blind(x2, target)[0],
+                    "blind_dropk": blind(xk, target)[0],
+                    "blind_dropo": blind(xo, target)[0],
+                    "or_true": oracle(x2, target, r)[0],
+                    "or_ck": oracle(x2, target, rck)[0],
+                    "or_co": oracle(x2, target, rco)[0]}
+            for alias, (net, wm) in extras.items():
+                xm = sub_window(x, W, wm)
+                if net.mode == "anchor":
+                    outs[f"{alias}_good"] = net(xm, target, a_good)[0]
+                    outs[f"{alias}_bad"] = net(xm, target, a_bad)[0]
+                else:
+                    outs[alias] = net(xm, target)[0]
+        outs = {a: v.float()[:, 0] for a, v in outs.items()}
+        valid = m.flatten(1).sum(1) >= 100
+        vals = {f"psnr_{a}": 10 * torch.log10(
+            64.0 / mmean((p - y) ** 2, mf).clamp(min=1e-12))
+            for a, p in outs.items()}
+        vals["loso"] = mmean((outs["blind_dropk"] - outs["blind_dropo"]).abs(),
+                             ms)
+        vals["target"] = target.float()
+        vals["k"] = k.float()
+        for a, v in vals.items():
+            cols.setdefault(a, []).append(v[valid].float().cpu())
+        cols.setdefault("_valid_idx", []).append(valid.cpu())
+    out = {a: torch.cat(v).numpy() for a, v in cols.items()}
+    return out
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--runs", required=True,
+                   help="comma list of run[:alias] (anchor or blind mode)")
+    p.add_argument("--pairs", default="",
+                   help="comma list of a:b policy pairs to difference")
+    p.add_argument("--blind", default="nafnet32_task2b_blind_seed0")
+    p.add_argument("--oracle", default="nafnet32_task2b_oracle_seed0")
+    p.add_argument("--split", default="val", choices=["val", "test"])
+    p.add_argument("--tau-from", default="runs/gating_val.json")
+    p.add_argument("--tag", default="")
+    p.add_argument("--subjects", type=int, default=None)
+    p.add_argument("--limit-items", type=int, default=None)
+    p.add_argument("--conditions", default=None,
+                   help="comma list of condition names (default: all 12)")
+    p.add_argument("--batch-size", type=int, default=32)
+    p.add_argument("--num-workers", type=int, default=8)
+    p.add_argument("--device", default="cuda")
+    args = p.parse_args()
+    dev = args.device
+    torch.backends.cudnn.benchmark = True
+    blind, oracle = load(args.blind, dev), load(args.oracle, dev)
+    assert blind.mode == "blind" and oracle.mode == "oracle"
+    extras = {}
+    for spec in args.runs.split(","):
+        run, _, alias = spec.partition(":")
+        alias = alias or run.replace("nafnet32_", "").replace("_seed0", "")
+        net = load(run, dev)
+        assert net.mode in ("anchor", "blind"), (run, net.mode)
+        extras[alias] = (net, run_context(run))
+    W = max([wm for _, wm in extras.values()] + [0])
+    tau = float(json.loads((ROOT / args.tau_from).read_text())["tau"])
+
+    subjects = read_split(ROOT / f"splits/{args.split}.txt")
+    if args.subjects:
+        subjects = subjects[:args.subjects]
+    t0 = time.time()
+    store = _SliceStore(ROOT / "data/slices", subjects)
+    conds = [("clean", "clean")]
+    conds += [(f"misalign{l}", (MISALIGN, s))
+              for l, s in (("1", 1 / 3), ("2", 2 / 3), ("3", 1.0))]
+    conds += [(f"{a}/sev", (a, 1.0))
+              for a in ("rician", "motion", "bias", "ghosting")]
+    conds += [(f"{a}/mod", (a, 2 / 3))
+              for a in ("rician", "motion", "bias", "ghosting")]
+    if args.conditions:
+        keep = set(args.conditions.split(","))
+        conds = [c for c in conds if c[0] in keep]
+    print(f"ctx eval ({args.split}, {len(subjects)} subjects, W={W}, runs "
+          + ", ".join(f"{a}={'A' if n.mode == 'anchor' else 'B'}{wm}"
+                      for a, (n, wm) in extras.items())
+          + f", tau {tau:.4f}), store {time.time()-t0:.0f}s", flush=True)
+
+    pairs = [tuple(q.split(":")) for q in args.pairs.split(",") if q]
+    summ = {"split": args.split, "blind": args.blind, "oracle": args.oracle,
+            "runs": {a: {"mode": n.mode, "context": wm}
+                     for a, (n, wm) in extras.items()},
+            "tau": tau, "tau_from": args.tau_from,
+            "n_subjects": len(subjects), "conditions": {}}
+    npz = {}
+    for name, cond in conds:
+        ds = ContextEvalDataset(store=store, condition=cond,
+                                limit_items=args.limit_items, context=W)
+        subj_all = np.array([store.index[i][0] for i, _ in ds.items])
+        o = run_condition(blind, oracle, extras, ds, W, dev,
+                          args.batch_size, args.num_workers,
+                          corrupted=name != "clean")
+        o["subj"] = subj_all[o.pop("_valid_idx")]
+        P = {a[5:]: v for a, v in o.items() if a.startswith("psnr_")}
+        flag = o["loso"] > tau
+        mis = name.startswith("misalign")
+        fixed = P["or_ck"] if mis else 0.5 * (P["or_ck"] + P["or_co"])
+        pol = {"blind": P["blind"], "oracle_true": P["or_true"],
+               "always_flag": fixed,
+               "gate_flag": np.where(flag, fixed, P["blind"])}
+        for alias, (net, _) in extras.items():
+            if net.mode == "anchor":
+                g, b = P[f"{alias}_good"], P[f"{alias}_bad"]
+                pol[alias] = g if mis else 0.5 * (g + b)
+                pol[f"{alias}_refclean"] = g
+                pol[f"{alias}_refcorrupt"] = b
+            else:
+                pol[alias] = P[alias]
+        res = {a: float(v.mean()) for a, v in pol.items()}
+        res["flag_rate"] = float(flag.mean())
+        res["n"] = int(len(flag))
+        res["diff"] = {}
+        for alias in extras:
+            for ref in ("blind", "always_flag", "gate_flag", "oracle_true"):
+                res["diff"][f"{alias}-{ref}"] = boot_ci(
+                    pol[alias] - pol[ref], o["subj"])
+        for a, b in pairs:
+            res["diff"][f"{a}-{b}"] = boot_ci(pol[a] - pol[b], o["subj"])
+        res["per_target"] = {
+            int(t): {a: float(pol[a][o["target"] == t].mean())
+                     for a in ["blind", "always_flag"] + list(extras)}
+            for t in range(3)}
+        summ["conditions"][name] = res
+        for a, v in o.items():
+            npz[f"{name.replace('/', '_')}|{a}"] = v
+        line = " ".join(f"{a} {res[a]:.3f}" for a in
+                        ["blind", "oracle_true", "always_flag", "gate_flag"]
+                        + list(extras))
+        print(f"  {name:13s} n {res['n']:5d} {line}  [{time.time()-t0:.0f}s]",
+              flush=True)
+
+    names = list(summ["conditions"])
+    rows = ["blind", "oracle_true", "always_flag", "gate_flag"] + \
+        [a for a in summ["conditions"][names[0]]
+         if a not in ("blind", "oracle_true", "always_flag", "gate_flag",
+                      "flag_rate", "n", "diff", "per_target")]
+    print("\nPSNR (dB), all items of the split")
+    print(f"  {'policy':22s} " + " ".join(f"{n[:11]:>11s}" for n in names))
+    for k in rows:
+        print(f"  {k:22s} " + " ".join(
+            f"{summ['conditions'][n][k]:11.3f}" for n in names))
+    print("\ndifferences: mean [95% subject bootstrap]")
+    for ref in summ["conditions"][names[0]]["diff"]:
+        print(f"  {ref:26s} " + " ".join(
+            "{:+.2f}[{:+.2f},{:+.2f}]".format(
+                *summ["conditions"][n]["diff"][ref]) for n in names))
+    out = ROOT / "runs" / f"ctx_{args.split}{args.tag}.json"
+    out.write_text(json.dumps(summ, indent=1))
+    np.savez_compressed(out.with_suffix(".npz"), **npz)
+    print(f"\n-> {out} (+ .npz)  [{time.time()-t0:.0f}s]")
+
+
+if __name__ == "__main__":
+    main()

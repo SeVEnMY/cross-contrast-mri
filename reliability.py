@@ -35,7 +35,7 @@ import torch.nn.functional as F
 
 from models import build_model
 
-MODES = ("blind", "oracle", "inferred")
+MODES = ("blind", "oracle", "inferred", "anchor")
 
 
 class ReliabilityHead(nn.Module):
@@ -77,7 +77,9 @@ class ReliabilityConditionedNet(nn.Module):
         code = F.one_hot(target.long(), 3).to(x.dtype)
         inp = torch.cat([x, code[:, :, None, None].expand(b, 3, h, w)], dim=1)
         r_hat = None
-        if self.mode == "oracle":
+        if self.mode in ("oracle", "anchor"):
+            # "anchor": the two extra channels carry a one-hot GEOMETRY code
+            # (which source defines the target grid), not a reliability
             r = r_true
         elif self.mode == "inferred":
             # logits are kept for the loss: a BCE on logits cannot stall

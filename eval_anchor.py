@@ -129,11 +129,12 @@ def main():
     p.add_argument("--subjects", type=int, default=None)
     p.add_argument("--limit-items", type=int, default=None)
     p.add_argument("--batch-size", type=int, default=32)
-    p.add_argument("--num-workers", type=int, default=6)
+    p.add_argument("--num-workers", type=int, default=4)
     p.add_argument("--device", default="cuda")
     args = p.parse_args()
     dev = args.device
     torch.backends.cudnn.benchmark = True
+    torch.set_num_threads(2)  # shares a 12.75-core quota with other jobs
     blind, oracle = load(args.blind, dev), load(args.oracle, dev)
     anchor = load(args.anchor, dev)
     ctrl = load(args.control, dev) if args.control else None

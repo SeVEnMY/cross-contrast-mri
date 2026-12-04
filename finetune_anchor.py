@@ -164,7 +164,7 @@ def main():
     p.add_argument("--epochs", type=int, default=6)
     p.add_argument("--lr", type=float, default=1e-4)
     p.add_argument("--batch-size", type=int, default=16)
-    p.add_argument("--num-workers", type=int, default=6)
+    p.add_argument("--num-workers", type=int, default=4)
     p.add_argument("--max-steps", type=int, default=None)
     p.add_argument("--limit-train-subjects", type=int, default=None)
     p.add_argument("--val-subjects", type=int, default=20)
@@ -174,6 +174,7 @@ def main():
     dev = args.device
     torch.manual_seed(args.seed)
     torch.backends.cudnn.benchmark = True
+    torch.set_num_threads(2)  # shares a 12.75-core quota with other jobs
 
     src_run = ROOT / "runs" / f"nafnet32_task2b_blind_seed{args.seed}"
     ckpt = torch.load(src_run / "best.pt", map_location="cpu")

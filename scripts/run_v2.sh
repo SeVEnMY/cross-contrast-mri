@@ -15,15 +15,17 @@
 #   task1      Task 1 baselines (U-Net, NAFNet-32, seeds 0-2), the clean
 #              scores on val and test (head and head_fov masks), and the
 #              Task 1 NAFNet on the Task 2b test grid (reference row)
-#   restormer  Restormer Task 2b blind + oracle (+ gating val/test), then
-#              Restormer Task 1 and its clean val/test scores
+#   restormer2b   Restormer Task 2b blind + oracle (+ gating val/test)
+#   restormer_t1  Restormer Task 1 and its clean val/test scores; with
+#                 WAIT_LANES="s0 ctx" it starts once either of those lanes
+#                 on the same pod has completed
 #
 #   LANE=s0 NW=10 setsid nohup bash scripts/run_v2.sh > runs/v2_s0.log 2>&1 < /dev/null &
 set -u
 cd "$(dirname "$0")/.."
 PY=${PY:-python}
 NW=${NW:-8}
-LANE=${LANE:?set LANE to s0, ctx, seeds, task1 or restormer}
+LANE=${LANE:?set LANE to s0, ctx, seeds, task1, restormer2b or restormer_t1}
 mkdir -p runs
 
 run_step() {
@@ -129,7 +131,7 @@ task1)
   run_step grid_test_task1_ref $PY eval_task2.py --run nafnet32_task1_seed0 --split test \
     --lpips-subjects 12 --num-workers $NW
   ;;
-restormer)
+restormer2b)
   RB=restormer_task2b_blind_seed0
   RO=restormer_task2b_oracle_seed0
   for m in blind oracle; do
@@ -140,6 +142,14 @@ restormer)
     --tag _restormer --num-workers $NW
   run_step gating_test_restormer $PY eval_gating.py --split test --blind $RB --oracle $RO \
     --fit-from runs/gating_val_restormer.json --tag _restormer --num-workers $NW
+  ;;
+restormer_t1)
+  if [ -n "${WAIT_LANES:-}" ]; then
+    echo "[v2:$LANE] $(date -u +%FT%TZ) waiting for one of: $WAIT_LANES"
+    until for l in $WAIT_LANES; do
+            grep -q "lane complete" "runs/v2_$l.log" 2>/dev/null && break
+          done; do sleep 300; done
+  fi
   run_step train_restormer_task1 $PY train.py --config configs/restormer_task1_seed0.yaml
   for sp in val test; do
     for mask in head head_fov; do

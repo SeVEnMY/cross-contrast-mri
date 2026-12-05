@@ -1,0 +1,25 @@
+# Data v1 stacks re-measured with the integer-shift + parabola estimator (the first census,
+# t1_offset_census.txt, used an interpolated fractional search; its estimates are pulled
+# towards +-0.5 slice, see scripts/diag/zshift_bias.py). Conclusions unchanged.
+577 subjects; offsets in slices (d>0: slice i of the first contrast matches i+d of the second)
+all n 577 t1->pd: median +0.35 mean +0.29 sd 0.60 |d|>0.25 0.75 |d|>0.5 0.43 |d|>1 0.14
+all n 577 t1->t2: median +0.32 mean +0.23 sd 0.66 |d|>0.25 0.73 |d|>0.5 0.40 |d|>1 0.15
+all n 577 pd->t2: median -0.00 mean -0.06 sd 0.75 |d|>0.25 0.15 |d|>0.5 0.14 |d|>1 0.11
+site Guys, pd identity n 295 t1->pd: median +0.39 mean +0.42 sd 0.28 |d|>0.25 0.79 |d|>0.5 0.39 |d|>1 0.02
+site Guys, pd identity n 295 t1->t2: median +0.36 mean +0.37 sd 0.35 |d|>0.25 0.75 |d|>0.5 0.34 |d|>1 0.03
+site Guys, pd identity n 295 pd->t2: median -0.00 mean -0.02 sd 0.24 |d|>0.25 0.02 |d|>0.5 0.02 |d|>1 0.01
+site Guys, pd registered n 24 t1->pd: median -1.21 mean -0.34 sd 1.40 |d|>0.25 1.00 |d|>0.5 1.00 |d|>1 1.00
+site Guys, pd registered n 24 t1->t2: median +0.58 mean +0.19 sd 1.42 |d|>0.25 0.96 |d|>0.5 0.83 |d|>1 0.67
+site Guys, pd registered n 24 pd->t2: median +0.03 mean +0.50 sd 1.99 |d|>0.25 0.88 |d|>0.5 0.83 |d|>1 0.62
+site HH, pd identity n 164 t1->pd: median +0.36 mean +0.37 sd 0.36 |d|>0.25 0.72 |d|>0.5 0.34 |d|>1 0.04
+site HH, pd identity n 164 t1->t2: median +0.32 mean +0.27 sd 0.54 |d|>0.25 0.74 |d|>0.5 0.35 |d|>1 0.12
+site HH, pd identity n 164 pd->t2: median -0.01 mean -0.10 sd 0.50 |d|>0.25 0.11 |d|>0.5 0.11 |d|>1 0.06
+site HH, pd registered n 21 t1->pd: median +0.86 mean +0.10 sd 1.21 |d|>0.25 1.00 |d|>0.5 1.00 |d|>1 0.81
+site HH, pd registered n 21 t1->t2: median +0.35 mean -0.02 sd 1.09 |d|>0.25 1.00 |d|>0.5 0.86 |d|>1 0.71
+site HH, pd registered n 21 pd->t2: median -0.06 mean -0.14 sd 1.61 |d|>0.25 0.57 |d|>0.5 0.52 |d|>1 0.48
+site IOP, pd identity n 38 t1->pd: median -0.00 mean -0.02 sd 0.17 |d|>0.25 0.16 |d|>0.5 0.00 |d|>1 0.00
+site IOP, pd identity n 38 t1->t2: median +0.04 mean -0.17 sd 0.58 |d|>0.25 0.21 |d|>0.5 0.18 |d|>1 0.16
+site IOP, pd identity n 38 pd->t2: median +0.00 mean -0.23 sd 0.56 |d|>0.25 0.16 |d|>0.5 0.16 |d|>1 0.16
+site IOP, pd registered n 35 t1->pd: median -0.60 mean -0.29 sd 1.23 |d|>0.25 0.97 |d|>0.5 0.94 |d|>1 0.66
+site IOP, pd registered n 35 t1->t2: median -0.70 mean -0.57 sd 1.16 |d|>0.25 0.86 |d|>0.5 0.77 |d|>1 0.54
+site IOP, pd registered n 35 pd->t2: median -0.04 mean -0.33 sd 1.62 |d|>0.25 0.66 |d|>0.5 0.60 |d|>1 0.49

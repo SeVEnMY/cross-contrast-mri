@@ -1,0 +1,26 @@
+# Data v2 (prep_slices_v2.py), integer-shift + parabola estimator (scripts/t1_offset_census.py).
+# Grouping by the v1 registration source (splits/qc.json) for comparison with the v1 census.
+577 subjects; offsets in slices (d>0: slice i of the first contrast matches i+d of the second)
+all n 577 t1->pd: median -0.01 mean -0.01 sd 0.07 |d|>0.25 0.01 |d|>0.5 0.00 |d|>1 0.00
+all n 577 t1->t2: median -0.02 mean -0.02 sd 0.06 |d|>0.25 0.01 |d|>0.5 0.00 |d|>1 0.00
+all n 577 pd->t2: median -0.00 mean -0.00 sd 0.01 |d|>0.25 0.00 |d|>0.5 0.00 |d|>1 0.00
+site Guys, pd identity n 295 t1->pd: median -0.01 mean -0.01 sd 0.03 |d|>0.25 0.00 |d|>0.5 0.00 |d|>1 0.00
+site Guys, pd identity n 295 t1->t2: median -0.02 mean -0.02 sd 0.03 |d|>0.25 0.00 |d|>0.5 0.00 |d|>1 0.00
+site Guys, pd identity n 295 pd->t2: median -0.00 mean -0.00 sd 0.00 |d|>0.25 0.00 |d|>0.5 0.00 |d|>1 0.00
+site Guys, pd registered n 24 t1->pd: median -0.02 mean -0.01 sd 0.05 |d|>0.25 0.00 |d|>0.5 0.00 |d|>1 0.00
+site Guys, pd registered n 24 t1->t2: median -0.02 mean -0.02 sd 0.05 |d|>0.25 0.00 |d|>0.5 0.00 |d|>1 0.00
+site Guys, pd registered n 24 pd->t2: median -0.00 mean -0.00 sd 0.00 |d|>0.25 0.00 |d|>0.5 0.00 |d|>1 0.00
+site HH, pd identity n 164 t1->pd: median +0.01 mean +0.02 sd 0.07 |d|>0.25 0.01 |d|>0.5 0.00 |d|>1 0.00
+site HH, pd identity n 164 t1->t2: median +0.01 mean +0.01 sd 0.05 |d|>0.25 0.00 |d|>0.5 0.00 |d|>1 0.00
+site HH, pd identity n 164 pd->t2: median -0.00 mean -0.00 sd 0.01 |d|>0.25 0.00 |d|>0.5 0.00 |d|>1 0.00
+site HH, pd registered n 21 t1->pd: median +0.04 mean +0.04 sd 0.05 |d|>0.25 0.00 |d|>0.5 0.00 |d|>1 0.00
+site HH, pd registered n 21 t1->t2: median +0.03 mean +0.02 sd 0.05 |d|>0.25 0.00 |d|>0.5 0.00 |d|>1 0.00
+site HH, pd registered n 21 pd->t2: median -0.01 mean -0.00 sd 0.01 |d|>0.25 0.00 |d|>0.5 0.00 |d|>1 0.00
+site IOP, pd identity n 38 t1->pd: median -0.11 mean -0.12 sd 0.07 |d|>0.25 0.05 |d|>0.5 0.00 |d|>1 0.00
+site IOP, pd identity n 38 t1->t2: median -0.07 mean -0.07 sd 0.07 |d|>0.25 0.03 |d|>0.5 0.00 |d|>1 0.00
+site IOP, pd identity n 38 pd->t2: median +0.00 mean +0.00 sd 0.01 |d|>0.25 0.00 |d|>0.5 0.00 |d|>1 0.00
+site IOP, pd registered n 35 t1->pd: median -0.11 mean -0.12 sd 0.10 |d|>0.25 0.09 |d|>0.5 0.00 |d|>1 0.00
+site IOP, pd registered n 35 t1->t2: median -0.09 mean -0.09 sd 0.12 |d|>0.25 0.11 |d|>0.5 0.00 |d|>1 0.00
+site IOP, pd registered n 35 pd->t2: median +0.01 mean +0.01 sd 0.01 |d|>0.25 0.00 |d|>0.5 0.00 |d|>1 0.00
+# prep guard: rigid kept for 577/577; final residual d_check median -0.010, |d|>0.25 0.000
+# rigid PD->T1 parameters: max |rotation| p50 0.58 deg, p99 2.87 deg; max |translation| p50 0.77 mm, p99 4.86 mm

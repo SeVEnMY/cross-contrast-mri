@@ -2,10 +2,10 @@
 
 Why v2: a census of the v1 stacks (scripts/t1_offset_census.py,
 results/data_qc/t1_offset_census.txt) found a residual through-plane offset
-between T1 and the PD/T2 pair in most header-aligned Guys/HH subjects
-(about +0.9 slice by the unbiased integer-shift estimator; the first census
-reported +0.4 because its interpolated search was pulled towards 0.5 slice,
-see scripts/diag/zshift_bias.py), and offsets of more than a slice (including between PD
+between T1 and the PD/T2 pair: about +0.4 slice in most header-aligned
+Guys/HH subjects (re-measured with the unbiased integer-shift estimator:
+Guys +0.39, HH +0.36; results/data_qc/t1_offset_census_v1_unbiased.txt),
+and offsets of more than a slice (including between PD
 and T2) in the 14% of subjects where v1's separate T2 and PD affine
 registrations were kept. v1 registered T2 and PD to T1 independently,
 which can break the exact dual-echo geometry PD and T2 share.

@@ -3,11 +3,15 @@ dual-echo pair in the prepared IXI stacks (data/slices), all subjects.
 
 For each subject and contrast pair (a, b) the offset d (in slices) is the
 shift of b along the slice axis that maximises the volume-level normalised
-mutual information (H(a)+H(b))/H(a,b) between a and b resampled at
-positions i + d (linear interpolation), over a's foreground, on a fixed set
-of interior slices. Coarse grid -2..2 step 0.25, then refined at step 0.05
-around the best value. d > 0: slice i of a matches position i + d of b (the
-sign the MI slice picks in eval_ctx.py report for anchor = a, other = b).
+mutual information (H(a)+H(b))/H(a,b) between a and b, over a's
+foreground, on a fixed set of interior slices. NMI is evaluated at integer
+shifts k = -3..3 only (no interpolation) and d is the vertex of the parabola
+through the best k and its two neighbours. (An earlier version searched
+fractional shifts with linear interpolation; the interpolation smooths b,
+which raises NMI, so its estimates were pulled towards +-0.5 slice: see
+scripts/diag/zshift_bias.py.) d > 0: slice i of a matches position i + d of
+b (the sign the MI slice picks in eval_ctx.py report for anchor = a, other =
+b). |d| = 3 means the search hit its edge.
 
 Pairs: t1->pd, t1->t2 (the question) and pd->t2 (control: one acquisition,
 should be ~0). Output: runs/t1_offset_census.csv (per subject, with site
@@ -61,20 +65,25 @@ def shifted(vol, d):
 def best_shift(a, b, m):
     qa = quantise(a, m)[m]
 
-    def score(d):
-        bs = shifted(b, d)
-        return nmi(qa, quantise(bs, m)[m])
+    def score(k):
+        return nmi(qa, quantise(shifted(b, k), m)[m])
 
-    coarse = np.arange(-2, 2.001, 0.25)
-    s = [score(d) for d in coarse]
-    c = coarse[int(np.argmax(s))]
-    fine = np.arange(c - 0.25, c + 0.2501, 0.05)
-    s2 = [score(d) for d in fine]
-    return float(fine[int(np.argmax(s2))]), float(max(s2)), float(score(0.0))
+    ks = np.arange(-EDGE, EDGE + 1)
+    s = np.array([score(int(k)) for k in ks])
+    i = int(np.argmax(s))
+    d = float(ks[i])
+    if 0 < i < len(ks) - 1:
+        den = s[i - 1] - 2 * s[i] + s[i + 1]
+        if den < 0:
+            d += float(np.clip(0.5 * (s[i - 1] - s[i + 1]) / den, -0.5, 0.5))
+    return d, float(s[i]), float(s[EDGE])
+
+
+SLICES = ROOT / "data/slices"
 
 
 def one(sid):
-    with np.load(ROOT / "data/slices" / f"{sid}.npz") as z:
+    with np.load(SLICES / f"{sid}.npz") as z:
         vols = {c: z[c][:, ::STRIDE, ::STRIDE].astype(np.float32)
                 for c in ("t1", "t2", "pd")}
     out = {"subject": sid, "n_slices": vols["t1"].shape[0]}
@@ -92,10 +101,17 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--workers", type=int, default=10)
     p.add_argument("--limit", type=int, default=None)
+    p.add_argument("--slices-dir", default="data/slices")
+    p.add_argument("--subjects", default=None, help="comma list")
+    p.add_argument("--tag", default="")
     args = p.parse_args()
+    global SLICES
+    SLICES = ROOT / args.slices_dir
     qc = json.loads((ROOT / "splits/qc.json").read_text())
-    have = {f.stem for f in (ROOT / "data/slices").glob("*.npz")}
+    have = {f.stem for f in SLICES.glob("*.npz")}
     subs = sorted(s for s in qc if s in have)[:args.limit]
+    if args.subjects:
+        subs = [s for s in args.subjects.split(",") if s in have]
     split = {}
     for name in ("train", "val", "test"):
         for s in (ROOT / f"splits/{name}.txt").read_text().split():
@@ -106,7 +122,7 @@ def main():
         q = qc[r["subject"]]
         r.update(site=q["site"], t2_source=q["t2_source"],
                  pd_source=q["pd_source"], split=split.get(r["subject"], "-"))
-    out = ROOT / "runs/t1_offset_census.csv"
+    out = ROOT / f"runs/t1_offset_census{args.tag}.csv"
     with open(out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
@@ -130,7 +146,7 @@ def main():
         for src in ("identity", "registered"):
             sel = [r for r in rows if r["site"] == site and r["pd_source"] == src]
             summ(f"site {site}, pd {src}", sel)
-    (ROOT / "runs/t1_offset_census.txt").write_text("\n".join(lines) + "\n")
+    (ROOT / f"runs/t1_offset_census{args.tag}.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 

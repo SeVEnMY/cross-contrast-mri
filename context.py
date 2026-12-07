@@ -94,11 +94,15 @@ def window_frac(store, flat_idx, contrast, shift, W):
     return (1 - f) * st[lo].astype(np.float32) + f * st[hi].astype(np.float32)
 
 
-def corrupt_window(win, W, art, sev, rng, base):
+def corrupt_window(win, W, art, sev, rng, base, seed_W=None):
     """Corrupt every slice of one source's window. The centre is corrupted
     with ``rng`` exactly as the 2D datasets do; the neighbours with their
     own generators seeded from ``base`` (bias: a copy of the centre's
-    generator state, i.e. the same field)."""
+    generator state, i.e. the same field). ``seed_W`` (default W) sets the
+    seed offset of the neighbours: a wider window with seed_W = 3 gives its
+    central 7 slices exactly the draws of a W = 3 window, and the extra
+    slices seeds of their own."""
+    sw = W if seed_W is None else int(seed_W)
     state = copy.deepcopy(rng.bit_generator.state)
     out = np.empty_like(win)
     out[W] = corrupt(win[W], art, sev, rng)
@@ -109,7 +113,7 @@ def corrupt_window(win, W, art, sev, rng, base):
             g = np.random.default_rng()
             g.bit_generator.state = copy.deepcopy(state)
         else:
-            g = np.random.default_rng([*base, 1000 + d + W])
+            g = np.random.default_rng([*base, 1000 + d + sw])
         out[W + d] = corrupt(win[W + d], art, sev, g)
     return out
 
@@ -175,12 +179,17 @@ class ContextEvalDataset(Task2EvalDataset):
     (x, y, target, mask, r, k): k is the affected source of the item (the
     aligned / anchor source of a misalignment item is 1 - k); with
     ``return_shift`` also the signed through-plane shift of source k (0 for
-    other conditions). Accepts the eval-only condition (FRAC, offset)."""
+    other conditions). Accepts the eval-only condition (FRAC, offset).
+    ``seed_context``: see corrupt_window (seed_W); with context=6 and
+    seed_context=3 the central 7 slices of every window equal those of the
+    context=3 dataset bit for bit (window clamping is positionwise)."""
 
-    def __init__(self, *args, context=3, return_shift=False, **kw):
+    def __init__(self, *args, context=3, return_shift=False, seed_context=None,
+                 **kw):
         super().__init__(*args, **kw)
         self.W = int(context)
         self.return_shift = return_shift
+        self.seed_W = None if seed_context is None else int(seed_context)
 
     def __getitem__(self, j):
         W = self.W
@@ -227,7 +236,8 @@ class ContextEvalDataset(Task2EvalDataset):
                                                 sign)
                     wins[k] = window(self.store, i, src[k], shift, W)
                 else:
-                    wins[k] = corrupt_window(wins[k], W, art, sev, rng, base)
+                    wins[k] = corrupt_window(wins[k], W, art, sev, rng, base,
+                                             seed_W=self.seed_W)
                 r[k] = reliability_from_severity(sev)
         x = np.ascontiguousarray(np.concatenate(wins, axis=0))
         out = (torch.from_numpy(x), torch.from_numpy(y), target,

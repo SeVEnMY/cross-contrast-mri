@@ -1,0 +1,430 @@
+\documentclass[journal,twoside,web]{ieeecolor}
+\usepackage{tmi}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+% ---------------------------------------------------------------------------
+% DRAFT MARKS. \nrf marks a citation whose paper has not yet been read in full
+% (only its record or abstract was checked). Remove the marks before submission
+% by replacing the definition with \newcommand{\nrf}{}.
+\newcommand{\nrf}{\textsuperscript{\textcolor{red}{\dag}}}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+% ---------------------------------------------------------------------------
+\newcommand{\aaa}{a25}
+\markboth{\journalname, VOL. XX, NO. XX, XXXX 2026}
+{Jiang: Cross-Contrast MRI Synthesis When One Source Contrast Is Corrupted}
+\begin{document}
+\title{Detect, Quantify, Resolve, Correct: Cross-Contrast MRI Synthesis When One Source Contrast Is Corrupted}
+\author{Zhangnan Jiang
+\thanks{\todo{Draft of 8 December 2026. Affiliation, funding and author list to be completed.} Code and result files: \todo{repository link}.}
+\thanks{\textcolor{red}{Draft note: a red dagger (\dag) after a citation marks a paper whose full text has not yet been read; only its bibliographic record or abstract was checked.}}}
+
+\maketitle
+
+\begin{abstract}
+Cross-contrast MRI synthesis predicts a missing contrast from the acquired ones and is usually studied with clean, co-registered inputs. In practice an acquired source contrast can be present but corrupted. We ask what a synthesis network needs to be told about such a source, and what it can work out by itself. On 577 IXI subjects (T1, T2, PD), we corrupt one source by Rician noise, bias field, ghosting, in-plane motion or through-plane misalignment, and compare networks that are blind to source reliability, given it, or estimate it. \emph{Detect}: disagreement between the network's two single-source predictions flags misalignment (AUROC 0.87--0.99) without extra training. \emph{Quantify}: a per-pixel Laplace scale calibrated on clean data alone keeps 87--93\% coverage of nominal 90\% intervals under every corruption. \emph{Resolve}: the misaligned source cannot be identified from the input (accuracy 0.50--0.51; three seeds, two backbones), because two genuine slices are symmetric; a one-bit anchor from the acquisition protocol recovers 90--100\% of the oracle's gain, while reliability adds at most 0.4~dB under intensity artifacts. \emph{Correct}: given the anchor, a network with a 7-slice through-plane context exceeds the oracle, and re-selecting the misaligned source's slice by mutual information, gated on both the detector and the confidence of the pick, adds a further 0.73--2.73~dB at offsets of 1--3 slices while costing at most 0.13~dB elsewhere. A census also revealed a systematic through-plane offset between T1 and the other contrasts under header alignment; rigid re-registration removed it and raised PSNR by about 2~dB.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Cross-contrast synthesis, image artifacts, magnetic resonance imaging, misalignment, missing modality, uncertainty quantification.
+\end{IEEEkeywords}
+
+% ===========================================================================
+\section{Introduction}
+\label{sec:introduction}
+\IEEEPARstart{M}{ulti-contrast} MRI protocols image the same anatomy with several contrast weightings, and downstream readers and algorithms expect all of them. In routine practice that expectation often fails. In a multi-centre glioblastoma cohort from routine care, 54\% of patients (345/634) lacked at least one of the standard secondary sequences~\cite{eijgelaar2020}. Patient motion is a second, more insidious failure: in a single-institution study, motion artifacts affected 7.5\% of outpatient and 29.4\% of inpatient and emergency examinations, and 19.8\% of examinations included a repeated sequence~\cite{andre2015}; in a health-system log study of 85,349 examinations, 4.8\% had at least one motion-related repeat, and 19.5\% of repeated brain sequences showed no improvement~\cite{dogra2026}. Degraded sequences are not simply discarded: in one analysis, motion reduced interpretability in 7.9\% of sequences but made only 2.0\% non-diagnostic~\cite{slipsager2020}. An acquired contrast can therefore be present, used, and wrong.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_overview.pdf}
+\caption{The four questions of this paper and their answers on the test split. A synthesis network receives two source slices, one of which may be corrupted or taken from the wrong slice, and a code for the target contrast. LOSO: leave-one-source-out disagreement; a25: the 2.5D anchor network; MI: mutual information.}
+\label{fig:overview}
+\end{figure*}
+
+Cross-contrast synthesis addresses the missing case. Conditional GANs~\cite{dar2019}\nrf, modality-invariant latent representations~\cite{chartsias2018}\nrf, multi-input GANs~\cite{sharma2020}\nrf, hybrid-fusion networks~\cite{zhou2020hinet}\nrf, transformers~\cite{dalmaz2022,liu2023mmt}\nrf, diffusion models~\cite{ozbey2023}\nrf\ and unified imputation networks~\cite{zhang2025umm}\nrf\ predict a target contrast from the available ones (see~\cite{dayarathna2024,azad2025}\nrf\ for reviews). These methods assume that every available source is clean and registered to the target. Artifact correction, in turn, restores a corrupted contrast~\cite{oliveira2026ohana}\nrf, in recent work with help from the subject's other contrasts~\cite{xiong2026moco}. The case in between, where the target is missing and one of the sources is present but corrupted, has received little attention, although it is what a synthesis model meets when it is deployed on the archives described above.
+
+This paper studies that case. We ask three questions. How much does a corrupted source harm synthesis of the target? Does side information about the source's reliability recover the loss, and if so, how much information is needed? And can the network itself tell that something is wrong, how large its error is, and which source is to blame? We answer them in a controlled setting: two source contrasts of the IXI dataset~\cite{ixi} predict the third, one source is degraded by one of five corruption families at graded severity, and networks that are blind to reliability are compared with networks that are given it (an oracle) or estimate it.
+
+The answers decompose into four steps (Fig.~\ref{fig:overview}). A conflict between the sources can be \emph{detected} from signals already in a trained network, and its consequences \emph{quantified} by a calibrated per-pixel uncertainty. But when the conflict is geometric---one source taken from the wrong slice---no network can \emph{resolve} which source is at fault from the input, because two genuine slices are symmetric; a single bit from the acquisition protocol, naming the source that defines the target grid, is required and sufficient. Given that bit, through-plane context and a mutual-information slice re-selection \emph{correct} the input beyond what the oracle achieves.
+
+Our contributions are:
+\begin{enumerate}
+\item A benchmark of corrupted-source cross-contrast synthesis with subject-level splits, five corruption families at three severities, and blind, oracle and inferred reliability conditioning, analysed by whether each corruption is identifiable from the input and how much it harms the target (Section~\ref{sec:results-harm}).
+\item Evidence that leave-one-source-out (LOSO) disagreement detects conflicts and a learned Laplace scale quantifies error, with no supervision about the corruption, together with a symmetry argument and experiments showing that identification of a misaligned source is impossible from the input (Sections~\ref{sec:results-dq}--\ref{sec:results-resolve}).
+\item An anchor-conditioned correction: a 2.5D network and a gated mutual-information slice re-selection that exceed the oracle under misalignment and cost at most 0.13~dB elsewhere (Section~\ref{sec:results-correct}).
+\item A data finding: under header alignment, T2 and PD in IXI sit 0.3--0.4 slice off T1 at two of three sites; a rigid re-registration removes the offset (Section~\ref{sec:data}).
+\end{enumerate}
+
+
+% ===========================================================================
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Multi-contrast synthesis and missing modalities}
+Supervised cross-contrast synthesis maps one or several source contrasts to a target with paired training data~\cite{dar2019,chartsias2018,sharma2020,zhou2020hinet,dalmaz2022,ozbey2023,liu2023mmt,zhang2025umm}\nrf. Models for an arbitrary subset of available inputs~\cite{havaei2016,dorent2019,sharma2020,liu2023mmt,zhang2025umm}\nrf\ are trained with dropped modalities, which we also do; they treat an input as either present or absent. Closest to our setting, CACR-Net~\cite{peng2022cacr}\nrf\ synthesizes the target separately from each source and aggregates the estimates with learned confidence maps, but on clean inputs. Uncertainty has also been fed back into synthesis~\cite{aslam2026purd}\nrf, again assuming clean sources.
+
+\subsection{Corrupted inputs and artifact correction}
+Corruption of MRI is usually handled as a restoration problem of its own. Recent multi-contrast motion correction estimates motion severity and routes features through a mixture of experts, using the other contrasts of the subject only as a training-time consistency signal~\cite{xiong2026moco}; synthetic artifacts have also been used to train multi-artifact correction~\cite{oliveira2026ohana}\nrf. Our question is different: we do not restore the corrupted source but ask how a synthesis network should treat it, and what information about it is needed. We simulate artifacts in the style of TorchIO~\cite{perezgarcia2021}\nrf\ and MONAI~\cite{cardoso2022monai}\nrf, with Rician magnitude noise~\cite{gudbjartsson1995}\nrf\ and a smooth multiplicative bias field~\cite{sled1998}\nrf.
+
+\subsection{Uncertainty in image translation}
+Heteroscedastic aleatoric uncertainty is commonly learned as the scale of a Gaussian or Laplace likelihood~\cite{kendall2017}\nrf, and has been used in image enhancement~\cite{tanno2021}\nrf\ and translation~\cite{upadhyay2021}\nrf. Test-time augmentation gives a training-free alternative~\cite{wang2019tta}\nrf, and recalibration of regression intervals on held-out data is standard~\cite{kuleshov2018}\nrf. We compare a learned scale, flip test-time augmentation and LOSO disagreement on equal terms, each recalibrated on clean validation data only, and evaluate them on corruptions never seen during calibration.
+
+\subsection{Misalignment and registration}
+Mutual information is the classical criterion for multi-modal registration~\cite{maes1997,viola1997,pluim2003}\nrf, with normalised variants that are robust to overlap~\cite{studholme1999}\nrf. Misalignment of paired training data has been addressed inside translation networks~\cite{kong2021reggan}\nrf\ and multi-contrast reconstruction~\cite{xuan2022}\nrf. We use slice re-selection by normalised mutual information as a classical baseline and as one component of our correction, and we report a misalignment that was present in our own first preprocessing of IXI.
+
+% ===========================================================================
+\section{Problem Setting}
+\label{sec:setting}
+Each sample consists of three co-registered 2D slices of one subject: two \emph{sources} $x_a, x_b$ and a \emph{target} $y$ of the third contrast; any of T1, T2 and PD can be the target. A network $f(x_a, x_b, t)$ predicts $y$, where $t$ is a one-hot code of the target contrast. We study four tasks. In Task~1 both sources are clean. In Task~2 one source is corrupted by an image artifact or dropped (zero-filled). In Task~2b one source may also be \emph{misaligned}: replaced by the same contrast 1, 2 or 3 slices away. A registration-residual probe resamples one source as if acquired on a coarser, shifted grid.
+
+\emph{Reliability.} Each source has a reliability $r\in[0,1]$: 1 when clean, 0 when dropped, and $1-0.9s$ when corrupted at severity $s\in(0,1]$. Networks are \emph{blind} (no $r$), \emph{oracle} (true $r$ as two constant input maps) or \emph{inferred} ($r$ estimated by a small head from the input). An \emph{anchor flag} sets $r=0.4$ on one source and $r=1$ on the other.
+
+\emph{Corruptions.} Table~\ref{tab:corruptions} lists the five families. We report three severities, mild, moderate and severe ($s=1/3,2/3,1$), and, for evaluation only, fractional offsets of 0.5, 1.5 and 2.5 slices, interpolated linearly between neighbours. Misalignment differs in kind from the other families: both sources are genuine clean slices, and when they disagree nothing in the input says which of them lies on the target's grid. Swapping the roles of the two sources produces an equally plausible input, so a network that sees only the input can do no better than chance at naming the misaligned one. Every result on identification in Section~\ref{sec:results-resolve} follows from this symmetry.
+
+\begin{table}[!t]
+\centering
+\caption{Corruption families applied to one source. RMSE of the corrupted source against its clean version (z-score units) at mild / moderate / severe level.}
+\label{tab:corruptions}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{1.45cm}p{4.6cm}l@{}}
+\toprule
+Family & Model & RMSE \\
+\midrule
+Rician noise & magnitude-domain noise, $\sigma$ up to 20\% of mean foreground & 0.12/0.23/0.35 \\
+Bias field & multiplicative, order-3 polynomial, peak log-gain 0.6 & 0.07/0.13/0.20 \\
+Ghosting & every $n$-th phase-encode line attenuated, k-space centre kept & 0.04/0.09/0.13 \\
+Motion & k-space lines from rigidly moved copies of the slice (in-plane), severity calibrated to be linear in RMSE & 0.10/0.20/0.30 \\
+Misalignment & source replaced by the same contrast 1 / 2 / 3 slices away & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===========================================================================
+\section{Data}
+\label{sec:data}
+\subsection{Cohort and preprocessing}
+IXI~\cite{ixi} provides T1, T2 and PD volumes of healthy adults from three London sites (Guys, HH, IOP). Of 581 subjects with a T1 volume, 577 have all three contrasts; quality control by masked normalised mutual information (NMI) between T1 and T2 excluded none. We split by subject into 403 training, 58 validation and 116 test subjects, stratified by site. All contrasts are resampled to the T1 grid; each volume is z-scored inside a T1 foreground mask (percentile threshold with morphological closing); slices along the first array axis of the T1 volume (the middle 60\%) are centre-cropped or padded to $256\times256$. The test split yields 10,383 slices; with each contrast in turn as the target, every evaluation condition has 31,149 test items.
+
+\subsection{A through-plane offset under header alignment}
+Our first preprocessing (v1) registered T2 and PD to T1 by separate affine transforms and kept, per contrast, whichever of the registered and the header-aligned resample had the higher NMI with T1. A census of the resulting stacks measured, per subject, the through-plane offset between contrasts as the vertex of a parabola through the NMI at the best integer slice shift and its neighbours. (A first version that searched fractional shifts with linear interpolation was biased towards $\pm0.5$ slice; the integer-plus-parabola estimator was verified against known translations.)
+
+The census (Table~\ref{tab:census}) showed that header alignment left PD and T2 a median 0.32--0.39 slice off T1 at the Guys and HH sites, and that the subjects whose separate affine registrations had been kept were offset by more than a slice in 48--100\% of cases, depending on site and contrast pair---including between PD and T2, which share their geometry in IXI. In the data used here (v2), PD is registered rigidly to T1 (Euler3D, Mattes mutual information~\cite{mattes2003}\nrf, multi-resolution, T1 foreground mask; SimpleITK~\cite{lowekamp2013}\nrf), and the same transform is applied to T2. A guard accepts a candidate only if its residual offset is at most 0.3 slice. The rigid transform was chosen for all 577 subjects (per subject, the largest rotation has median 0.58$^\circ$ and the largest translation median 0.77~mm); the residual T1-to-PD offset has median $-0.01$ slice (SD 0.07), and no subject exceeds 0.5 slice. At equal training length, the PSNR of every target rose by about 2.1--2.3~dB on the new data. All results in this paper use v2. The misalignment experiments therefore start from an aligned baseline, which the v1 ``clean'' inputs were not.
+
+\begin{table}[!t]
+\centering
+\caption{Through-plane offset between contrasts (slices) before (v1) and after (v2) rigid re-registration; median and share of subjects with $|d|>1$ slice.}
+\label{tab:census}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{v1} & \multicolumn{2}{c}{v2} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Subjects (v1 source) & Pair & median & $|d|{>}1$ & median & $|d|{>}1$ \\
+\midrule
+Guys, header-aligned ($n{=}295$) & T1$\to$PD & $+0.39$ & 0.02 & $-0.01$ & 0 \\
+HH, header-aligned ($n{=}164$) & T1$\to$PD & $+0.36$ & 0.04 & $+0.01$ & 0 \\
+IOP, header-aligned ($n{=}38$) & T1$\to$PD & $-0.00$ & 0 & $-0.11$ & 0 \\
+Guys, registered ($n{=}24$) & T1$\to$PD & $-1.21$ & 1.00 & $-0.02$ & 0 \\
+HH, registered ($n{=}21$) & T1$\to$PD & $+0.86$ & 0.81 & $+0.04$ & 0 \\
+IOP, registered ($n{=}35$) & T1$\to$PD & $-0.60$ & 0.66 & $-0.11$ & 0 \\
+All ($n{=}577$) & PD$\to$T2 & $-0.00$ & 0.11 & $-0.00$ & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===========================================================================
+\section{Methods}
+\label{sec:methods}
+\subsection{Networks and training}
+The backbone is NAFNet~\cite{chen2022nafnet}\nrf\ of width 32. Its input channels are the two sources, the three-channel target code and, in conditioned variants, two reliability maps. Task~1 references are U-Net~\cite{ronneberger2015}\nrf, NAFNet and Restormer~\cite{zamir2022}\nrf. Task~2 networks are trained on a mix of 20\% clean samples, 15\% with one source dropped and 65\% with one source corrupted (family uniform over the five of Table~\ref{tab:corruptions}, severity uniform in $[0.05,1]$). The loss is $\ell_1 + (1-\mathrm{SSIM})$ in z-score space; we train for 20 epochs with batch size 16, AdamW, learning rate $2\times10^{-4}$ with warm-up and cosine decay, and bf16 mixed precision. The checkpoint with the best validation PSNR is kept. The inferred head is a small CNN trained with a binary cross-entropy loss on its logits, detached from the synthesis loss so that it is a pure estimator.
+
+\subsection{Detect: signals of a conflict}
+We compare three image-level scores from one blind network that also outputs a per-pixel Laplace scale $b$ (two $3\times3$ convolutions on its last feature map, trained by the Laplace negative log-likelihood with the mean detached~\cite{kendall2017}\nrf):
+\begin{itemize}
+\item \emph{b}: the mean of the learned scale;
+\item \emph{LOSO}: the mean of $|f(x_a,0,t)-f(0,x_b,t)|$, the disagreement between the network's predictions from each source alone (the network was trained with dropped sources, so both are in-distribution);
+\item \emph{TTA}: the mean disagreement between $f(x)$ and the flipped output of $f$ on the flipped input~\cite{wang2019tta}\nrf.
+\end{itemize}
+Scores are averaged over a foreground mask derived from the sources only, so they are available at deployment. The detection threshold $\tau$ is the 95th percentile of LOSO on clean validation items ($\tau=0.256$).
+
+\subsection{Quantify: calibrated per-pixel error}
+For each map $m\in\{b,\mathrm{TTA},\mathrm{LOSO}\}$ we fit a Laplace scale $c\,(m+\delta)$ on clean validation pixels only and evaluate it on the test split under every condition, by the coverage of the nominal 90\% interval, the Laplace negative log-likelihood (NLL) and the mean interval half-width.
+
+\subsection{Resolve: designating a source}
+On a detector alarm, a policy must decide which source to down-weight. A \emph{fixed reference} contrast, defined by the acquisition protocol, acts as the anchor: the oracle network is given the anchor flag on the other source. We compare this with \emph{always flagging}, with \emph{guessing} the corrupted source as the one the network relies on less (the source whose removal changes the prediction least; rule chosen on validation), and with the blind network. We also measure the cost of flagging a clean source, by contrast pair.
+
+\subsection{Correct: anchor-conditioned networks}
+\emph{2D anchor.} The oracle network is fine-tuned with a one-hot \emph{anchor code}, naming the source that lies on the target grid, in place of reliability maps (aft). A control is fine-tuned identically without the code. A 2D anchor network is also trained from scratch with the Task~2b recipe (a2d).
+
+\emph{2.5D context.} For each source the network receives the $2W+1=7$ slices around the slice at which that source was acquired; the centre channels are identical to the 2D inputs, so 2D and 2.5D networks are evaluated on the same items. A misaligned source's window is centred on the wrong slice but still contains the right one. With the anchor code (a25) the network can look for it; without it (b25) the ambiguity of the 2D case remains. Both are trained from scratch with the Task~2b recipe.
+
+\emph{MI slice re-selection.} Given the anchor, the other source's slice is re-selected within $\pm3$ slices as the one with the highest NMI (32-bin joint histogram) with the anchor's centre slice, over the anchor's foreground. The classical baseline feeds the re-selected pair to the 2D blind network.
+
+\emph{Hybrid.} The other source's 7-slice window is re-centred on the MI pick and passed, with the anchor's centred window and the anchor code, to a25; no network is retrained. Where MI picks the centre slice, the hybrid equals a25 exactly.
+
+\emph{Confidence gate.} Re-selection helps when MI is right and hurts when it is wrong. The gate re-selects only if the LOSO score exceeds $t$ and the MI margin $d=\mathrm{NMI}(\text{pick})-\mathrm{NMI}(\text{centre})$ is at least $\delta$, separately for each anchor. Both thresholds are chosen on validation by a rule fixed in advance: the highest equal-weight mean PSNR over the 15 validation conditions, on a grid of 51 values of $t$ (including no LOSO condition) by 50 values of $\delta$ (including no margin condition). The grid contains the ungated hybrid and the hybrid gated by LOSO alone ($t=\tau$, $\delta=0$). The chosen gate is $t=0.222$, $\delta=0.0043$.
+
+\subsection{Evaluation protocol}
+Every network sees identical seeded corruption draws, and the same source of the same item is degraded in every condition. PSNR (data range 8 in z-score units) and SSIM are computed inside the target foreground restricted to the field of view common to all three contrasts. Policies with a fixed reference contrast average over both possible anchors on conditions without misalignment. Thresholds, identification rules and calibration factors are fitted on validation; the test split is used only for reporting. Differences between policies carry 95\% subject-cluster bootstrap intervals~\cite{efron1993,field2007}\nrf\ (2,000 resamples); we call a difference significant when its interval excludes zero. Because the mix of conditions is designed rather than clinical, conclusions rest on per-condition results, and every pooled number states its weights.
+
+% ===========================================================================
+\section{Results}
+\label{sec:results}
+All results are on the test split (116 subjects) with seed 0 unless stated; validation results agree throughout.
+
+\subsection{Clean inputs}
+Table~\ref{tab:task1} gives the Task~1 benchmark. Restormer is best, and the three backbones differ by 0.7~dB. We use NAFNet for the corruption experiments and check the main conclusions with Restormer in Section~\ref{sec:results-robust}.
+
+\begin{table}[!t]
+\centering
+\caption{Task 1 (two clean sources), test PSNR (dB). Field-of-view mask: target foreground within the field of view common to all contrasts; head mask: target foreground. Mean $\pm$ SD over three seeds where given.}
+\label{tab:task1}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Network & FOV mask & Head mask \\
+\midrule
+U-Net (3 seeds) & $32.925\pm0.001$ & 32.12 \\
+NAFNet-32 (3 seeds) & $32.649\pm0.017$ & 31.83 \\
+Restormer (1 seed) & 33.36 & 32.47 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{When does side information help?}
+\label{sec:results-harm}
+Table~\ref{tab:grid} compares blind, oracle and inferred networks. Misalignment is by far the most harmful corruption: the blind network loses 3.3--6.9~dB against clean inputs, and at 2 and 3 slices it falls below the network with the source dropped (28.85~dB). It is also the only family where reliability helps substantially: the oracle recovers 1.29 / 2.93 / 3.94~dB at 1 / 2 / 3 slices. Under the intensity artifacts the oracle gains at most 0.40~dB (severe motion), and nothing under ghosting. The inferred network equals the blind network everywhere: its head cannot tell a misaligned source from a clean one.
+
+\begin{table}[!t]
+\centering
+\caption{Task 2b, test PSNR (dB). Severe level for the intensity artifacts. Oracle $-$ blind on validation in brackets for misalignment.}
+\label{tab:grid}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Condition & Blind & Oracle & Inferred & Oracle $-$ blind \\
+\midrule
+Clean & 32.43 & 32.50 & 32.43 & $+0.07$ \\
+Dropped source & 28.85 & 28.93 & 28.84 & $+0.08$ \\
+Misalign, 1 slice & 29.18 & 30.47 & 29.17 & $+1.29$ [$+1.27$] \\
+Misalign, 2 slices & 26.87 & 29.80 & 26.86 & $+2.93$ [$+2.89$] \\
+Misalign, 3 slices & 25.56 & 29.50 & 25.55 & $+3.94$ [$+3.89$] \\
+Rician & 31.32 & 31.36 & 31.34 & $+0.04$ \\
+Motion & 30.28 & 30.68 & 30.38 & $+0.40$ \\
+Bias field & 31.71 & 31.95 & 31.69 & $+0.24$ \\
+Ghosting & 31.60 & 31.59 & 31.60 & $-0.02$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:identharm} summarises the pattern by two properties of each family: whether the corruption is visible in the corrupted source itself, and whether it harms the target. Side information pays only where a corruption is harmful and not identifiable from the input, which is the case for misalignment alone. At moderate severity, oracle $-$ blind is $+0.11$ (motion), $+0.13$ (bias), $+0.05$ (Rician) and $+0.01$~dB (ghosting); at mild severity every family is within 0.06~dB.
+
+\begin{table}[!t]
+\centering
+\caption{When does reliability information help? Test, seed 0; motion over three seeds in brackets.}
+\label{tab:identharm}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccp{3.0cm}@{}}
+\toprule
+Family & Visible in input & Harmful & Gain from $r$ \\
+\midrule
+Rician, ghosting & yes & yes & none ($\le0.08$~dB) \\
+Motion & yes & yes & small: $+0.40$~dB severe [$+0.41\pm0.03$], $+0.11$ moderate \\
+Bias field & no & mildly & small: $+0.24$~dB severe, $+0.13$ moderate \\
+Registration residual & yes & yes & none (within 0.05~dB; first data version) \\
+Misalignment & no & yes & large, and one bit suffices \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+How much information is needed? Table~\ref{tab:cf} feeds the oracle network counterfactual reliability on misaligned inputs. A constant flag of $r=0.4$ on the misaligned source---one bit---recovers 90\%, 100\% and 95\% of the gain of the true $r$. Wrong information is worse than none: swapping the two reliabilities costs 2.3--4.7~dB relative to withholding them. Noisy reliability ($\sigma=0.3$) still helps.
+
+\begin{table}[!t]
+\centering
+\caption{Counterfactual reliability on misaligned inputs, oracle network, test PSNR (dB).}
+\label{tab:cf}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Offset & True $r$ & One bit ($0.4$) & Withheld & Noisy & Swapped \\
+\midrule
+1 slice & 30.47 & 30.34 & 29.21 & 29.47 & 26.93 \\
+2 slices & 29.80 & 29.80 & 27.12 & 28.90 & 23.08 \\
+3 slices & 29.50 & 29.34 & 26.03 & 28.93 & 21.30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Detect and quantify}
+\label{sec:results-dq}
+Fig.~\ref{fig:dq}a compares the three scores as detectors. LOSO is the best in every condition: its AUROC against clean inputs is 0.866 / 0.975 / 0.993 at misalignment of 1 / 2 / 3 slices, 1.000 for a dropped source and 0.928 under severe Rician noise. Pooled over all non-drop corruptions with equal weight, the AUROC is 0.814 for LOSO, 0.641 for $b$ and 0.594 for TTA. The ranking reverses for estimating error within a condition: the Spearman correlation between the image score and the image error, pooled, is 0.906 for $b$, 0.831 for TTA and 0.319 for LOSO, and the per-pixel correlation of $b$ with the absolute error is 0.45--0.50 in every condition, against about 0.30 for TTA.
+
+Calibrated on clean validation data only, the learned scale keeps the coverage of the nominal 90\% interval between 0.874 and 0.932 under every corruption (Fig.~\ref{fig:dq}b) and has the lowest NLL in all 14 conditions (Table~\ref{tab:calib} lists nine). TTA is narrower only where its coverage collapses---under misalignment (0.831 / 0.778 / 0.744) and severe motion. LOSO keeps its coverage, but only with wider intervals and a worse NLL. LOSO is therefore the detector and the learned scale the quantifier.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_detect_quantify.pdf}
+\caption{Detection and quantification by three signals of one blind network, test split (116 subjects, 31,149 items per condition). (a) Unpaired AUROC of each image score for clean items against items of the condition. (b) Coverage of the nominal 90\% interval after calibration on clean validation pixels only. tp / ip: through-plane / in-plane registration residual with slab thickness $s$ (in voxels).}
+\label{fig:dq}
+\end{figure*}
+
+\begin{table}[!t]
+\centering
+\caption{Interval calibration on equal terms, test: coverage of the nominal 90\% interval / Laplace NLL (lower is better) / mean half-width. Severe level for the intensity artifacts.}
+\label{tab:calib}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Condition & Learned scale $b$ & TTA & LOSO \\
+\midrule
+Clean & .923 / $-$.46 / .33 & .909 / $-$.32 / .38 & .904 / $-$.22 / .43 \\
+Dropped & .912 / $-$.08 / .45 & .878 / .09 / .50 & .944 / .39 / 1.12 \\
+Misalign 1 & .874 / $-$.08 / .40 & .831 / .12 / .39 & .902 / .04 / .55 \\
+Misalign 2 & .896 / .18 / .57 & .778 / .53 / .42 & .909 / .24 / .71 \\
+Misalign 3 & .913 / .35 / .73 & .744 / .80 / .45 & .913 / .37 / .82 \\
+Rician & .932 / $-$.31 / .39 & .899 / $-$.16 / .43 & .920 / $-$.06 / .55 \\
+Motion & .927 / $-$.25 / .41 & .872 / $-$.08 / .40 & .905 / $-$.03 / .53 \\
+Bias field & .889 / $-$.31 / .34 & .892 / $-$.19 / .39 & .907 / $-$.11 / .47 \\
+Ghosting & .919 / $-$.35 / .36 & .895 / $-$.21 / .39 & .908 / $-$.12 / .48 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Resolve: does detection turn into correction?}
+\label{sec:results-resolve}
+LOSO raises alarms on 8.2\% of clean test items and on 46.8\% / 91.3\% / 99.3\% of items misaligned by 1 / 2 / 3 slices. Table~\ref{tab:gating} turns alarms into flags on a fixed reference contrast. Gating recovers 53\%, 94\% and 96\% of the oracle's gain, against 90\%, 100\% and 96\% for flagging always. Outside the risk of misalignment the best policy is no flag at all: the gate is within 0.01--0.10~dB of the blind network on clean, motion, bias and ghosting inputs, and Rician noise, which raises alarms on 69\% of items, is the exception at $-0.70$~dB.
+
+\begin{table}[!t]
+\centering
+\caption{Resolving with a fixed reference contrast, test PSNR (dB). Gate: flag the non-reference source on a LOSO alarm. Severe level for the intensity artifacts.}
+\label{tab:gating}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Condition & Blind & Always flag & Gate & Gate $-$ always \\
+\midrule
+Clean & 32.43 & 32.32 & 32.42 & $+0.11$ \\
+Misalign 1 & 29.18 & 30.34 & 29.87 & $-0.47$ \\
+Misalign 2 & 26.87 & 29.80 & 29.61 & $-0.18$ \\
+Misalign 3 & 25.56 & 29.34 & 29.33 & $-0.02$ \\
+Rician & 31.32 & 30.36 & 30.61 & $+0.26$ \\
+Motion & 30.28 & 30.00 & 30.18 & $+0.18$ \\
+Bias field & 31.71 & 31.34 & 31.63 & $+0.29$ \\
+Ghosting & 31.60 & 31.39 & 31.53 & $+0.15$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Without the protocol's reference, the source must be identified from the input. For misalignment the reliance guess is right for 50.4\%, 50.5\% and 50.7\% of items at 1 / 2 / 3 slices---chance, as the symmetry argument of Section~\ref{sec:setting} requires---and gating with the guessed source recovers only $-2\%$, 8\% and 15\% of the oracle's gain. Under intensity artifacts the corrupted source is visible, and the guess is right for 95\% of items under Rician noise, 66\% under motion, 55\% under bias and 68\% under ghosting; but there correction is hardly needed.
+
+Designating a source is not free. Flagging one of two clean sources costs the target whatever that source contributed (Table~\ref{tab:designation}, validation): T2 and PD are each other's most informative source, and muting T1 costs little. On validation, flagging the wrong source under misalignment of 3 slices drops PSNR to 21.56~dB, against 29.22~dB for the right one. The detector's role is therefore to decide \emph{when} to apply the protocol's anchor, not \emph{which} source to blame.
+
+\begin{table}[!t]
+\centering
+\caption{Cost of flagging a clean source (validation, clean inputs, oracle network, flag $r=0.4$): PSNR change relative to no flag (dB).}
+\label{tab:designation}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Target & Flag first source & Flag second source \\
+\midrule
+T1 & T2: $-0.06$ & PD: $-0.16$ \\
+T2 & T1: $-0.10$ & PD: $-0.40$ \\
+PD & T1: $-0.10$ & T2: $-0.35$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Correct: anchor-conditioned synthesis}
+\label{sec:results-correct}
+\emph{2D anchor.} Fine-tuning with the anchor code (aft) gains $+0.96$ / $+2.50$ / $+3.32$~dB over the blind network at 1 / 2 / 3 slices, 74\%, 85\% and 84\% of the oracle's gain. The control fine-tuned identically without the code gains $+0.03$ / $+0.01$ / $+0.01$~dB, so the gain comes from the anchor bit itself. On clean and artifact inputs aft is 0.03--0.14~dB above the blind network.
+
+\emph{2.5D context.} With seven slices per source, the anchor network a25 is significantly better than the 2D oracle with the true $r$ in 12 of 15 conditions; it ties at 3 slices ($+0.00$ [$-0.02$, $+0.02$]) and at the 0.5-slice offset, and is below the oracle only under severe bias ($-0.07$~dB). It is better than flagging always in all 15 conditions and better than a2d, the 2D anchor network trained identically, in all 15 ($+0.06$ to $+0.32$~dB). Context without the anchor helps little (b25 $-$ blind is $+0.05$ to $+0.21$~dB in every condition), while a25 $-$ b25 is $+1.27$ / $+3.00$ / $+3.83$~dB at 1 / 2 / 3 slices and $+2.01$ / $+3.33$~dB at 1.5 / 2.5 slices. The anchor without context reaches the oracle; both together exceed it.
+
+\emph{MI re-selection.} When MI picks the right slice, the misaligned input is aligned again, and the 2D blind network on the re-selected pair reaches 31.55 / 31.56 / 31.99~dB at 1 / 2 / 3 slices, above both the oracle and a25. MI picks the right slice for 82\% of items (91\% at 3 slices) and is weakest when T1 is the anchor and PD the re-selected source (57\%). Its wrong picks cost 0.9~dB on clean inputs and 0.8--1.2~dB under the artifacts. Gated by LOSO, MI re-selection is better than a25 at 2 and 3 slices and at the 1.5- and 2.5-slice offsets, and worse in the other 11 conditions (Fig.~\ref{fig:correction}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_correction.pdf}
+\caption{Correction given the anchor: PSNR gain over the 2D blind network on the same items, test split (116 subjects, 31,149 items per condition). (a) One source offset by whole or fractional slices. (b) Clean inputs and image artifacts; note the different horizontal scale. 2D oracle: the 2D network given the true reliability. Gated MI: MI slice re-selection with the 2D blind network on a LOSO alarm. Hybrid + confidence gate: re-selection fed to a25 when both LOSO and the MI margin pass thresholds fitted on validation.}
+\label{fig:correction}
+\end{figure*}
+
+\emph{Hybrid and confidence gate.} Feeding the re-selected window to a25 combines the two (Table~\ref{tab:final}). Without a gate, the hybrid is the best policy under misalignment (32.00 / 32.00 / 32.30~dB at 1 / 2 / 3 slices) but loses 0.61~dB on clean inputs and 0.56--1.10~dB under the artifacts, because MI still picks a wrong slice for about 18\% of aligned items. The 2.5D network still adds after re-selection: the ungated hybrid is better than MI re-selection with the 2D blind network in all 15 conditions ($+0.18$ to $+0.69$~dB). Gating by LOSO alone removes most of the clean-input cost but not that under the artifacts, which also raise alarms (69\% of items under severe Rician noise) and and under severe Rician noise, motion and ghosting MI picks the right slice for only 71--74\% of items.
+
+The confidence gate removes most of the remaining cost. Against a25 it gains $+0.73$ / $+1.87$ / $+2.73$~dB at 1 / 2 / 3 slices and $+0.71$ / $+1.38$~dB at 1.5 / 2.5 slices, and its worst condition is severe ghosting at $-0.13$~dB, where the LOSO-gated hybrid lost up to $-0.91$~dB (severe Rician). It re-selects 54\% / 92\% / 97\% of items misaligned by 1 / 2 / 3 slices, but only 0.9\% of clean items and 1.4--8.1\% of artifact items. Against the 2D oracle with the true $r$ it gains $+0.82$ / $+2.06$ / $+2.73$~dB at 1 / 2 / 3 slices and is within $-0.13$ to $+0.16$~dB elsewhere; it is better than gated MI in all 15 conditions ($+0.18$ to $+1.12$~dB). Over the 15 test conditions with equal weights, its mean PSNR is 31.65~dB, against 31.56 for the LOSO-gated hybrid, 31.35 for the ungated hybrid and 31.20 for a25. The MI margin does most of the work: the best margin-only gate reaches 31.64~dB and the best LOSO-only gate 31.56~dB. A variant constrained on validation to stay within 0.10~dB of a25 in every condition chose almost the same gate and is within 0.05~dB of it on test.
+
+\begin{table*}[!t]
+\centering
+\caption{Correction given the anchor, test PSNR (dB). Last two columns: the hybrid with confidence gate minus a25 and minus the 2D oracle; every difference has a 95\% subject-cluster bootstrap interval that excludes zero, except those marked $^{\circ}$.}
+\label{tab:final}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & 2D & 2D & Gated & & Hybrid, & Hybrid, & \textbf{Hybrid,} & & \\
+Condition & blind & oracle & MI & a25 & ungated & LOSO gate & \textbf{conf.\ gate} & $-$ a25 & $-$ oracle \\
+\midrule
+Clean & 32.43 & 32.50 & 32.36 & 32.59 & 31.99 & 32.54 & \textbf{32.56} & $-0.03$ & $+0.06$ \\
+Misalign 1 slice & 29.18 & 30.47 & 30.43 & 30.56 & 32.00 & 31.27 & \textbf{31.29} & $+0.73$ & $+0.82$ \\
+Misalign 2 slices & 26.87 & 29.80 & 31.15 & 29.99 & 32.00 & 31.78 & \textbf{31.86} & $+1.87$ & $+2.06$ \\
+Misalign 3 slices & 25.56 & 29.50 & 31.95 & 29.51 & 32.30 & 32.27 & \textbf{32.23} & $+2.73$ & $+2.73$ \\
+Offset 0.5 slice & 31.15 & 31.30 & 31.13 & 31.31 & 31.26 & 31.30 & \textbf{31.30} & $-0.00$$^{\circ}$ & $+0.00$$^{\circ}$ \\
+Offset 1.5 slices & 28.19 & 30.15 & 30.42 & 30.28 & 31.26 & 30.98 & \textbf{30.99} & $+0.71$ & $+0.84$ \\
+Offset 2.5 slices & 26.42 & 29.70 & 30.93 & 29.82 & 31.28 & 31.21 & \textbf{31.20} & $+1.38$ & $+1.50$ \\
+Rician, severe & 31.32 & 31.36 & 30.33 & 31.55 & 30.46 & 30.64 & \textbf{31.45} & $-0.10$ & $+0.09$ \\
+Motion, severe & 30.28 & 30.68 & 30.01 & 30.72 & 30.13 & 30.52 & \textbf{30.61} & $-0.11$ & $-0.07$ \\
+Bias, severe & 31.71 & 31.95 & 31.55 & 31.87 & 31.31 & 31.76 & \textbf{31.82} & $-0.06$ & $-0.13$ \\
+Ghosting, severe & 31.60 & 31.59 & 31.41 & 31.88 & 31.09 & 31.71 & \textbf{31.75} & $-0.13$ & $+0.16$ \\
+Rician, moderate & 31.74 & 31.78 & 31.29 & 31.96 & 31.02 & 31.57 & \textbf{31.84} & $-0.12$ & $+0.06$ \\
+Motion, moderate & 31.34 & 31.45 & 31.22 & 31.60 & 30.99 & 31.51 & \textbf{31.54} & $-0.05$ & $+0.10$ \\
+Bias, moderate & 32.05 & 32.17 & 31.94 & 32.21 & 31.63 & 32.14 & \textbf{32.17} & $-0.04$ & $-0.00$$^{\circ}$ \\
+Ghosting, moderate & 32.00 & 32.01 & 31.88 & 32.22 & 31.47 & 32.12 & \textbf{32.15} & $-0.07$ & $+0.13$ \\
+\midrule
+Mean of 15 (equal weights) & 30.12 & 31.09 & 31.20 & 31.20 & 31.35 & 31.56 & \textbf{31.65} & & \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Robustness}
+\label{sec:results-robust}
+\emph{Seeds.} Over seeds 0--2 of the Task~2b blind and oracle networks, oracle $-$ blind is $+1.28$ / $+2.91$ / $+3.92$~dB at 1 / 2 / 3 slices (SD at most 0.02~dB), $+0.41\pm0.03$ under severe motion, $+0.24\pm0.02$ under severe bias, $+0.05\pm0.03$ under Rician noise and $-0.01$ under ghosting. The blind network's PSNR varies by at most 0.04~dB across seeds; the detection threshold is 0.256 / 0.253 / 0.257; and the identification guess is 0.50--0.51 under misalignment for every seed.
+
+\emph{Backbone.} With Restormer, the blind and oracle networks reach 33.18 and 33.27~dB on clean inputs and 29.59 / 27.13 / 25.75 and 31.14 / 30.55 / 30.31~dB at 1 / 2 / 3 slices (oracle gains $+1.55$ / $+3.43$ / $+4.55$~dB). Its LOSO threshold (0.246) raises alarms on 7.3\% of clean items and 49\% / 94\% / 99.8\% of misaligned ones; the identification guess is at chance (0.505); gating with the known reference recovers 57\% / 96\% / 96\% of the oracle's gain, and gating with the guess $-1\%$ / 10\% / 17\%. A stronger backbone leaves the conclusions unchanged.
+
+\emph{Registration residual.} A blind network fine-tuned with the registration-residual probe reaches 32.51 / 31.87 / 31.28 / 30.45~dB at through-plane slab thicknesses of 1 / 2 / 3 / 5 voxels and 32.59 / 32.29 / 31.85~dB in-plane at 1 / 2 / 3. On our first data version a network told the slab thickness was no better (differences within 0.05~dB); we did not repeat that comparison on v2.
+
+% ===========================================================================
+\section{Discussion}
+\label{sec:discussion}
+\emph{Detection, identification and correction are different problems.} The network's own single-source predictions disagree when the sources conflict, so detection needs no extra model; a learned scale estimates how wrong the output is, and stays calibrated under corruptions it never saw. Neither tells which source is wrong when the conflict is geometric, and no learned head can, because the information is not in the input. The bit that resolves the conflict is cheap to obtain where it exists: the protocol knows which series defines the reference grid. We therefore see the detector's role as deciding when to trust that reference, and the correction as conditional on it.
+
+\emph{Reliability conditioning matters less than expected.} The motivation for reliability-conditioned synthesis is that a network should down-weight a corrupted source. For corruptions that are visible in the source, a blind network trained with corruption augmentation already does this, and the oracle adds at most 0.4~dB. The large gains appear only for a corruption that is invisible in the source, which is also the one a reliability estimator cannot learn. Designation also has a cost, set by how much the target needs the source that is muted.
+
+\emph{Data hygiene.} The through-plane offset we found would have inflated the apparent value of misalignment-aware methods and depressed every baseline. Header alignment of public multi-contrast data deserves a check of this kind; the integer-shift NMI census is cheap and, unlike a fractional search with interpolation, unbiased.
+
+\emph{Relation to prior techniques.} LOSO, test-time augmentation and MI slice matching are established techniques. What we add is the decomposition into detect, quantify, resolve and correct, the evidence for why each step works or cannot work, and an anchor-conditioned correction that uses them together.
+
+\emph{Limitations.} All corruptions are simulated on reconstructed magnitude images: Rician noise is a magnitude-domain approximation, motion is in-plane only, and a corrupted source is not re-normalised. One source is degraded at a time, and misalignment is a whole- or fractional-slice offset of one source. The data are 2D slices of healthy volunteers from a single dataset without FLAIR; the 2.5D context spans seven slices. The anchor, 2.5D and hybrid models were trained with one seed, and seeds 1--2 cover only the Task~2b blind and oracle networks and the uncertainty head. We did not include a diffusion-based synthesis baseline. The anchor is assumed to be known; protocols that do not define a reference series would need another source of that bit.
+
+% ===========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+When one source contrast of a cross-contrast synthesis is corrupted, the signals needed to detect the problem and quantify its consequences are already in a trained network. Only one bit---which source lies on the target grid---cannot be inferred, and it is the bit that matters: given it, through-plane context and a gated mutual-information slice re-selection correct a misaligned source beyond what full reliability information achieves, while leaving clean and artifact-corrupted inputs almost untouched.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

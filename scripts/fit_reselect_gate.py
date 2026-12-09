@@ -32,6 +32,14 @@ argmax(nmi_good) - Wmi equals the run's mi_pick; a25, hyb and gate_hyb
 recomputed from the npz equal the run's JSON.
 
     python scripts/fit_reselect_gate.py --out results/v2/hybrid_gate2.txt
+
+Another seed (eval_ctx --tag _hyb_s1, same items, so the MI margins of
+seed 0 are reused): --tag _hyb_s1 --mi-runs <dir of mi_margin_*.npz>.
+--fixed T,DELTA also reports a gate fixed in advance (e.g. seed 0's).
+
+    python scripts/fit_reselect_gate.py --tag _hyb_s1 \
+        --fixed 0.22185763120651247,0.0042504072189331055 \
+        --out runs/hybrid_gate2_seed1.txt --json-out runs/hybrid_gate2_seed1.json
 """
 import argparse
 import json
@@ -56,10 +64,10 @@ def boot_ci(d, subj, n_boot=2000, seed=0):
         float(np.percentile(bs, 97.5))
 
 
-def load(split, runs):
-    J = json.loads((runs / f"ctx_{split}_hyb.json").read_text())
-    H = np.load(runs / f"ctx_{split}_hyb.npz")
-    M = np.load(runs / f"mi_margin_{split}.npz")
+def load(split, runs, tag="_hyb", mi_runs=None):
+    J = json.loads((runs / f"ctx_{split}{tag}.json").read_text())
+    H = np.load(runs / f"ctx_{split}{tag}.npz")
+    M = np.load((mi_runs or runs) / f"mi_margin_{split}.npz")
     Wmi = int(M["Wmi"])
     assert Wmi == int(J["mi_W"]), (Wmi, J["mi_W"])
     tau = float(J["tau"])
@@ -139,10 +147,15 @@ def main():
     p.add_argument("--runs", default=str(ROOT / "runs"))
     p.add_argument("--out", default=None)
     p.add_argument("--json-out", default=None)
+    p.add_argument("--tag", default="_hyb")
+    p.add_argument("--mi-runs", default=None)
+    p.add_argument("--fixed", default=None,
+                   help="T,DELTA of a gate fixed in advance, reported as 'fixed'")
     args = p.parse_args()
     runs = Path(args.runs)
-    V, tau, chk_v = load("val", runs)
-    T_, tau_t, chk_t = load("test", runs)
+    mi_runs = Path(args.mi_runs) if args.mi_runs else None
+    V, tau, chk_v = load("val", runs, args.tag, mi_runs)
+    T_, tau_t, chk_t = load("test", runs, args.tag, mi_runs)
     assert abs(tau - tau_t) < 1e-9
     names = list(V)
     assert names == list(T_)
@@ -169,6 +182,10 @@ def main():
            "safe": best(worst >= -SAFE_DB),
            "loso_only": best(np.zeros_like(full) | (D == 0)[None, :]),
            "margin_only": best(np.zeros_like(full) | (T == -np.inf)[:, None])}
+    if args.fixed:
+        ft, fd = (float(v) for v in args.fixed.split(","))
+        sel["fixed"] = (ft, fd, float(np.mean(
+            [policy(V[n], ft, fd).mean() for n in names])))
     ti, = np.where(T == tau)
     ref = {"a25": float(base.mean()), "hyb": float(obj[0, 0]),
            "gate_hyb": float(obj[ti[0], 0])}
@@ -198,7 +215,7 @@ def main():
         L.append(f"  {k:11s} t {t:8.4f}  delta {d:.5f}  objective {o:.3f}")
 
     cols = ["a25", "gate_hyb", "hyb", "primary", "safe", "loso_only",
-            "margin_only"]
+            "margin_only"] + (["fixed"] if args.fixed else [])
     out_json = {"tau": tau, "selected": {k: {"t": v[0], "delta": v[1],
                                              "val_objective": v[2]}
                                          for k, v in sel.items()},
@@ -235,6 +252,9 @@ def main():
                  ("primary", "hyb"), ("primary", "gate_mi"),
                  ("primary", "oracle_true"), ("safe", "a25"),
                  ("safe", "gate_hyb")]
+        if args.fixed:
+            diffs += [("fixed", "a25"), ("fixed", "oracle_true"),
+                      ("fixed", "primary")]
         dj = {}
         for a, b in diffs:
             L.append(f"## test {a}-{b}: mean [95% subject-cluster "

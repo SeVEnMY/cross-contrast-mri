@@ -530,7 +530,8 @@ for i, p in enumerate(("57", "96", "96")):
     chk(f"text: Restormer gate recovers misalign{i+1} (%)", p, rsh["gate_anchor_known"][i], SRC_R, 100)
 for i, p in enumerate(("-1", "10", "17")):
     chk(f"text: Restormer guess-gate recovers misalign{i+1} (%)", p, rsh["gate_anchor_guess"][i], SRC_R, 100)
-chk("text: Restormer guess accuracy (mean over misalignment)", "0.505", st.mean(rpol["guess_acc"][1:4]), SRC_R)
+chk("text: Restormer guess accuracy, min over misalignment", "0.505", min(rpol["guess_acc"][1:4]), SRC_R)
+chk("text: Restormer guess accuracy, max over misalignment", "0.508", max(rpol["guess_acc"][1:4]), SRC_R)
 
 # ------------------------------------------------------------------- report
 NOT_IN_REPO = """\

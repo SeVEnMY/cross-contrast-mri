@@ -207,7 +207,7 @@ ok   tab:final Offset 1.5 slices ungated                        paper   31.26  f
 ok   tab:final Offset 1.5 slices LOSO gate                      paper   30.98  file   30.9820  results/v2/hybrid_gate2.txt
 ok   tab:final Offset 1.5 slices conf gate                      paper   30.99  file   30.9890  results/v2/hybrid_gate2.txt
 ok   tab:final Offset 1.5 slices -a25                           paper   +0.71  file    0.7100  results/v2/hybrid_gate2.txt (bootstrap block)
-FAIL tab:final Offset 1.5 slices -oracle                        paper   +0.84  file    0.8300  results/v2/hybrid_gate2.txt (bootstrap block)
+ok   tab:final Offset 1.5 slices -oracle                        paper   +0.83  file    0.8300  results/v2/hybrid_gate2.txt (bootstrap block)
 ok   tab:final Offset 1.5 slices -a25 significance mark         paper    true  file CI [+0.67,+0.75]  results/v2/hybrid_gate2.txt
 ok   tab:final Offset 1.5 slices -oracle significance mark      paper    true  file CI [+0.79,+0.88]  results/v2/hybrid_gate2.txt
 ok   tab:final Offset 2.5 slices blind                          paper   26.42  file   26.4170  results/v2/hybrid_test.txt
@@ -542,9 +542,10 @@ ok   text: Restormer gate recovers misalign3 (%)                paper      96  f
 ok   text: Restormer guess-gate recovers misalign1 (%)          paper      -1  file   -0.6000  results/v2/v2_restormer_gating.txt (test)
 ok   text: Restormer guess-gate recovers misalign2 (%)          paper      10  file   10.3000  results/v2/v2_restormer_gating.txt (test)
 ok   text: Restormer guess-gate recovers misalign3 (%)          paper      17  file   17.3000  results/v2/v2_restormer_gating.txt (test)
-FAIL text: Restormer guess accuracy (mean over misalignment)    paper   0.505  file    0.5060  results/v2/v2_restormer_gating.txt (test)
+ok   text: Restormer guess accuracy, min over misalignment      paper   0.505  file    0.5050  results/v2/v2_restormer_gating.txt (test)
+ok   text: Restormer guess accuracy, max over misalignment      paper   0.508  file    0.5080  results/v2/v2_restormer_gating.txt (test)
 
-545 numbers checked, 2 mismatches.
+546 numbers checked, 0 mismatches.
 
 Not checkable from the repo (source files only in the run archives on the network volume; see docs/PAPER_DATA.md):
   tab:grid  Dropped-source row and Inferred column; mild-severity oracle-blind (eval_task2_test.json, pod2_v2.tar)

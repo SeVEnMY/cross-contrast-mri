@@ -5,9 +5,11 @@ Reads paper/main.tex and the text/JSON result files under results/v2 and
 results/data_qc (no checkpoints, no data, numpy-free). For every checked
 number it prints the paper's value, the value recomputed from the file, and
 the file it came from; a number passes when the file value rounds to the
-paper's value (half a unit of the paper's last printed digit). Numbers whose
-source exists only in the run archives on the network volume are listed at
-the end as not checkable from the repo (see docs/PAPER_DATA.md).
+paper's value (half a unit of the paper's last printed digit). The text tables
+print three decimals; where a printed value ends in 5 (a tie for rounding to
+two), the full-precision value from results/v2/raw (JSONs copied from the run
+archives) decides. Numbers with no source in the repo are listed at the end
+(see docs/PAPER_DATA.md).
 
     python scripts/check_paper_numbers.py            # report, exit 1 on any mismatch
     python scripts/check_paper_numbers.py --failures # print mismatches only
@@ -31,12 +33,30 @@ def decimals(s):
     return len(s.split(".")[1]) if "." in s else 0
 
 
+RAW = V2 / "raw"
+FULL = {}          # where -> (full-precision value, source); filled below, used on ties
+TIES = []          # ties with no full-precision source
+
+
+def rawj(path):
+    return json.loads((RAW / path).read_text())
+
+
 def chk(where, paper, value, src, scale=1.0):
     """paper: the number as printed (string); value: file value (unrounded).
-    scale: multiply the file value first (e.g. 100 for a percentage)."""
+    scale: multiply the file value first (e.g. 100 for a percentage).
+    A file value exactly half a unit from the paper's value is a tie (the
+    file was itself rounded); FULL[where] then decides, and the check fails if
+    the paper rounded the wrong way."""
     p = float(paper)
     v = float(value) * scale
-    ok = abs(v - p) <= 0.5 * 10 ** -decimals(paper) + 1e-9
+    half = 0.5 * 10 ** -decimals(paper)
+    if abs(abs(v - p) - half) < 1e-6 * max(1.0, scale):
+        if where in FULL:
+            v, src = FULL[where][0] * scale, FULL[where][1]
+        else:
+            TIES.append(where)
+    ok = abs(v - p) <= half + 1e-9
     ROWS.append((where, paper, v, src, ok))
 
 
@@ -137,6 +157,70 @@ def s0_section(name):
 
 
 # ------------------------------------------------------------------- the checks
+# ------------------------------------------------- full precision (ties only)
+_CTX = rawj("pod2_v2/runs/ctx_test_seed0.json")["conditions"]
+_CAL = rawj("pod2_v2/runs/nafnet32_unc_blind_seed0/calib_analysis.json")["test"]["conditions"]
+_UNC = rawj("pod2_v2/runs/nafnet32_unc_blind_seed0/eval_uncertainty_full_test.json")["conditions"]
+_GT = rawj("pod2_v2/runs/gating_test.json")["conditions"]
+_GR = rawj("pod3_v2/runs/gating_test_restormer.json")["conditions"]
+_H2 = json.loads((V2 / "hybrid_gate2.json").read_text())["splits"]["test"]
+_HP = json.loads(_H2["psnr"]) if isinstance(_H2["psnr"], str) else _H2["psnr"]
+_HD = json.loads(_H2["diff"]) if isinstance(_H2["diff"], str) else _H2["diff"]
+_S_CTX = "results/v2/raw/pod2_v2/runs/ctx_test_seed0.json"
+_S_CAL = "results/v2/raw/pod2_v2/runs/nafnet32_unc_blind_seed0/calib_analysis.json"
+_S_H2 = "results/v2/hybrid_gate2.json"
+_ROW = {"Clean": "clean", "Misalign, 1 slice": "misalign1", "Misalign, 2 slices": "misalign2",
+        "Misalign, 3 slices": "misalign3", "Misalign 1": "misalign1", "Misalign 2": "misalign2",
+        "Misalign 3": "misalign3", "Misalign 1 slice": "misalign1", "Misalign 2 slices": "misalign2",
+        "Misalign 3 slices": "misalign3", "Offset 0.5 slice": "misalign_f05",
+        "Offset 1.5 slices": "misalign_f15", "Offset 2.5 slices": "misalign_f25",
+        "Rician": "rician/sev", "Motion": "motion/sev", "Bias field": "bias/sev", "Ghosting": "ghosting/sev",
+        "Rician, severe": "rician/sev", "Motion, severe": "motion/sev", "Bias, severe": "bias/sev",
+        "Ghosting, severe": "ghosting/sev", "Rician, moderate": "rician/mod", "Motion, moderate": "motion/mod",
+        "Bias, moderate": "bias/mod", "Ghosting, moderate": "ghosting/mod"}
+for _n, _k in _ROW.items():
+    _c = _CTX[_k]
+    for _tab in ("grid", "final"):
+        FULL[f"tab:{_tab} {_n} blind"] = (_c["blind"], _S_CTX)
+        FULL[f"tab:{_tab} {_n} oracle"] = (_c["oracle_true"], _S_CTX)
+    FULL[f"tab:grid {_n} oracle-blind"] = (_c["oracle_true"] - _c["blind"], _S_CTX)
+    FULL[f"tab:gating {_n} blind"] = (_c["blind"], _S_CTX)
+    FULL[f"tab:gating {_n} always"] = (_c["always_flag"], _S_CTX)
+    FULL[f"tab:gating {_n} gate"] = (_c["gate_flag"], _S_CTX)
+    FULL[f"tab:gating {_n} gate-always"] = (_c["gate_flag"] - _c["always_flag"], _S_CTX)
+    if _k in _HP:
+        _h = _HP[_k]
+        for _lab, _col in (("a25", "a25"), ("ungated", "hyb"), ("LOSO gate", "gate_hyb"), ("conf gate", "primary")):
+            FULL[f"tab:final {_n} {_lab}"] = (_h[_col], _S_H2)
+        FULL[f"tab:final {_n} gated MI"] = (_h["primary"] - _HD["primary-gate_mi"][_k][0],
+                                           _S_H2 + " (primary - [primary-gate_mi])")
+    if _k in _CAL:
+        for _lab, _m in (("Learned scale $b$", "b"), ("b", "b"), ("TTA", "tta"), ("LOSO", "loso")):
+            FULL[f"tab:calib {_n} {_lab} coverage"] = (_CAL[_k][_m]["cov90"], _S_CAL)
+            FULL[f"tab:calib {_n} {_lab} NLL"] = (_CAL[_k][_m]["nll"], _S_CAL)
+            FULL[f"tab:calib {_n} {_lab} half-width"] = (_CAL[_k][_m]["width"], _S_CAL)
+FULL["tab:calib Dropped b half-width"] = (_CAL["drop"]["b"]["width"], _S_CAL)
+for _lab, _col in (("ungated", "hyb"), ("LOSO gate", "gate_hyb"), ("a25", "a25"), ("conf gate", "primary")):
+    FULL[f"tab:final mean {_lab}"] = (st.mean(v[_col] for v in _HP.values()), _S_H2)
+for _k in ("rician", "motion", "bias", "ghosting"):
+    FULL[f"text: oracle-blind {_k}/mod"] = (_CTX[_k + "/mod"]["oracle_true"] - _CTX[_k + "/mod"]["blind"], _S_CTX)
+FULL["text: ungated hybrid m1"] = (_HP["misalign1"]["hyb"], _S_H2)
+for _i in range(3):
+    _g = _GT[f"misalign{_i + 1}"]["recovered"]
+    FULL[f"text: gate recovers misalign{_i + 1} (%)"] = (_g["gate_anchor_known"], "results/v2/raw/pod2_v2/runs/gating_test.json")
+    _r = _GR[f"misalign{_i + 1}"]
+    FULL[f"text: Restormer gate recovers misalign{_i + 1} (%)"] = (_r["recovered"]["gate_anchor_known"],
+                                                                 "results/v2/raw/pod3_v2/runs/gating_test_restormer.json")
+    FULL[f"text: Restormer blind misalign{_i + 1}"] = (_r["blind"], "results/v2/raw/pod3_v2/runs/gating_test_restormer.json")
+_GO = list(_GT)
+for _i in range(4):
+    FULL[f"text: guess accuracy artifact {_i}"] = (_GT[_GO[4 + _i]]["guess_acc"], "results/v2/raw/pod2_v2/runs/gating_test.json")
+FULL["text: pixel corr of b, max"] = (max(v["pr_b"] for v in _UNC.values()),
+                                      "results/v2/raw/pod2_v2/runs/nafnet32_unc_blind_seed0/eval_uncertainty_full_test.json")
+_SEL = json.loads((V2 / "hybrid_gate2.json").read_text())["selected"]["primary"]
+FULL["text: delta"] = (_SEL["delta"], _S_H2 + " (selected.primary)")
+FULL["text: pixel corr of b, min"] = (min(v["pr_b"] for v in _UNC.values()), FULL["text: pixel corr of b, max"][1])
+
 CTX_T, DT, DTD, GMI, PAIRS = ctx_diag("diag_ctx_test.txt")
 CTX_V, DV, DVD, _, _ = ctx_diag("diag_ctx_val.txt")
 SRC_CTX = "results/v2/diag_ctx_test.txt"
@@ -297,7 +381,7 @@ chk("text: Task 1 Restormer head", "32.47", float(re.search(r"test\s+116\s+head\
     "results/v2/v2_restormer_task1.txt")
 
 # Harm (oracle - blind at moderate severity, blind loss vs clean)
-for k, p in (("motion/mod", "0.11"), ("bias/mod", "0.13"), ("rician/mod", "0.05"), ("ghosting/mod", "0.01")):
+for k, p in (("motion/mod", "0.11"), ("bias/mod", "0.13"), ("rician/mod", "0.04"), ("ghosting/mod", "0.01")):
     chk(f"text: oracle-blind {k}", p, DT[k]["oracle"] - DT[k]["blind"], SRC_CTX)
 chk("text: blind loss vs clean, misalign1", "3.3", DT["clean"]["blind"] - DT["misalign1"]["blind"], SRC_CTX)
 chk("text: blind loss vs clean, misalign3", "6.9", DT["clean"]["blind"] - DT["misalign3"]["blind"], SRC_CTX)
@@ -343,7 +427,7 @@ for i, p in enumerate(("50.4", "50.5", "50.7")):
     chk(f"text: guess accuracy misalign{i+1} (%)", p, pol["guess_acc"][1 + i], SRC_GAT, 100)
 for i, p in enumerate(("-2", "8", "15")):
     chk(f"text: guess-gate recovers misalign{i+1} (%)", p, share["gate_anchor_guess"][i], SRC_GAT, 100)
-for i, p in enumerate(("95", "66", "55", "68")):
+for i, p in enumerate(("95", "66", "54", "68")):
     chk(f"text: guess accuracy artifact {i}", p, pol["guess_acc"][4 + i], SRC_GAT, 100)
 d = [DT[k]["gate"] - DT[k]["blind"] for k in ("clean", "motion/sev", "bias/sev", "ghosting/sev")]
 chk("text: gate vs blind, smallest |diff|", "0.01", min(map(abs, d)), SRC_CTX)
@@ -409,7 +493,7 @@ for k, p in (("misalign1", "1.27"), ("misalign2", "3.00"), ("misalign3", "3.83")
 # Correct: hybrid and confidence gate
 HA = diff_block(HT, "hyb-a25")
 HM = diff_block(HT, "hyb-mi_blind")
-for i, p in enumerate(("32.00", "32.00", "32.30")):
+for i, p in enumerate(("31.99", "32.00", "32.30")):
     chk(f"text: ungated hybrid m{i+1}", p, H[f"m{i+1}"][5], SRC_H)
 chk("text: ungated hybrid cost on clean", "-0.61", HA["clean"][0], SRC_H)
 ha = [HA[k][0] for k in HA if "/" in k]
@@ -526,24 +610,109 @@ for i, (pg, pb) in enumerate((("1.55", "29.59"), ("3.43", "27.13"), ("4.55", "25
 chk("text: Restormer tau", "0.246", float(re.search(r"tau = ([\d.]+)", rt).group(1)), SRC_R)
 for i, p in enumerate(("7.3", "49", "94", "99.8")):
     chk(f"text: Restormer alarm rate cond {i}", p, rpol["flag_rate"][i], SRC_R, 100)
-for i, p in enumerate(("57", "96", "96")):
+for i, p in enumerate(("57", "95", "96")):
     chk(f"text: Restormer gate recovers misalign{i+1} (%)", p, rsh["gate_anchor_known"][i], SRC_R, 100)
 for i, p in enumerate(("-1", "10", "17")):
     chk(f"text: Restormer guess-gate recovers misalign{i+1} (%)", p, rsh["gate_anchor_guess"][i], SRC_R, 100)
 chk("text: Restormer guess accuracy, min over misalignment", "0.505", min(rpol["guess_acc"][1:4]), SRC_R)
 chk("text: Restormer guess accuracy, max over misalignment", "0.508", max(rpol["guess_acc"][1:4]), SRC_R)
 
+# Table I: corruption RMSE (scripts/calibrate_corruptions.py on the 58 val subjects)
+CR = (V2 / "corruption_rmse_val58.txt").read_text()
+hdr = next(l for l in CR.splitlines() if l.startswith("severity")).split()[1:]
+SRC_CR = "results/v2/corruption_rmse_val58.txt"
+fam_rows = {"Rician noise": "rician", "Bias field": "bias", "Ghosting": "ghosting", "Motion": "motion (configured"}
+for cells in tex_table("corruptions"):
+    if cells[0] not in fam_rows:
+        continue
+    line = next(l for l in CR.splitlines() if l.startswith(fam_rows[cells[0]]))
+    vals = line[30:].split()[:len(hdr)]
+    for lev, p in zip(("0.33", "0.67", "1.00"), cells[2].split("/")):
+        chk(f"tab:corruptions {cells[0]} s={lev}", p, vals[hdr.index(lev)], SRC_CR)
+chk_true("tab:corruptions caption: 58 validation subjects",
+         "58 validation subjects" in TEX[TEX.index("\\label{tab:corruptions}") - 400:TEX.index("\\label{tab:corruptions}")]
+         and CR.splitlines()[1].startswith("870 slices"), "870 slices = 58 x 3 contrasts x 5", SRC_CR)
+
+# ------------------------------------------- numbers sourced from results/v2/raw
+RT = "pod2_v2/runs/nafnet32_task2b_{}_seed0/eval_task2_{}_head_fov.json"
+E2 = {m: rawj(RT.format(m, "test"))["results"] for m in ("blind", "oracle", "inferred")}
+SRC_E2 = "results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json"
+e2key = {"Clean": "clean", "Dropped source": "drop", "Misalign, 1 slice": "misalign/mild/keep",
+         "Misalign, 2 slices": "misalign/moderate/keep", "Misalign, 3 slices": "misalign/severe/keep",
+         "Rician": "rician/severe/keep", "Motion": "motion/severe/keep", "Bias field": "bias/severe/keep",
+         "Ghosting": "ghosting/severe/keep"}
+for cells in tex_table("grid"):
+    k = e2key.get(cells[0])
+    if k is None:
+        continue
+    b, o, i = (E2[m][k]["psnr_avg"] for m in ("blind", "oracle", "inferred"))
+    chk(f"tab:grid {cells[0]} inferred", nums(cells[3])[0], i, SRC_E2)
+    if cells[0] == "Dropped source":
+        chk("tab:grid Dropped source blind", nums(cells[1])[0], b, SRC_E2)
+        chk("tab:grid Dropped source oracle", nums(cells[2])[0], o, SRC_E2)
+        chk("tab:grid Dropped source oracle-blind", nums(cells[4])[0], o - b, SRC_E2)
+ib = {k: E2["inferred"][k]["psnr_avg"] - E2["blind"][k]["psnr_avg"] for k in E2["blind"]}
+chk("text: inferred - blind, max |diff|", "0.10", max(abs(v) for v in ib.values()), SRC_E2)
+chk_true("text: inferred - blind < 0.01 under misalignment",
+         all(abs(v) < 0.01 for k, v in ib.items() if k.startswith("misalign")), "", SRC_E2)
+chk_true("text: inferred - blind largest under severe motion",
+         max(ib, key=lambda k: abs(ib[k])) == "motion/severe/keep", "", SRC_E2)
+mild = [E2["oracle"][f"{f}/mild/keep"]["psnr_avg"] - E2["blind"][f"{f}/mild/keep"]["psnr_avg"]
+        for f in ("motion", "bias", "rician", "ghosting")]
+chk("text: oracle-blind at mild, max |diff|", "0.06", max(abs(v) for v in mild), SRC_E2)
+
+# Counterfactual reliability (oracle network, test)
+RC = rawj("pod2_v2/runs/nafnet32_task2b_oracle_seed0/eval_rcf_test_head_fov.json")["results"]
+SRC_RC = "results/v2/raw/pod2_v2/runs/nafnet32_task2b_oracle_seed0/eval_rcf_test_head_fov.json"
+LEV = ("mild", "moderate", "severe")
+rc = lambda lev, v: RC[f"misalign/{lev}|{v}"]["psnr_avg"]
+for v, ps in (("true", ("30.47", "29.80", "29.50")), ("const0.4", ("30.34", "29.80", "29.34")),
+              ("noisy0.3", ("29.47", "28.90", "28.93")), ("ones", ("29.21", "27.12", "26.03")),
+              ("swapped", ("26.93", "23.08", "21.30"))):
+    for lev, p in zip(LEV, ps):
+        chk(f"text: counterfactual r={v} misalign/{lev}", p, rc(lev, v), SRC_RC)
+for j, (lev, p) in enumerate(zip(LEV, ("90", "100", "96"))):
+    bl = E2["blind"][f"misalign/{lev}/keep"]["psnr_avg"]
+    chk(f"text: one-bit share of oracle gain misalign/{lev} (%)", p,
+        (rc(lev, "const0.4") - bl) / (rc(lev, "true") - bl), SRC_RC + " + blind eval", 100)
+cost = [rc(lev, "ones") - rc(lev, "swapped") for lev in LEV]
+chk("text: swapped vs withheld cost, min", "2.3", min(cost), SRC_RC)
+chk("text: swapped vs withheld cost, max", "4.7", max(cost), SRC_RC)
+
+# Designation cost and wrong-source flag (validation)
+DS = rawj("pod2_v2/runs/designation_val.json")["conditions"]
+SRC_DS = "results/v2/raw/pod2_v2/runs/designation_val.json"
+bt = {**DS["clean"]["by_target_and_flagged_contrast"]["s0@0.4"], **DS["clean"]["by_target_and_flagged_contrast"]["s1@0.4"]}
+chk("text: muting T1 costs (target T2)", "0.10", -bt["t2<-flag t1"][0], SRC_DS)
+chk("text: muting T1 costs (target PD)", "0.10", -bt["pd<-flag t1"][0], SRC_DS)
+chk("text: muting PD costs (target T2)", "0.40", -bt["t2<-flag pd"][0], SRC_DS)
+chk("text: muting T2 costs (target PD)", "0.35", -bt["pd<-flag t2"][0], SRC_DS)
+chk_true("text: T2/PD each other's most informative source",
+         -bt["t2<-flag pd"][0] > -bt["t2<-flag t1"][0] and -bt["pd<-flag t2"][0] > -bt["pd<-flag t1"][0], "", SRC_DS)
+chk("text: wrong-source flag, misalign 3 (val)", "21.56", DS["misalign3"]["mean"]["flag_other@0.4"], SRC_DS)
+chk("text: right-source flag, misalign 3 (val)", "29.22", DS["misalign3"]["mean"]["flag_k@0.4"], SRC_DS)
+
+# Registration-residual fine-tune (validation, 20 subjects)
+RR = rawj("pod2_v2/runs/nafnet32_regresft_blind_seed0/eval_regres_ft.json")
+SRC_RR = "results/v2/raw/pod2_v2/runs/nafnet32_regresft_blind_seed0/eval_regres_ft.json"
+chk("text: registration residual, n subjects (val)", "20", RR["n_subjects"], SRC_RR)
+for s, p in zip((1, 2, 3, 5), ("32.51", "31.87", "31.28", "30.45")):
+    chk(f"text: registration residual through-plane s{s}", p, RR["results"][f"tp/s{s}|true"]["psnr_avg"], SRC_RR)
+for s, p in zip((1, 2, 3), ("32.59", "32.29", "31.85")):
+    chk(f"text: registration residual in-plane s{s}", p, RR["results"][f"ip0/s{s}|true"]["psnr_avg"], SRC_RR)
+
+# Seed-1 a25: best validation PSNR vs seed 0 (train.log SUMMARY lines)
+def best_val(path):
+    return float(re.search(r"best_mixed_psnr=([\d.]+)", (RAW / path).read_text()).group(1))
+b0 = best_val("pod2_v2/runs/nafnet32_ctx3_anchor_seed0/train.log")
+b1 = best_val("seed1hyb/runs/nafnet32_ctx3_anchor_seed1/train.log")
+chk("text: seed-1 vs seed-0 a25 best val PSNR, |diff|", "0.002", abs(b1 - b0),
+    "results/v2/raw/{pod2_v2,seed1hyb}/runs/nafnet32_ctx3_anchor_seed*/train.log")
+
 # ------------------------------------------------------------------- report
 NOT_IN_REPO = """\
-Not checkable from the repo (source files only in the run archives on the network volume; see docs/PAPER_DATA.md):
-  tab:grid  Dropped-source row and Inferred column; mild-severity oracle-blind (eval_task2_test.json, pod2_v2.tar)
-  tab:corruptions  RMSE per family and level (corruption calibration on 2026-12-01, raw output not archived)
-  text  counterfactual reliability 30.47/30.34/29.47/29.21/26.93 ... (eval_rcf_test_head_fov.json, pod2_v2.tar)
-  text  designation cost by contrast pair, validation (runs/designation_val.json, pod2_v2.tar)
-  text  wrong-source flag 21.56 vs 29.22 dB, validation (runs/gating_val.json, pod2_v2.tar)
-  text  registration-residual fine-tune 32.51/31.87/31.28/30.45, 32.59/32.29/31.85 (pod2_v2.tar)
-  text  seed-1 a25 best validation PSNR (train.log in seed1hyb_v2.tar; seed 0 in pod2_v2.tar)
-  text  v1 comparison in the Discussion (v1 test runs; not archived in results/)
+Not checkable from the repo (no source file archived; see docs/PAPER_DATA.md):
+  text  v1 comparison in the Discussion (v1 test runs; not archived)
   text  +2.1-2.3 dB from data v2 at equal epochs (per-epoch metrics.jsonl of v1 and v2 runs)"""
 
 if __name__ == "__main__":
@@ -554,6 +723,9 @@ if __name__ == "__main__":
             continue
         vs = f"{val:.4f}" if isinstance(val, float) else str(val)
         print(f"{'ok  ' if ok else 'FAIL'} {where:58s} paper {paper:>7s}  file {vs:>9s}  {src}")
-    print(f"\n{len(ROWS)} numbers checked, {nfail} mismatches.\n")
+    print(f"\n{len(ROWS)} numbers checked, {nfail} mismatches.")
+    if TIES:
+        print("Rounding ties with no full-precision source (pass either way): " + "; ".join(TIES))
+    print()
     print(NOT_IN_REPO)
     sys.exit(1 if nfail else 0)

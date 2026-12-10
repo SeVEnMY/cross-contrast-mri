@@ -91,7 +91,7 @@ Each sample consists of three co-registered 2D slices of one subject: two \emph{
 
 \begin{table}[!t]
 \centering
-\caption{Corruption families applied to one source. RMSE of the corrupted source against its clean version (z-score units) at mild / moderate / severe level.}
+\caption{Corruption families applied to one source. RMSE of the corrupted source against its clean version (z-score units, slice foreground, 58 validation subjects) at mild / moderate / severe level.}
 \label{tab:corruptions}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -99,10 +99,10 @@ Each sample consists of three co-registered 2D slices of one subject: two \emph{
 \toprule
 Family & Model & RMSE \\
 \midrule
-Rician noise & magnitude-domain noise, $\sigma$ up to 20\% of mean foreground & 0.12/0.23/0.35 \\
-Bias field & multiplicative, order-3 polynomial, peak log-gain 0.6 & 0.07/0.13/0.20 \\
-Ghosting & every $n$-th phase-encode line attenuated, k-space centre kept & 0.04/0.09/0.13 \\
-Motion & k-space lines from rigidly moved copies of the slice (in-plane), severity calibrated to be linear in RMSE & 0.10/0.20/0.30 \\
+Rician noise & magnitude-domain noise, $\sigma$ up to 20\% of mean foreground & 0.117/0.232/0.346 \\
+Bias field & multiplicative, order-3 polynomial, peak log-gain 0.6 & 0.068/0.136/0.205 \\
+Ghosting & every $n$-th phase-encode line attenuated, k-space centre kept & 0.048/0.096/0.144 \\
+Motion & k-space lines from rigidly moved copies of the slice (in-plane), severity calibrated to be linear in RMSE & 0.100/0.205/0.307 \\
 Misalignment & source replaced by the same contrast 1 / 2 / 3 slices away & --- \\
 \bottomrule
 \end{tabular}
@@ -188,7 +188,7 @@ On the Task~1 benchmark (two clean sources) Restormer reaches 33.36~dB (one seed
 
 \subsection{When does side information help?}
 \label{sec:results-harm}
-Table~\ref{tab:grid} compares blind, oracle and inferred networks. Misalignment is by far the most harmful corruption: the blind network loses 3.3--6.9~dB against clean inputs, and at 2 and 3 slices it falls below the network with the source dropped (28.85~dB). It is also the only family where reliability helps substantially: the oracle recovers 1.29 / 2.93 / 3.94~dB at 1 / 2 / 3 slices. Under the intensity artifacts the oracle gains at most 0.40~dB (severe motion), and nothing under ghosting. The inferred network equals the blind network everywhere: its head cannot tell a misaligned source from a clean one.
+Table~\ref{tab:grid} compares blind, oracle and inferred networks. Misalignment is by far the most harmful corruption: the blind network loses 3.3--6.9~dB against clean inputs, and at 2 and 3 slices it falls below the network with the source dropped (28.85~dB). It is also the only family where reliability helps substantially: the oracle recovers 1.29 / 2.93 / 3.94~dB at 1 / 2 / 3 slices. Under the intensity artifacts the oracle gains at most 0.40~dB (severe motion), and nothing under ghosting. The inferred network stays within 0.10~dB of the blind network (0.01~dB under misalignment): its head cannot tell a misaligned source from a clean one.
 
 \begin{table}[!t]
 \centering
@@ -205,15 +205,15 @@ Dropped source & 28.85 & 28.93 & 28.84 & $+0.08$ \\
 Misalign, 1 slice & 29.18 & 30.47 & 29.17 & $+1.29$ [$+1.27$] \\
 Misalign, 2 slices & 26.87 & 29.80 & 26.86 & $+2.93$ [$+2.89$] \\
 Misalign, 3 slices & 25.56 & 29.50 & 25.55 & $+3.94$ [$+3.89$] \\
-Rician & 31.32 & 31.36 & 31.34 & $+0.04$ \\
+Rician & 31.31 & 31.36 & 31.34 & $+0.04$ \\
 Motion & 30.28 & 30.68 & 30.38 & $+0.40$ \\
 Bias field & 31.71 & 31.95 & 31.69 & $+0.24$ \\
-Ghosting & 31.60 & 31.59 & 31.60 & $-0.02$ \\
+Ghosting & 31.60 & 31.59 & 31.60 & $-0.01$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:identharm} summarises the pattern by two properties of each family: whether the corruption is visible in the corrupted source itself, and whether it harms the target. Side information pays only where a corruption is harmful and not identifiable from the input, which is the case for misalignment alone. At moderate severity, oracle $-$ blind is $+0.11$ (motion), $+0.13$ (bias), $+0.05$ (Rician) and $+0.01$~dB (ghosting); at mild severity every family is within 0.06~dB.
+Table~\ref{tab:identharm} summarises the pattern by two properties of each family: whether the corruption is visible in the corrupted source itself, and whether it harms the target. Side information pays only where a corruption is harmful and not identifiable from the input, which is the case for misalignment alone. At moderate severity, oracle $-$ blind is $+0.11$ (motion), $+0.13$ (bias), $+0.04$ (Rician) and $+0.01$~dB (ghosting); at mild severity every family is within 0.06~dB.
 
 \begin{table}[!t]
 \centering
@@ -262,14 +262,14 @@ This transfer holds under specific conditions. Benchmarks of uncertainty under d
 \toprule
 Condition & Learned scale $b$ & TTA & LOSO \\
 \midrule
-Clean & .923 / $-$.46 / .33 & .909 / $-$.32 / .38 & .904 / $-$.22 / .43 \\
+Clean & .923 / $-$.46 / .33 & .909 / $-$.32 / .37 & .904 / $-$.22 / .43 \\
 Dropped & .912 / $-$.08 / .45 & .878 / .09 / .50 & .944 / .39 / 1.12 \\
 Misalign 1 & .874 / $-$.08 / .40 & .831 / .12 / .39 & .902 / .04 / .55 \\
 Misalign 2 & .896 / .18 / .57 & .778 / .53 / .42 & .909 / .24 / .71 \\
 Misalign 3 & .913 / .35 / .73 & .744 / .80 / .45 & .913 / .37 / .82 \\
-Rician & .932 / $-$.31 / .39 & .899 / $-$.16 / .43 & .920 / $-$.06 / .55 \\
-Motion & .927 / $-$.25 / .41 & .872 / $-$.08 / .40 & .905 / $-$.03 / .53 \\
-Bias field & .889 / $-$.31 / .34 & .892 / $-$.19 / .39 & .907 / $-$.11 / .47 \\
+Rician & .932 / $-$.31 / .38 & .899 / $-$.16 / .42 & .920 / $-$.06 / .55 \\
+Motion & .927 / $-$.24 / .41 & .872 / $-$.08 / .40 & .905 / $-$.03 / .53 \\
+Bias field & .889 / $-$.30 / .34 & .892 / $-$.19 / .39 & .907 / $-$.11 / .47 \\
 Ghosting & .919 / $-$.35 / .36 & .895 / $-$.21 / .39 & .908 / $-$.12 / .48 \\
 \bottomrule
 \end{tabular}
@@ -289,11 +289,11 @@ LOSO raises alarms on 8.2\% of clean test items and on 46.8\% / 91.3\% / 99.3\% 
 \toprule
 Condition & Blind & Always flag & Gate & Gate $-$ always \\
 \midrule
-Clean & 32.43 & 32.32 & 32.42 & $+0.11$ \\
-Misalign 1 & 29.18 & 30.34 & 29.87 & $-0.47$ \\
+Clean & 32.43 & 32.31 & 32.42 & $+0.11$ \\
+Misalign 1 & 29.18 & 30.34 & 29.87 & $-0.48$ \\
 Misalign 2 & 26.87 & 29.80 & 29.61 & $-0.18$ \\
-Misalign 3 & 25.56 & 29.34 & 29.33 & $-0.02$ \\
-Rician & 31.32 & 30.36 & 30.61 & $+0.26$ \\
+Misalign 3 & 25.56 & 29.34 & 29.32 & $-0.02$ \\
+Rician & 31.31 & 30.36 & 30.61 & $+0.26$ \\
 Motion & 30.28 & 30.00 & 30.18 & $+0.18$ \\
 Bias field & 31.71 & 31.34 & 31.63 & $+0.29$ \\
 Ghosting & 31.60 & 31.39 & 31.53 & $+0.15$ \\
@@ -301,7 +301,7 @@ Ghosting & 31.60 & 31.39 & 31.53 & $+0.15$ \\
 \end{tabular}
 \end{table}
 
-Without the protocol's reference, the source must be identified from the input. For misalignment the reliance guess is right for 50.4\%, 50.5\% and 50.7\% of items at 1 / 2 / 3 slices---chance, as the symmetry argument of Section~\ref{sec:setting} requires---and gating with the guessed source recovers only $-2\%$, 8\% and 15\% of the oracle's gain. Under intensity artifacts the corrupted source is visible, and the guess is right for 95\% of items under Rician noise, 66\% under motion, 55\% under bias and 68\% under ghosting; but there correction is hardly needed.
+Without the protocol's reference, the source must be identified from the input. For misalignment the reliance guess is right for 50.4\%, 50.5\% and 50.7\% of items at 1 / 2 / 3 slices---chance, as the symmetry argument of Section~\ref{sec:setting} requires---and gating with the guessed source recovers only $-2\%$, 8\% and 15\% of the oracle's gain. Under intensity artifacts the corrupted source is visible, and the guess is right for 95\% of items under Rician noise, 66\% under motion, 54\% under bias and 68\% under ghosting; but there correction is hardly needed.
 
 Designating a source is not free. Flagging one of two clean sources ($r=0.4$, oracle network, validation) costs the target whatever that source contributed: muting T1 costs 0.10~dB for either target, while T2 and PD are each other's most informative source (0.40 and 0.35~dB when muted). On validation, flagging the wrong source under misalignment of 3 slices drops PSNR to 21.56~dB, against 29.22~dB for the right one. The detector's role is therefore to decide \emph{when} to apply the protocol's anchor, not \emph{which} source to blame.
 
@@ -321,9 +321,9 @@ Designating a source is not free. Flagging one of two clean sources ($r=0.4$, or
 \label{fig:correction}
 \end{figure*}
 
-\emph{Hybrid and confidence gate.} Feeding the re-selected window to a25 combines the two (Table~\ref{tab:final}); re-selection supplies most of the gain, and the 2.5D network adds to it. Without a gate, the hybrid is the best policy under misalignment (32.00 / 32.00 / 32.30~dB at 1 / 2 / 3 slices) but loses 0.61~dB on clean inputs and 0.56--1.10~dB under the artifacts, because MI still picks a wrong slice for about 18\% of aligned items. The 2.5D network still adds after re-selection: the ungated hybrid is better than MI re-selection with the 2D blind network in all 15 conditions ($+0.18$ to $+0.69$~dB). Gating by LOSO alone removes most of the clean-input cost but not that under the artifacts: they also raise alarms (69\% of items under severe Rician noise), and under severe Rician noise, motion and ghosting MI picks the right slice for only 71--74\% of items.
+\emph{Hybrid and confidence gate.} Feeding the re-selected window to a25 combines the two (Table~\ref{tab:final}); re-selection supplies most of the gain, and the 2.5D network adds to it. Without a gate, the hybrid is the best policy under misalignment (31.99 / 32.00 / 32.30~dB at 1 / 2 / 3 slices) but loses 0.61~dB on clean inputs and 0.56--1.10~dB under the artifacts, because MI still picks a wrong slice for about 18\% of aligned items. The 2.5D network still adds after re-selection: the ungated hybrid is better than MI re-selection with the 2D blind network in all 15 conditions ($+0.18$ to $+0.69$~dB). Gating by LOSO alone removes most of the clean-input cost but not that under the artifacts: they also raise alarms (69\% of items under severe Rician noise), and under severe Rician noise, motion and ghosting MI picks the right slice for only 71--74\% of items.
 
-The confidence gate removes most of the remaining cost. Against a25 it gains $+0.73$ / $+1.87$ / $+2.73$~dB at 1 / 2 / 3 slices and $+0.71$ / $+1.38$~dB at 1.5 / 2.5 slices, and its worst condition is severe ghosting at $-0.13$~dB, where the LOSO-gated hybrid lost up to $-0.91$~dB (severe Rician). It re-selects 54\% / 92\% / 97\% of items misaligned by 1 / 2 / 3 slices, but only 0.9\% of clean items and 1.4--8.1\% of artifact items. Against the 2D oracle with the true $r$ it gains $+0.82$ / $+2.06$ / $+2.73$~dB at 1 / 2 / 3 slices and is within $-0.13$ to $+0.16$~dB elsewhere; it is better than gated MI in all 15 conditions ($+0.18$ to $+1.12$~dB). Over the 15 test conditions with equal weights, its mean PSNR is 31.65~dB, against 31.56 for the LOSO-gated hybrid, 31.35 for the ungated hybrid and 31.20 for a25. The MI margin does almost all of the work: the best margin-only gate reaches 31.64~dB and the best LOSO-only gate 31.56~dB, so within this gate LOSO adds about 0.01~dB; its value lies in the flag policy of Section~\ref{sec:results-resolve}. A variant constrained on validation to stay within 0.10~dB of a25 in every condition is within 0.05~dB of it on test.
+The confidence gate removes most of the remaining cost. Against a25 it gains $+0.73$ / $+1.87$ / $+2.73$~dB at 1 / 2 / 3 slices and $+0.71$ / $+1.38$~dB at 1.5 / 2.5 slices, and its worst condition is severe ghosting at $-0.13$~dB, where the LOSO-gated hybrid lost up to $-0.91$~dB (severe Rician). It re-selects 54\% / 92\% / 97\% of items misaligned by 1 / 2 / 3 slices, but only 0.9\% of clean items and 1.4--8.1\% of artifact items. Against the 2D oracle with the true $r$ it gains $+0.82$ / $+2.06$ / $+2.73$~dB at 1 / 2 / 3 slices and is within $-0.13$ to $+0.16$~dB elsewhere; it is better than gated MI in all 15 conditions ($+0.18$ to $+1.12$~dB). Over the 15 test conditions with equal weights, its mean PSNR is 31.65~dB, against 31.55 for the LOSO-gated hybrid, 31.35 for the ungated hybrid and 31.20 for a25. The MI margin does almost all of the work: the best margin-only gate reaches 31.64~dB and the best LOSO-only gate 31.56~dB, so within this gate LOSO adds about 0.01~dB; its value lies in the flag policy of Section~\ref{sec:results-resolve}. A variant constrained on validation to stay within 0.10~dB of a25 in every condition is within 0.05~dB of it on test.
 
 Fig.~\ref{fig:examples} shows one test item, chosen by a rule fixed before any image was viewed. Under misalignment the hybrid with the confidence gate reaches 38.05~dB against 34.45 for the blind network, 36.82 for the 2D oracle and 37.08 for a25, and the blind network's error map shows structure along edges across the slice. Under severe Rician noise LOSO raises an alarm, but MI picks the acquired slice, so the gate keeps a25.
 
@@ -345,14 +345,14 @@ Fig.~\ref{fig:examples} shows one test item, chosen by a rule fixed before any i
  & 2D & 2D & Gated & & Hybrid, & Hybrid, & \textbf{Hybrid,} & & \\
 Condition & blind & oracle & MI & a25 & ungated & LOSO gate & \textbf{conf.\ gate} & $-$ a25 & $-$ oracle \\
 \midrule
-Clean & 32.43 & 32.50 & 32.36 & 32.59 & 31.99 & 32.54 & \textbf{32.56} & $-0.03$ & $+0.06$ \\
-Misalign 1 slice & 29.18 & 30.47 & 30.43 & 30.56 & 32.00 & 31.27 & \textbf{31.29} & $+0.73$ & $+0.82$ \\
+Clean & 32.43 & 32.50 & 32.36 & 32.59 & 31.98 & 32.54 & \textbf{32.56} & $-0.03$ & $+0.06$ \\
+Misalign 1 slice & 29.18 & 30.47 & 30.42 & 30.56 & 31.99 & 31.26 & \textbf{31.29} & $+0.73$ & $+0.82$ \\
 Misalign 2 slices & 26.87 & 29.80 & 31.15 & 29.99 & 32.00 & 31.78 & \textbf{31.86} & $+1.87$ & $+2.06$ \\
 Misalign 3 slices & 25.56 & 29.50 & 31.95 & 29.51 & 32.30 & 32.27 & \textbf{32.23} & $+2.73$ & $+2.73$ \\
-Offset 0.5 slice & 31.15 & 31.30 & 31.13 & 31.31 & 31.26 & 31.30 & \textbf{31.30} & $-0.00$$^{\circ}$ & $+0.00$$^{\circ}$ \\
-Offset 1.5 slices & 28.19 & 30.15 & 30.42 & 30.28 & 31.26 & 30.98 & \textbf{30.99} & $+0.71$ & $+0.83$ \\
+Offset 0.5 slice & 31.14 & 31.30 & 31.12 & 31.31 & 31.26 & 31.30 & \textbf{31.30} & $-0.00$$^{\circ}$ & $+0.00$$^{\circ}$ \\
+Offset 1.5 slices & 28.19 & 30.15 & 30.41 & 30.28 & 31.26 & 30.98 & \textbf{30.99} & $+0.71$ & $+0.83$ \\
 Offset 2.5 slices & 26.42 & 29.70 & 30.93 & 29.82 & 31.28 & 31.21 & \textbf{31.20} & $+1.38$ & $+1.50$ \\
-Rician, severe & 31.32 & 31.36 & 30.33 & 31.55 & 30.46 & 30.64 & \textbf{31.45} & $-0.10$ & $+0.09$ \\
+Rician, severe & 31.31 & 31.36 & 30.33 & 31.55 & 30.46 & 30.64 & \textbf{31.45} & $-0.10$ & $+0.09$ \\
 Motion, severe & 30.28 & 30.68 & 30.01 & 30.72 & 30.13 & 30.52 & \textbf{30.61} & $-0.11$ & $-0.07$ \\
 Bias, severe & 31.71 & 31.95 & 31.55 & 31.87 & 31.31 & 31.76 & \textbf{31.82} & $-0.06$ & $-0.13$ \\
 Ghosting, severe & 31.60 & 31.59 & 31.41 & 31.88 & 31.09 & 31.71 & \textbf{31.75} & $-0.13$ & $+0.16$ \\
@@ -361,7 +361,7 @@ Motion, moderate & 31.34 & 31.45 & 31.22 & 31.60 & 30.99 & 31.51 & \textbf{31.54
 Bias, moderate & 32.05 & 32.17 & 31.94 & 32.21 & 31.63 & 32.14 & \textbf{32.17} & $-0.04$ & $-0.00$$^{\circ}$ \\
 Ghosting, moderate & 32.00 & 32.01 & 31.88 & 32.22 & 31.47 & 32.12 & \textbf{32.15} & $-0.07$ & $+0.13$ \\
 \midrule
-Mean of 15 (equal weights) & 30.12 & 31.09 & 31.20 & 31.20 & 31.35 & 31.56 & \textbf{31.65} & & \\
+Mean of 15 (equal weights) & 30.12 & 31.09 & 31.20 & 31.20 & 31.35 & 31.55 & \textbf{31.65} & & \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -372,7 +372,7 @@ Mean of 15 (equal weights) & 30.12 & 31.09 & 31.20 & 31.20 & 31.35 & 31.56 & \te
 
 \emph{Second seed for the correction.} We retrained a25 with seed 1, refitted the gate on validation ($\lambda=0.2265$, $\delta=0.00425$; seed 0: 0.2219, 0.00425) and repeated the hybrid evaluation with the seed-1 blind and oracle networks; the best validation PSNR of a25 differs from seed 0's by 0.002~dB. On test the hybrid with confidence gate gains $+0.69$ / $+1.86$ / $+2.74$~dB over a25 at 1 / 2 / 3 slices ($+0.82$ / $+2.07$ / $+2.75$~dB over the seed-1 2D oracle with the true $r$) and $+0.71$ / $+1.40$~dB at 1.5 / 2.5 slices. Its worst condition is again severe ghosting ($-0.13$~dB), and its equal-weight mean over the 15 conditions is 31.66~dB against 31.21 for a25 (seed 0: 31.65 and 31.20). Seed 0's thresholds give the same mean and differ from the refitted gate by at most 0.03~dB in any condition.
 
-\emph{Backbone.} With Restormer, the blind and oracle networks reach 33.18 and 33.27~dB on clean inputs, and the oracle gains $+1.55$ / $+3.43$ / $+4.55$~dB at 1 / 2 / 3 slices (blind 29.59 / 27.13 / 25.75~dB). Its LOSO threshold (0.246) raises alarms on 7.3\% of clean items and 49\% / 94\% / 99.8\% of misaligned ones; the identification guess is at chance (0.505--0.508); gating recovers 57\% / 96\% / 96\% of the oracle's gain with the known reference and $-1\%$ / 10\% / 17\% with the guess. A stronger backbone leaves the conclusions unchanged.
+\emph{Backbone.} With Restormer, the blind and oracle networks reach 33.18 and 33.27~dB on clean inputs, and the oracle gains $+1.55$ / $+3.43$ / $+4.55$~dB at 1 / 2 / 3 slices (blind 29.59 / 27.13 / 25.75~dB). Its LOSO threshold (0.246) raises alarms on 7.3\% of clean items and 49\% / 94\% / 99.8\% of misaligned ones; the identification guess is at chance (0.505--0.508); gating recovers 57\% / 95\% / 96\% of the oracle's gain with the known reference and $-1\%$ / 10\% / 17\% with the guess. A stronger backbone leaves the conclusions unchanged.
 
 \emph{Registration residual.} A blind network fine-tuned with the registration-residual probe reaches 32.51 / 31.87 / 31.28 / 30.45~dB at through-plane slab thicknesses of 1 / 2 / 3 / 5 voxels and 32.59 / 32.29 / 31.85~dB in-plane at 1 / 2 / 3 (validation, 20 subjects). On the first data version a network told the slab thickness was no better (within 0.05~dB); that comparison was not repeated on v2.
 

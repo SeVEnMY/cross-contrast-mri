@@ -172,8 +172,9 @@ directory, JSON/NPZ and logs in `seed1hyb_v2.tar`.
   (67fab94); text-overlap check against 22 cited full texts, 0 runs of >= 8 words
   (`scripts/simcheck.py`, `results/simcheck/`, f9ac36c); Acknowledgment disclosing AI use
   (47bd6b1). The same `main.tex` is on Overleaf.
-- `scripts/check_paper_numbers.py` checks 545 numbers of `main.tex` against `results/`
-  (report: `results/paper_number_check.txt`); see `PAPER_DATA.md` for the open items.
+- `scripts/check_paper_numbers.py` checks 546 numbers of `main.tex` against `results/`
+  (report: `results/paper_number_check.txt`). It found four small errors, fixed the same
+  day in the repo and on Overleaf (`PAPER_DATA.md`, items 1-4); all 546 now agree.
 
 ## Archives on the RunPod network volume
 

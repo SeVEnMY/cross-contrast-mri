@@ -350,7 +350,7 @@ Misalign 1 slice & 29.18 & 30.47 & 30.43 & 30.56 & 32.00 & 31.27 & \textbf{31.29
 Misalign 2 slices & 26.87 & 29.80 & 31.15 & 29.99 & 32.00 & 31.78 & \textbf{31.86} & $+1.87$ & $+2.06$ \\
 Misalign 3 slices & 25.56 & 29.50 & 31.95 & 29.51 & 32.30 & 32.27 & \textbf{32.23} & $+2.73$ & $+2.73$ \\
 Offset 0.5 slice & 31.15 & 31.30 & 31.13 & 31.31 & 31.26 & 31.30 & \textbf{31.30} & $-0.00$$^{\circ}$ & $+0.00$$^{\circ}$ \\
-Offset 1.5 slices & 28.19 & 30.15 & 30.42 & 30.28 & 31.26 & 30.98 & \textbf{30.99} & $+0.71$ & $+0.84$ \\
+Offset 1.5 slices & 28.19 & 30.15 & 30.42 & 30.28 & 31.26 & 30.98 & \textbf{30.99} & $+0.71$ & $+0.83$ \\
 Offset 2.5 slices & 26.42 & 29.70 & 30.93 & 29.82 & 31.28 & 31.21 & \textbf{31.20} & $+1.38$ & $+1.50$ \\
 Rician, severe & 31.32 & 31.36 & 30.33 & 31.55 & 30.46 & 30.64 & \textbf{31.45} & $-0.10$ & $+0.09$ \\
 Motion, severe & 30.28 & 30.68 & 30.01 & 30.72 & 30.13 & 30.52 & \textbf{30.61} & $-0.11$ & $-0.07$ \\
@@ -368,13 +368,13 @@ Mean of 15 (equal weights) & 30.12 & 31.09 & 31.20 & 31.20 & 31.35 & 31.56 & \te
 
 \subsection{Robustness}
 \label{sec:results-robust}
-\emph{Seeds.} Over seeds 0--2 of the Task~2b blind and oracle networks, oracle $-$ blind is $+1.28$ / $+2.91$ / $+3.92$~dB at 1 / 2 / 3 slices (SD at most 0.02~dB), $+0.41\pm0.03$ under severe motion, $+0.24\pm0.02$ under severe bias, $+0.05\pm0.03$ under Rician noise and $-0.01$ under ghosting; the blind network's PSNR varies by at most 0.04~dB, the detection threshold is 0.253--0.257, and the identification guess is 0.50--0.51 under misalignment.
+\emph{Seeds.} Over seeds 0--2 of the Task~2b blind and oracle networks, oracle $-$ blind is $+1.28$ / $+2.91$ / $+3.92$~dB at 1 / 2 / 3 slices (SD at most 0.02~dB), $+0.41\pm0.03$ under severe motion, $+0.24\pm0.02$ under severe bias, $+0.05\pm0.03$ under Rician noise and $-0.01$ under ghosting; the SD of the blind network's PSNR is at most 0.04~dB, the detection threshold is 0.253--0.257, and the identification guess is 0.50--0.51 under misalignment.
 
 \emph{Second seed for the correction.} We retrained a25 with seed 1, refitted the gate on validation ($\lambda=0.2265$, $\delta=0.00425$; seed 0: 0.2219, 0.00425) and repeated the hybrid evaluation with the seed-1 blind and oracle networks; the best validation PSNR of a25 differs from seed 0's by 0.002~dB. On test the hybrid with confidence gate gains $+0.69$ / $+1.86$ / $+2.74$~dB over a25 at 1 / 2 / 3 slices ($+0.82$ / $+2.07$ / $+2.75$~dB over the seed-1 2D oracle with the true $r$) and $+0.71$ / $+1.40$~dB at 1.5 / 2.5 slices. Its worst condition is again severe ghosting ($-0.13$~dB), and its equal-weight mean over the 15 conditions is 31.66~dB against 31.21 for a25 (seed 0: 31.65 and 31.20). Seed 0's thresholds give the same mean and differ from the refitted gate by at most 0.03~dB in any condition.
 
-\emph{Backbone.} With Restormer, the blind and oracle networks reach 33.18 and 33.27~dB on clean inputs, and the oracle gains $+1.55$ / $+3.43$ / $+4.55$~dB at 1 / 2 / 3 slices (blind 29.59 / 27.13 / 25.75~dB). Its LOSO threshold (0.246) raises alarms on 7.3\% of clean items and 49\% / 94\% / 99.8\% of misaligned ones; the identification guess is at chance (0.505); gating recovers 57\% / 96\% / 96\% of the oracle's gain with the known reference and $-1\%$ / 10\% / 17\% with the guess. A stronger backbone leaves the conclusions unchanged.
+\emph{Backbone.} With Restormer, the blind and oracle networks reach 33.18 and 33.27~dB on clean inputs, and the oracle gains $+1.55$ / $+3.43$ / $+4.55$~dB at 1 / 2 / 3 slices (blind 29.59 / 27.13 / 25.75~dB). Its LOSO threshold (0.246) raises alarms on 7.3\% of clean items and 49\% / 94\% / 99.8\% of misaligned ones; the identification guess is at chance (0.505--0.508); gating recovers 57\% / 96\% / 96\% of the oracle's gain with the known reference and $-1\%$ / 10\% / 17\% with the guess. A stronger backbone leaves the conclusions unchanged.
 
-\emph{Registration residual.} A blind network fine-tuned with the registration-residual probe reaches 32.51 / 31.87 / 31.28 / 30.45~dB at through-plane slab thicknesses of 1 / 2 / 3 / 5 voxels and 32.59 / 32.29 / 31.85~dB in-plane at 1 / 2 / 3. On the first data version a network told the slab thickness was no better (within 0.05~dB); that comparison was not repeated on v2.
+\emph{Registration residual.} A blind network fine-tuned with the registration-residual probe reaches 32.51 / 31.87 / 31.28 / 30.45~dB at through-plane slab thicknesses of 1 / 2 / 3 / 5 voxels and 32.59 / 32.29 / 31.85~dB in-plane at 1 / 2 / 3 (validation, 20 subjects). On the first data version a network told the slab thickness was no better (within 0.05~dB); that comparison was not repeated on v2.
 
 % ===========================================================================
 \section{Discussion}

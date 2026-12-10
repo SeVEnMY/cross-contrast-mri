@@ -7,25 +7,28 @@ and hashes in [`EXPERIMENT_LOG.md`](EXPERIMENT_LOG.md#archives-on-the-runpod-net
 `runs/` paths are relative to the project root on the pods and are inside those archives.
 
 **Automatic check.** `python scripts/check_paper_numbers.py` reads `main.tex` and the files
-below and compares 545 numbers (all of Tables II, III (blind/oracle), V, VI, VII and most
-in-text numbers); the latest report is `results/paper_number_check.txt`. On 2026-12-10:
-543 agree, 2 do not (items 1 and 4 below). Run it again after every edit of the paper.
+below and compares 546 numbers (all of Tables II, III (blind/oracle), V, VI, VII and most
+in-text numbers); the latest report is `results/paper_number_check.txt`. After the fixes of
+2026-12-10 (items 1-4 below) all 546 agree. Run it again after every edit of the paper.
 
 ## Open items before submission
 
-1. **Table VII, "Offset 1.5 slices", last column:** the paper has $+0.84$; the bootstrap
-   mean, computed before rounding as the Methods state, is $+0.83$
-   (`hybrid_gate2.txt`, block "test primary-oracle_true"). $+0.84$ came from subtracting
-   the rounded table entries (30.99 - 30.15).
-2. **Robustness, registration residual:** 32.51 / 31.87 / 31.28 / 30.45 and 32.59 / 32.29 /
-   31.85 dB come from `finetune_regres.py`'s built-in evaluation, which uses the first 20
-   **validation** subjects (`--eval-subjects 20`), not the test split. The paragraph should
-   say so (the Results section says "test unless stated").
-3. **Robustness, seeds:** "the blind network's PSNR varies by at most 0.04 dB" is the SD
-   over seeds 0-2 (largest 0.043, severe bias); the max-min range reaches 0.08 dB. Suggest
-   "has an SD of at most 0.04 dB".
-4. **Robustness, Restormer:** the identification guess is 0.505 / 0.505 / 0.508 at 1 / 2 / 3
-   slices on test; the paper's "(0.505)" could read "(0.505-0.508)".
+Fixed on 2026-12-10 (in the repo and on Overleaf; the paper still fits 10 pages):
+
+1. Table VII, "Offset 1.5 slices", last column: $+0.84$ -> $+0.83$, the bootstrap mean
+   computed before rounding as the Methods state (`hybrid_gate2.txt`, block "test
+   primary-oracle_true"); $+0.84$ had come from subtracting the rounded entries.
+2. Robustness, registration residual: the numbers come from `finetune_regres.py`'s built-in
+   evaluation on the first 20 validation subjects (`--eval-subjects 20`), not the test
+   split; the sentence now says "(validation, 20 subjects)".
+3. Robustness, seeds: "the blind network's PSNR varies by at most 0.04 dB" -> "the SD of the
+   blind network's PSNR is at most 0.04 dB" (largest SD 0.043, severe bias; the max-min
+   range reaches 0.08 dB).
+4. Robustness, Restormer: "(0.505)" -> "(0.505--0.508)", the test guess accuracy at 1 / 2 / 3
+   slices.
+
+Still open:
+
 5. **Table I (corruption RMSE):** the values were measured on 2026-12-01 with the
    corruption calibration on data-v1 validation slices, before the switch to v2, and the
    printout was not archived. Re-run `scripts/calibrate_corruptions.py` on the v2 slices
@@ -132,10 +135,10 @@ the correction (lambda 0.2265, delta 0.00425, +0.69 / +1.86 / +2.74, +0.82 / +2.
 +0.71 / +1.40, -0.13, 31.66 / 31.21, at most 0.03): `results/v2/hybrid_gate2_seed1.txt`; the
 best validation PSNR of a25 (difference 0.002 dB: 31.4961 vs 31.4942) is from the two runs'
 `train.log` (volume: `seed1hyb_v2.tar`, `pod2_v2.tar`). Restormer (33.18 / 33.27, +1.55 / +3.43
-/ +4.55, 29.59 / 27.13 / 25.75, 0.246, 7.3% and 49 / 94 / 99.8%, 0.505, 57 / 96 / 96%, -1 / 10 /
+/ +4.55, 29.59 / 27.13 / 25.75, 0.246, 7.3% and 49 / 94 / 99.8%, 0.505-0.508, 57 / 96 / 96%, -1 / 10 /
 17%): `results/v2/v2_restormer_gating.txt`, test section. Registration residual: volume,
 `runs/nafnet32_regresft_blind_seed0/eval_regres_ft.json` (`pod2_v2.tar`; 20 validation
-subjects, open item 2).
+subjects, item 2).
 
 **Discussion.** v1 comparison (AUROC 0.70 / 0.87 / 0.94; gating 26 / 62 / 73%): from the v1
 test runs of 2026-12-04, recorded in the project notes at the time; the v1 run directories

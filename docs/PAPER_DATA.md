@@ -41,8 +41,8 @@ Fixed on 2026-12-10 (in the repo and on Overleaf; the paper still fits 10 pages)
    All four families stay linear in severity (mild/severe 0.33-0.34); the motion warp
    refitted on v2 equals the configured one to within 0.005, so `MOTION_WARP` is kept. The
    caption now names the sample.
-6. **Rounding ties (17 cells, 5 text numbers):** values that the text tables print as x.xx5
-   had been rounded up; the full-precision values put 22 of them below the tie. Changed:
+6. **Rounding ties (20 table cells, 5 numbers in the text):** values that the text tables
+   print as x.xx5 had been rounded up; the full-precision values put these 25 below the tie:
    Table III Rician blind 31.32 -> 31.31, Ghosting oracle - blind -0.02 -> -0.01; Table VI
    (gating) Clean always 32.32 -> 32.31, Misalign 1 gate - always -0.47 -> -0.48, Misalign 3
    gate 29.33 -> 29.32, Rician blind 31.32 -> 31.31; Table V Clean TTA half-width .38 -> .37,

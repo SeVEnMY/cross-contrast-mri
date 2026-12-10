@@ -191,8 +191,8 @@ directory, JSON/NPZ and logs in `seed1hyb_v2.tar`.
   `pod2_v2.tar`, `pod3_v2.tar` and `seed1hyb_v2.tar` into `results/v2/raw/` (1.5 MB; every
   file matches its archive manifest). The check script now covers the numbers that had a
   source only on the volume, and uses the full-precision values to break rounding ties of
-  the three-decimal text tables. That found 22 numbers rounded the wrong way at the second
-  decimal and one overstatement about the inferred network (`PAPER_DATA.md`, items 5-7);
+  the three-decimal text tables. That found 25 numbers (20 table cells, 5 in the text) rounded
+  the wrong way at the second decimal and one overstatement about the inferred network (`PAPER_DATA.md`, items 5-7);
   all fixed in the repo and on Overleaf (still 10 pages). 611 numbers, 0 mismatches.
 
 ## Archives on the RunPod network volume

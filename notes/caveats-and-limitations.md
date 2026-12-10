@@ -96,9 +96,9 @@ design rationale; this file is the disclosure checklist.
 12. **Simulated, not real, corruption.** All degradations are simulated.
     Generalization to real motion/noise/bias corruption is plausible but
     unverified; a real-artifact validation set is future work.
-13. **2D slices.** The models operate on axial 2D slices (middle 60% of each
-    volume); through-plane context is not modeled (a 2.5D variant is a
-    possible extension).
+13. **2D slices.** The models operate on sagittal 2D slices (the first array
+    axis of the T1 volume; middle 60% of each volume). Through-plane context
+    is modeled only by the 2.5D networks (7 slices per source).
 14. **Single dataset.** All results are on IXI (three London sites, three
     scanners). The held-out-site split probes scanner/site shift within this
     dataset only; cross-dataset generalization (e.g. BraTS) is future work.

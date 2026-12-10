@@ -1,58 +1,50 @@
-# Restoring the Missing Contrast
+# Cross-Contrast MRI Synthesis When One Source Contrast Is Corrupted
 
-**Reliability-conditioned cross-contrast reconstruction for multi-contrast MRI.**
+Research code, result files and paper draft. Two source contrasts of IXI (T1, T2, PD)
+predict the third; one source is corrupted (Rician noise, bias field, ghosting, in-plane
+motion, through-plane misalignment) or dropped. We compare networks that are blind to the
+source's reliability, given it (oracle) or estimate it, and decompose the problem into four
+steps:
 
-Work in progress — research code and benchmark for a paper in preparation.
-
-## Problem setting
-
-In clinical multi-contrast MRI, the contrast you need is often not the
-contrast you have:
-
-- **Task 1 — Missing-contrast synthesis.** One target contrast (T1, T2 or PD)
-  was never acquired; synthesize it from the contrasts that were.
-- **Task 2 — Corrupted-contrast restoration.** Same synthesis task, except
-  one of the *source* contrasts was acquired but degraded (motion, ghosting,
-  bias field, Rician noise). A corrupted source is partially reliable:
-  discarding it wastes information, trusting it poisons the synthesis.
-
-Each source contrast is conditioned on a per-contrast **reliability** signal.
-We compare blind (no reliability), inferred-reliability, and
-oracle-reliability variants; the oracle–inferred gap is itself a reported
-result, as are severity-graded performance curves (how bad a source can get
-before it should be dropped).
-
-## Benchmark
-
-- **Data:** IXI dataset (576 subjects with T1/T2/PD, three London sites),
-  CC BY-SA 3.0, from Imperial College London. Data is *not* in this repo.
-- **Splits:** subject-level 70/10/20 stratified by site, plus a held-out-site
-  (IOP) test split. 3 seeds for all reported numbers.
-- **Baselines (same splits, self-trained):** U-Net, NAFNet, Restormer, plus
-  SynDiff reproduced on our splits as a Task-1 reference.
-- **Corruptions:** TorchIO `RandomMotion` / `RandomGhosting` /
-  `RandomBiasField`, MONAI `RandRicianNoise` (magnitude-domain
-  approximation — IXI has no raw k-space).
-- **Downstream evaluation:** SynthSeg segmentation consistency (GM/WM/CSF
-  Dice + volumetric concordance) on real vs synthesized/restored contrasts.
-
-## Layout
-
-- `DESIGN.md` — full experimental design, literature positioning, decisions
-- `prep_slices.py` — IXI preprocessing: affine registration to T1 with a
-  do-no-harm NMI guard, slice extraction, per-subject QC
-- `splits/` — subject splits, QC records, alignment census
-- `notes/intro-stats.md` — verified clinical statistics for the introduction
-- `notes/caveats-and-limitations.md` — data/methods caveats and limitations
-  recorded for the paper
+- **Detect:** leave-one-source-out (LOSO) disagreement of a blind network flags a conflict.
+- **Quantify:** a per-pixel Laplace scale, calibrated on clean data, gives calibrated error.
+- **Resolve:** a misaligned source cannot be identified from the input; one anchor bit from
+  the protocol (which source lies on the target grid) is needed and suffices.
+- **Correct:** given the anchor, mutual-information slice re-selection under a confidence
+  gate, fed to a 2.5D anchor network.
 
 ## Status
 
-Preprocessing is being finalized; the splits currently in `splits/` are
-preliminary (smoke-test stage) and will be replaced by the full-cohort
-versions. Training code lands next.
+Full paper draft for IEEE TMI in `paper/` (10 pages, also on Overleaf). All experiments
+reported in it are done on data v2; no runs are in progress.
+
+## Where things are
+
+- `docs/EXPERIMENT_LOG.md` — every experiment in order: code, runs, machines, archives
+- `docs/PAPER_DATA.md` — the source file of every table, figure and number in the paper,
+  and the open items before submission
+- `scripts/check_paper_numbers.py` — checks the paper's numbers against `results/`
+  (report: `results/paper_number_check.txt`)
+- `TRAINING.md` — environment, training recipe, metric conventions
+- `DESIGN.md` — original design document (early framing; the paper supersedes it)
+- `notes/` — data caveats and limitations, verified clinical statistics for the introduction
+- `prep_slices_v2.py` — data v2 preprocessing (rigid PD->T1, same transform for T2)
+- `corruptions.py`, `data.py`, `context.py`, `models.py`, `reliability.py` — corruption
+  models, datasets and metric mask, 2.5D context, networks
+- `train*.py`, `finetune_*.py`, `eval_*.py`, `calib_analysis.py` — training and evaluation
+- `scripts/` — run chains (`run_v2.sh`, `run_seeds12.sh`, `run_seed1_hyb.sh`, ...), hybrid
+  gate (`mi_margin.py`, `fit_reselect_gate.py`), census, figures data, checks
+- `configs/` — one YAML per trained network
+- `results/v2/`, `results/data_qc/` — result text files used by the paper;
+  `results/v1_archive/` — superseded data-v1 validation results
+- `paper/` — `main.tex`, `refs.bib`, TMI template files, figures and their drawing code
+
+Checkpoints, per-item outputs and the slice data are not in the repository; they are on a
+RunPod network volume (see `docs/EXPERIMENT_LOG.md`).
 
 ## License
 
-Code: MIT (see `LICENSE`). Data: IXI is licensed CC BY-SA 3.0 by its
-providers; this repository contains no IXI images.
+Code: MIT (see `LICENSE`). Data: IXI is licensed CC BY-SA 3.0 by its providers. The
+repository contains no IXI volumes or slice data; two paper figures
+(`paper/figures/fig_pipeline.pdf`, `fig_examples.pdf`) show crops of one IXI subject
+(IXI055).

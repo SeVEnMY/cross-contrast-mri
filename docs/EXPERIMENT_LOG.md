@@ -1,0 +1,194 @@
+# Experiment log
+
+What was run for the paper (`paper/main.tex`, "Cross-Contrast MRI Synthesis When One
+Source Contrast Is Corrupted"), in order, with the code, the runs, the machines and where
+the outputs are kept. Dates are US Eastern time (commit timestamps). Which file each number
+in the paper comes from is in [`PAPER_DATA.md`](PAPER_DATA.md); the training recipe and
+metric conventions are in [`../TRAINING.md`](../TRAINING.md).
+
+Conventions that hold throughout:
+
+- Splits are by subject: 403 train / 58 val / 116 test (`splits/`), stratified by site.
+- Every network sees the same seeded corruption draws (`EVAL_SEED`; per item
+  `default_rng([EVAL_SEED, i, target])`), so all policies are compared on identical items.
+  Each test condition has 31,149 items (10,383 slices x 3 targets); all are valid.
+- PSNR uses data range 8 in z-score units, inside the target foreground restricted to the
+  field of view common to all three contrasts (`data.metric_mask`, "head_fov").
+- Thresholds, identification rules and calibration factors are fitted on val only; test is
+  used only for reporting. Differences carry 95% subject-cluster bootstrap CIs (2,000
+  resamples).
+- Unless stated, results are seed 0 on data v2.
+
+## 1. Data and preprocessing (2026-11-30 to 12-01)
+
+- IXI T1/T2/PD archives re-downloaded and checked byte-identical to the TorchIO reference
+  MD5s (`notes/caveats-and-limitations.md`, item A1). 581 subjects with T1, 577 with all
+  three contrasts, 0 excluded by QC.
+- `prep_slices.py` (data v1): T2 and PD registered to T1 by separate affine transforms with
+  an NMI do-no-harm guard; sagittal slices (middle 60%), 256 x 256, z-scored per volume.
+- Corruptions (`corruptions.py`): Rician noise, bias field, ghosting, in-plane motion, at
+  severity s in (0, 1]; reporting levels mild / moderate / severe = 1/3, 2/3, 1. The motion
+  severity is warped so that source RMSE grows linearly in s
+  (`scripts/calibrate_corruptions.py`, fitted on 90 v1 val slices, commit 36a9be3).
+- Metric mask: `scripts/diag_fov.py` showed that T2/PD image a smaller slab than T1, so
+  Task 2 metrics use the common field of view (commit 36a9be3).
+
+## 2. Task 1 baselines on data v1 (12-01)
+
+U-Net, NAFNet-32 (seeds 0-2) and Restormer (seed 0) with `train.py` and `configs/*_task1_*`
+(`scripts/run_week1.sh`, `scripts/run_overnight1.sh`; logs in `results/chain-logs/`,
+per-run metrics in `results/<run>/`). Superseded by the v2 reruns in section 8; the v1
+records are in `results/RESULTS.md`. A SynDiff reproduction was started and is not in the
+paper.
+
+## 3. Task 2 and Task 2b networks (12-01 to 12-02)
+
+- `train_task2.py`, `models.py`, `reliability.py`: NAFNet-32 with the two sources, a 3-channel target
+  code and, in conditioned variants, two reliability maps. Modes: blind, oracle (true r),
+  inferred (r from a small head trained with BCE on logits, detached).
+- Mix per sample: 20% clean, 15% one source dropped, 65% one source corrupted.
+- Task 2b (commit e1a8bd4) adds through-plane misalignment (the source replaced by the same
+  contrast 1-3 slices away) as a fifth, non-identifiable family; fractional offsets 0.5 /
+  1.5 / 2.5 are evaluation-only.
+- Severity grid: `eval_task2.py` -> `runs/<run>/eval_task2_<split>.json`.
+- Runs: `nafnet32_task2b_{blind,oracle,inferred}_seed0` (configs in `configs/`).
+
+## 4. Probes on top of the Task 2b networks (12-03)
+
+| Probe | Script | Output (`runs/`) |
+| --- | --- | --- |
+| Counterfactual reliability (true / constant 0.4 / withheld / swapped / noisy r) | `eval_r_counterfactual.py` | `<oracle run>/eval_rcf_<split>_head_fov.json` |
+| Registration residual (slab + interpolation; through- and in-plane) | `finetune_regres.py` | `nafnet32_regresft_blind_seed0/` |
+| Laplace scale head on the blind network (mean detached) | `finetune_uncertainty.py` | `nafnet32_unc_blind_seed0/` |
+| Detection (AUROC), error ranking, localisation, calibration (b, LOSO, flip TTA) | `eval_uncertainty_full.py` | `<unc run>/eval_uncertainty_full_<split>.json` |
+| Interval calibration on equal terms (fit on clean val) | `calib_analysis.py` | `<unc run>/calib_analysis.json` |
+| LOSO gating, anchor known vs guessed, wrong-anchor cost | `eval_gating.py` | `gating_<split>.json` (tau = 95th pct of clean val LOSO) |
+| Cost of flagging a clean source, by contrast pair (val) | `eval_designation.py` | `designation_val.json` |
+
+The finalisation chain (`scripts/run_finalize_seed0.sh`, commit 8b4b46f) runs the val fits
+first, then the test evaluations with the val-fitted thresholds.
+
+## 5. Seeds 1-2 and Restormer configs (12-04)
+
+`scripts/run_seeds12.sh`: Task 2b blind and oracle networks, uncertainty head and headline
+evaluations (gating val/test) for seeds 1 and 2. Restormer Task 2b blind/oracle configs
+(`configs/restormer_task2b_*`).
+
+## 6. Anchor-conditioned networks (12-04)
+
+- 2D anchor fine-tune (`finetune_anchor.py`): the oracle network fine-tuned with a one-hot
+  anchor code in place of reliability maps (`nafnet32_anchorft_seed0`, "aft"), and the
+  identical fine-tune without the code (`nafnet32_anchorft_ctrl_seed0`). Paired evaluation:
+  `eval_anchor.py` -> `anchor_<split>_ft.json` (`scripts/run_anchor_ft.sh`).
+- 2.5D context (`train_ctx.py`, `context.py`, `eval_ctx.py`; commit 90293af): 7 slices per
+  source, centre channels identical to the 2D inputs (`scripts/check_ctx.py` checks this).
+  Runs `nafnet32_ctx3_anchor_seed0` (a25), `nafnet32_ctx3_blind_seed0` (b25),
+  `nafnet32_ctx0_anchor_seed0` (a2d, 2D anchor from scratch).
+- MI slice re-selection baseline in `eval_ctx.py` (commit e58f66c): given the anchor, pick
+  the other source's slice within +-3 by NMI (32-bin joint histogram) and feed the pair to
+  the 2D blind network; gated MI = the same on a LOSO alarm.
+- Summary tables: `scripts/diag_ctx.py` -> `results/v2/diag_ctx_{val,test}.txt`.
+
+## 7. Through-plane offset census and data v2 (12-04 22:00 to 12-05)
+
+- `scripts/t1_offset_census.py`: per subject, the through-plane offset between contrasts as
+  the vertex of a parabola through the NMI at the best integer shift and its neighbours.
+  The first census used an interpolated fractional search that is biased towards +-0.5
+  slice (`scripts/diag/zshift_bias.py`); the unbiased re-measurement of v1 is
+  `results/data_qc/t1_offset_census_v1_unbiased.txt`.
+- Finding: header-aligned PD/T2 sat a median 0.32-0.39 slice off T1 at Guys and HH, and the
+  subjects whose separate affine registrations had been kept were off by more than a slice
+  in 48-100% of cases.
+- `prep_slices_v2.py` (data v2): one rigid Euler3D PD->T1 transform (Mattes MI,
+  multi-resolution, T1 mask) applied to both PD and T2; guard |residual| <= 0.3 slice.
+  Rigid chosen for all 577 subjects; residual T1->PD median -0.01 slice (SD 0.07)
+  (`results/data_qc/t1_offset_census_v2.txt`).
+- v1 validation results archived in `results/v1_archive/` before the retrain.
+
+## 8. Data v2 retrain of everything in the paper (12-05 to 12-07)
+
+`scripts/run_v2.sh` with one lane per chain, the v1 recipes, seeds and val-only fitting
+unchanged, on three RunPod GPU pods (pods 1-3; the Restormer Task 1 run on an RTX PRO
+6000):
+
+| Lane | Contents | Archive |
+| --- | --- | --- |
+| `s0` | Task 2b blind/oracle/inferred seed 0; gating val (tau); anchor fine-tune + control; regres and uncertainty fine-tunes; all seed-0 val then test evaluations | `pod2_v2.tar` |
+| `ctx` | a25, b25, a2d; `eval_ctx` val/test | `pod2_v2.tar` |
+| `seeds` | seeds 1-2 (`run_seeds12.sh`) | `pod1_v2.tar` |
+| `task1` | U-Net and NAFNet-32 Task 1, seeds 0-2; clean scores (head, head_fov) | `pod1_v2.tar` |
+| `restormer_t1` | Restormer Task 1 seed 0 | `pod2_v2.tar` |
+| `restormer2b` | Restormer Task 2b blind + oracle seed 0; gating val/test | `pod3_v2.tar` |
+
+Each pod's `runs/` was packed by `scripts/archive_runs.py` (best.pt without optimizer
+state, logs, eval JSONs, MANIFEST). Result text committed to `results/v2/` in commits
+ecf5627, 4de14d2, e0b141b, 26551f3, 37c4a68, 8294033.
+
+## 9. Hybrid: MI re-selection fed to a25 (12-07 to 12-08)
+
+- `eval_ctx.py --runs nafnet32_ctx3_anchor_seed0:a25 --hybrid a25 --tag _hyb` (commit
+  6e5b199): the other source's 7-slice window re-centred on the MI pick, passed with the
+  anchor's window and code to a25, no retraining; also the LOSO-gated hybrid and gated MI.
+  The dataset window was widened to +-6; `scripts/check_hybrid.py` verified that the central
+  7 slices and every earlier number reproduce bit for bit.
+- Variant chosen on val by a rule fixed in advance (gated hybrid wins 10/15 conditions).
+- GPU pod `ccmri-hybrid` (RTX PRO 4500 SE, $0.73/h): val 5.45 h, test 10.9 h; about $17.8
+  in all. Summaries `results/v2/hybrid_{val,test}.txt` (d24c7e5, f86e1da); per-item JSON/NPZ
+  in `hyb_v2.tar`.
+
+## 10. Confidence gate (12-08)
+
+- `scripts/mi_margin.py --split {val,test}`: per-item NMI of every candidate slice, both
+  anchors (CPU only), rebuilding exactly the items of the hybrid run.
+- `scripts/fit_reselect_gate.py`: gate G(lambda, delta) re-selects iff LOSO > lambda and the
+  MI margin NMI(pick) - NMI(centre) >= delta; grid 51 x 50; chosen on val by the highest
+  equal-weight mean PSNR over 15 conditions: lambda = 0.2219, delta = 0.00425. Checks: MI
+  pick agreement >= 0.9999 with the GPU run; recomputed a25 / hybrid / LOSO-gated hybrid
+  means equal the run's JSON exactly.
+- 16 vCPU CPU pod ($0.64/h), about 50 min, about $0.55. Results
+  `results/v2/hybrid_gate2.{txt,json}` (c864b40); per-item MI scores in `gate2_v2.tar`.
+
+## 11. Second seed for the correction (12-08 to 12-09)
+
+`scripts/run_seed1_hyb.sh`: a25 retrained with seed 1 (`configs/nafnet32_ctx3_anchor_seed1.yaml`,
+5.3 h), hybrid val (4.75 h) and test (9.5 h) with the seed-1 blind and oracle networks and
+the seed-1 LOSO threshold, MI margins reused from seed 0 (same items), gate refitted on val
+(lambda = 0.2265, delta = 0.00425) and seed 0's thresholds applied as a check
+(`--fixed`). `scripts/finalize_seed1.sh` archived and verified. GPU pod `ccmri-seed1` (RTX PRO
+4500, $0.73/h), about $15. Result `results/v2/hybrid_gate2_seed1.txt` (ecf4e6f); run
+directory, JSON/NPZ and logs in `seed1hyb_v2.tar`.
+
+## 12. Paper (12-08 to 12-10)
+
+- First draft in the official TMI template (`paper/`, ceca677); revised after an internal
+  review (02492a7); seed 1 added (ecf4e6f).
+- Qualitative figures (e9ff5c7, f41326c): `scripts/dump_examples.py` re-ran the seed-0
+  blind, oracle and a25 networks on CPU for one test item chosen by a rule fixed before any
+  image was viewed (IXI055, sagittal slice 58/90, PD target, T1 affected); stored PSNRs are
+  used, CPU recomputation differs by <= 0.019 dB. 16 vCPU CPU pod, about 20 min, about
+  $0.2; outputs in `examples_v2.tar.xz`, metadata in `results/v2/examples/examples.json`.
+- Figure drawing code: `paper/figures/src/` (copied from the compute notebook).
+- Fit to the TMI 10-page limit (34e915c); official `IEEEtran.bst` v1.14 (a561fe3); new title
+  (67fab94); text-overlap check against 22 cited full texts, 0 runs of >= 8 words
+  (`scripts/simcheck.py`, `results/simcheck/`, f9ac36c); Acknowledgment disclosing AI use
+  (47bd6b1). The same `main.tex` is on Overleaf.
+- `scripts/check_paper_numbers.py` checks 545 numbers of `main.tex` against `results/`
+  (report: `results/paper_number_check.txt`); see `PAPER_DATA.md` for the open items.
+
+## Archives on the RunPod network volume
+
+Volume `ccmri-v2-archive` (ID `ixarjvnfvk`, EU-RO-1, 30 GB), directory `/ccmri_v2/`, with
+`README.txt` and `SHA256SUMS` (full hashes). Readable without a pod through the S3 endpoint
+`https://s3api-eu-ro-1.runpod.io`, bucket `ixarjvnfvk` (needs an S3 key). RunPod does not
+recommend the volume for long-term storage: keep a second copy.
+
+| File | Size | Contents | sha256 (first 16) |
+| --- | --- | --- | --- |
+| `slices_v2.tar` | 10.7 GB | data v2 slice stacks | a6b769ce07f85e35 |
+| `pod1_v2.tar` | 2.3 GB | seeds 1-2 Task 2b, Task 1 U-Net/NAFNet | faf78eb1973216c5 |
+| `pod2_v2.tar` | 1.7 GB | seed 0 Task 2b and probes, 2.5D, Restormer Task 1 | 143642ab814b3e86 |
+| `pod3_v2.tar` | 242 MB | Restormer Task 2b | c735fa4bd4c47126 |
+| `hyb_v2.tar` | 32 MB | hybrid val/test JSON, per-item NPZ, logs, code | c23df35157b3b3db |
+| `gate2_v2.tar` | 31 MB | per-item MI scores, gate fit, logs, scripts | cf469cb26489c673 |
+| `seed1hyb_v2.tar` | 860 MB | a25 seed 1 run, seed-1 hybrid val/test, gate fit, logs | b4fa1fdc4a74c17c |
+| `examples_v2.tar.xz` | 0.8 MB | example-figure arrays, script, log | d32276d2bc0a1ca5 |

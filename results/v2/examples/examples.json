@@ -1,0 +1,167 @@
+{
+ "subject": "IXI055",
+ "slice": 58,
+ "n_slices": 90,
+ "target": "pd",
+ "affected": "t1",
+ "anchor": "t2",
+ "crop": [
+  35,
+  219,
+  23,
+  233
+ ],
+ "windows": {
+  "t1": [
+   -1.0205078125,
+   2.326171875
+  ],
+  "t2": [
+   -0.58251953125,
+   4.161445140838623
+  ],
+  "pd": [
+   -0.8424096703529358,
+   1.9758349657058716
+  ]
+ },
+ "err_scale": "uint8 = |err| * 127.5, cap 2.0",
+ "lam": 0.22185763120651247,
+ "delta": 0.0042504072189331055,
+ "Wmi": 3,
+ "rule": " before looking at any image:\n  shown conditions  misalign2, rician/sev, motion/sev\n  candidates        valid test items whose slice is in the central third of\n                    its subject's slices\n  gain              confidence-gated hybrid (good anchor) minus 2D blind,\n                    per item and condition, from the stored per-item PSNRs\n  score             max over the shown conditions of |percentile rank of the\n                    gain within the condition - 0.5|\n  item              the candidate with the smallest score (first on ties)\nThe same item (subject, slice, target, affected source k) is shown in every\ncondition. Display uses the good anchor (anchor code naming the unaffected\nsource). Confidence gate G(lam, delta): use the hybrid (MI re-selection fed\nto a25) iff loso > lam and the MI margin d_good >= delta, else a25; the gate\ndecision is the stored one (LOSO from the reported GPU run).\n\n",
+ "conditions": {
+  "misalign2": {
+   "shift": -2.0,
+   "mi_pick": 2,
+   "mi_pick_stored": 2,
+   "d_good": 0.03393363952636719,
+   "loso_stored": 0.24556395411491394,
+   "loso_cpu": 0.24586282670497894,
+   "gate_reselects": true,
+   "gain_rank": 0.4774303326056248,
+   "psnr_cpu": {
+    "blind": 34.454261779785156,
+    "dropk": 36.40586471557617,
+    "dropo": 24.314565658569336,
+    "or_true": 36.81935119628906,
+    "a25_good": 37.05718231201172,
+    "a25h_good": 38.03824234008789,
+    "conf": 38.03824234008789
+   },
+   "psnr_stored": {
+    "blind": 34.45198059082031,
+    "or_true": 36.82072830200195,
+    "a25_good": 37.07569122314453,
+    "a25h_good": 38.04815673828125,
+    "conf": 38.04815673828125
+   },
+   "psnr_diff": {
+    "blind": 0.00228118896484375,
+    "or_true": -0.001377105712890625,
+    "a25_good": -0.0185089111328125,
+    "a25h_good": -0.009914398193359375,
+    "conf": -0.009914398193359375
+   },
+   "nmi_good": [
+    1.0271073579788208,
+    1.0296909809112549,
+    1.0349355936050415,
+    1.044654130935669,
+    1.0624276399612427,
+    1.0785877704620361,
+    1.0618904829025269
+   ]
+  },
+  "rician/sev": {
+   "shift": 0.0,
+   "mi_pick": 0,
+   "mi_pick_stored": 0,
+   "d_good": 0.0,
+   "loso_stored": 0.2884114384651184,
+   "loso_cpu": 0.2889679968357086,
+   "gate_reselects": false,
+   "gain_rank": 0.4780724284063182,
+   "psnr_cpu": {
+    "blind": 37.523048400878906,
+    "dropk": 36.40586471557617,
+    "dropo": 26.60192108154297,
+    "or_true": 37.46417999267578,
+    "a25_good": 37.74625778198242,
+    "a25h_good": 37.74625778198242,
+    "conf": 37.74625778198242
+   },
+   "psnr_stored": {
+    "blind": 37.522701263427734,
+    "or_true": 37.479122161865234,
+    "a25_good": 37.750118255615234,
+    "a25h_good": 37.750118255615234,
+    "conf": 37.750118255615234
+   },
+   "psnr_diff": {
+    "blind": 0.000347137451171875,
+    "or_true": -0.014942169189453125,
+    "a25_good": -0.0038604736328125,
+    "a25h_good": -0.0038604736328125,
+    "conf": -0.0038604736328125
+   },
+   "nmi_good": [
+    1.0185221433639526,
+    1.0241433382034302,
+    1.0341354608535767,
+    1.0407308340072632,
+    1.033655047416687,
+    1.026238203048706,
+    1.0211116075515747
+   ]
+  },
+  "motion/sev": {
+   "shift": 0.0,
+   "mi_pick": 0,
+   "mi_pick_stored": 0,
+   "d_good": 0.0,
+   "loso_stored": 0.21608425676822662,
+   "loso_cpu": 0.21619096398353577,
+   "gate_reselects": false,
+   "gain_rank": 0.49431745216386286,
+   "psnr_cpu": {
+    "blind": 37.11403274536133,
+    "dropk": 36.40586471557617,
+    "dropo": 26.330595016479492,
+    "or_true": 37.22099685668945,
+    "a25_good": 37.53850173950195,
+    "a25h_good": 37.53850173950195,
+    "conf": 37.53850173950195
+   },
+   "psnr_stored": {
+    "blind": 37.11063766479492,
+    "or_true": 37.224849700927734,
+    "a25_good": 37.54341125488281,
+    "a25h_good": 37.54341125488281,
+    "conf": 37.54341125488281
+   },
+   "psnr_diff": {
+    "blind": 0.00339508056640625,
+    "or_true": -0.00385284423828125,
+    "a25_good": -0.004909515380859375,
+    "a25h_good": -0.004909515380859375,
+    "conf": -0.004909515380859375
+   },
+   "nmi_good": [
+    1.0282350778579712,
+    1.0371812582015991,
+    1.0531052350997925,
+    1.0597691535949707,
+    1.0466814041137695,
+    1.0403308868408203,
+    1.031203031539917
+   ]
+  }
+ },
+ "checks": {
+  "misalign2: pick agree": 1.0,
+  "rician/sev: pick agree": 1.0,
+  "motion/sev: pick agree": 1.0,
+  "max |psnr cpu - stored|": 0.0185089111328125
+ }
+}

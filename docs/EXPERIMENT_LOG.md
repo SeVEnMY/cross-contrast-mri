@@ -172,9 +172,28 @@ directory, JSON/NPZ and logs in `seed1hyb_v2.tar`.
   (67fab94); text-overlap check against 22 cited full texts, 0 runs of >= 8 words
   (`scripts/simcheck.py`, `results/simcheck/`, f9ac36c); Acknowledgment disclosing AI use
   (47bd6b1). The same `main.tex` is on Overleaf.
-- `scripts/check_paper_numbers.py` checks 546 numbers of `main.tex` against `results/`
+- `scripts/check_paper_numbers.py` checks the numbers of `main.tex` against `results/`
   (report: `results/paper_number_check.txt`). It found four small errors, fixed the same
-  day in the repo and on Overleaf (`PAPER_DATA.md`, items 1-4); all 546 now agree.
+  day in the repo and on Overleaf (`PAPER_DATA.md`, items 1-4).
+
+## 13. Corruption RMSE on data v2; raw run files (12-10)
+
+- CPU pod `ccmri-rmse` (2 vCPU, 8 GB, $0.08/h, EU-RO-1, volume attached), about 25 min,
+  about $0.04; terminated after the outputs were copied and their hashes checked.
+- `scripts/calibrate_corruptions.py` on the v2 validation slices: all 58 subjects (870
+  slices, 3 draws; `results/v2/corruption_rmse_val58.txt`) and the 6 subjects of the
+  calibration protocol (`corruption_rmse_val6.txt`). Mild/severe RMSE is 0.33-0.34 for all
+  four families with the configured motion warp; the warp refitted on v2 differs from the
+  configured one by at most 0.005, so it is kept. Table I now has the 58-subject values.
+  The `corruptions.py` inside `hyb_v2.tar`'s code bundle has the same code as the repo's
+  (AST equal; only comments differ).
+- Evaluation JSONs and the two a25 `train.log` files were copied from `pod1_v2.tar`,
+  `pod2_v2.tar`, `pod3_v2.tar` and `seed1hyb_v2.tar` into `results/v2/raw/` (1.5 MB; every
+  file matches its archive manifest). The check script now covers the numbers that had a
+  source only on the volume, and uses the full-precision values to break rounding ties of
+  the three-decimal text tables. That found 22 numbers rounded the wrong way at the second
+  decimal and one overstatement about the inferred network (`PAPER_DATA.md`, items 5-7);
+  all fixed in the repo and on Overleaf (still 10 pages). 611 numbers, 0 mismatches.
 
 ## Archives on the RunPod network volume
 

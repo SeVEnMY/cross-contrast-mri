@@ -71,6 +71,20 @@ design rationale; this file is the disclosure checklist.
    protocol. We re-run SynDiff on our splits; any table quoting literature
    numbers must carry this caveat.
 
+9a. **Motion simulation is an in-plane approximation.** Task 2 motion is
+    simulated per 2D slice (k-space lines assembled from rigidly moved
+    copies of the slice: in-plane rotation + translation). Through-plane
+    motion and 3D rotation are not modelled, and the simulation is our own
+    implementation of the TorchIO `RandomMotion` idea, not a call to
+    TorchIO. Ghosting / bias field / Rician follow the TorchIO / MONAI
+    models but are likewise re-implemented (`corruptions.py`). Item 8's
+    wording ("TorchIO `RandomMotion`") must be adjusted accordingly.
+9b. **Corrupted inputs are not re-normalized.** A corrupted source keeps
+    the z-score parameters of its clean volume; a real corrupted scan
+    would be normalized from its own statistics.
+9c. **Task 2 models receive the target contrast as an input code**; Task 1
+    baselines do not (see TRAINING.md, Task 2).
+
 ## C. Limitations (state in Discussion)
 
 10. **Healthy volunteers only.** IXI contains no pathology; claims are
@@ -82,9 +96,9 @@ design rationale; this file is the disclosure checklist.
 12. **Simulated, not real, corruption.** All degradations are simulated.
     Generalization to real motion/noise/bias corruption is plausible but
     unverified; a real-artifact validation set is future work.
-13. **2D slices.** The models operate on axial 2D slices (middle 60% of each
-    volume); through-plane context is not modeled (a 2.5D variant is a
-    possible extension).
+13. **2D slices.** The models operate on sagittal 2D slices (the first array
+    axis of the T1 volume; middle 60% of each volume). Through-plane context
+    is modeled only by the 2.5D networks (7 slices per source).
 14. **Single dataset.** All results are on IXI (three London sites, three
     scanners). The held-out-site split probes scanner/site shift within this
     dataset only; cross-dataset generalization (e.g. BraTS) is future work.

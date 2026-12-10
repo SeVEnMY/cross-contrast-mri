@@ -1,0 +1,14 @@
+Restormer, Task 1 (clean cross-contrast synthesis), data v2, seed 0
+best.pt = epoch 17 (best val psnr_avg 32.4546 during training; 20 epochs, 45,100 steps, 1.237 s/step, 1650 min on RTX PRO 6000)
+Rescored with eval_task2.py --mode task1 (log: runs/v2_restormer_t1.log on pod 2; JSONs in runs/restormer_task1_seed0/ inside pod2_v2.tar)
+
+split  subjects  mask      PSNR_avg  SSIM_avg  PSNR_T1  PSNR_T2  PSNR_PD
+val    58        head      32.455    0.8426    25.61    34.57    37.18
+val    58        head_fov  33.325    0.8760    28.22    34.57    37.19
+test   116       head      32.473    0.8415    25.66    34.55    37.21
+test   116       head_fov  33.360    0.8761    28.32    34.55    37.21
+
+Comparison, test (from results/v2/task1_v2_summary.txt; U-Net and NAFNet-32 are mean ± sd over seeds 0-2, Restormer is seed 0 only):
+mask      U-Net             NAFNet-32         Restormer (s0)
+head_fov  32.925 ± 0.001    32.649 ± 0.017    33.360
+head      32.121            31.830            32.473

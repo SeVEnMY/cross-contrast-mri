@@ -1,0 +1,78 @@
+===== gating_val_restormer (data v2, Restormer backbone, seed 0; tau and guess rule fit on val) =====
+gating eval: 58 val subjects (tau and guess rule fit on first 29), store 10s
+  clean         n 15597 blind 33.125 oracle 33.202  [2028s]
+  misalign1     n 15597 blind 29.510 oracle 31.041  [4044s]
+  misalign2     n 15597 blind 27.060 oracle 30.445  [6060s]
+  misalign3     n 15597 blind 25.684 oracle 30.201  [8076s]
+  rician/sev    n 15597 blind 31.947 oracle 32.029  [10093s]
+  motion/sev    n 15597 blind 30.734 oracle 31.227  [12110s]
+  bias/sev      n 15597 blind 32.223 oracle 32.545  [14127s]
+  ghosting/sev  n 15597 blind 32.200 oracle 32.233  [16143s]
+
+tau = 0.2464 (95th pct of clean LOSO, first half); guess rule: less influential source is corrupted (fit accuracy 0.408)
+
+PSNR, second half of subjects
+  policy                     clean   misalign1   misalign2   misalign3  rician/sev  motion/sev    bias/sev ghosting/se
+  blind                     32.853      29.400      27.022      25.666      31.707      30.528      31.972      31.944
+  oracle_true               32.919      30.800      30.203      29.954      31.773      30.966      32.275      31.967
+  always_anchor             32.716      30.688      30.203      29.808      31.770      30.948      32.317      32.049
+  always_anchor_wrong       32.718      26.777      22.993      21.473      29.259      28.657      30.948      31.221
+  gate_anchor_known         32.843      30.191      30.053      29.806      31.764      30.739      32.041      31.991
+  gate_drop_known           32.495      29.364      29.003      29.058      30.714      29.987      31.364      31.403
+  gate_anchor_guess         32.858      29.395      27.293      26.355      31.573      30.492      31.896      31.918
+  gate_drop_guess           32.720      29.017      26.958      26.182      30.874      30.061      31.677      31.594
+  gate_anchor_random        32.843      29.051      26.636      25.640      31.055      30.089      31.895      31.821
+  flag_rate                  0.070       0.493       0.943       0.999       0.659       0.511       0.169       0.213
+  guess_acc                    nan       0.504       0.498       0.501       0.779       0.671       0.536       0.677
+  guess_acc_flagged            nan       0.511       0.500       0.502       0.914       0.774       0.552       0.710
+
+share of the oracle gain recovered (misalignment only)
+  always_anchor              0.920       1.000       0.966
+  always_anchor_wrong       -1.873      -1.266      -0.978
+  gate_anchor_known          0.565       0.953       0.965
+  gate_drop_known           -0.025       0.623       0.791
+  gate_anchor_guess         -0.004       0.085       0.161
+  gate_drop_guess           -0.274      -0.020       0.120
+  gate_anchor_random        -0.249      -0.121      -0.006
+
+-> /workspace/task2/runs/gating_val_restormer.json  [16144s]
+
+===== gating_test_restormer (data v2, Restormer backbone, seed 0; tau and guess rule fit on val) =====
+gating eval: 116 val subjects (tau and guess rule fit on first 58), store 33s
+  clean         n 31149 blind 33.180 oracle 33.271  [4060s]
+  misalign1     n 31149 blind 29.585 oracle 31.138  [8086s]
+  misalign2     n 31149 blind 27.126 oracle 30.553  [12112s]
+  misalign3     n 31149 blind 25.752 oracle 30.306  [16138s]
+  rician/sev    n 31149 blind 32.012 oracle 32.106  [20166s]
+  motion/sev    n 31149 blind 30.811 oracle 31.317  [24192s]
+  bias/sev      n 31149 blind 32.282 oracle 32.606  [28217s]
+  ghosting/sev  n 31149 blind 32.261 oracle 32.306  [32244s]
+
+tau = 0.2464 (from runs/gating_val_restormer.json); guess rule: less influential source is corrupted (fit accuracy nan)
+
+PSNR, all subjects
+  policy                     clean   misalign1   misalign2   misalign3  rician/sev  motion/sev    bias/sev ghosting/se
+  blind                     33.180      29.585      27.126      25.752      32.012      30.811      32.282      32.261
+  oracle_true               33.271      31.138      30.553      30.306      32.106      31.317      32.606      32.306
+  always_anchor             33.061      31.038      30.553      30.143      32.101      31.293      32.649      32.390
+  always_anchor_wrong       33.062      26.839      22.982      21.447      29.400      28.866      31.233      31.573
+  gate_anchor_known         33.166      30.465      30.398      30.138      32.084      31.048      32.360      32.304
+  gate_drop_known           32.784      29.664      29.421      29.498      30.979      30.313      31.674      31.705
+  gate_anchor_guess         33.180      29.577      27.480      26.540      31.854      30.787      32.191      32.232
+  gate_drop_guess           33.025      29.207      27.157      26.380      31.130      30.369      31.962      31.905
+  gate_anchor_random        33.166      29.222      26.813      25.796      31.300      30.389      32.204      32.162
+  flag_rate                  0.073       0.493       0.939       0.998       0.654       0.478       0.159       0.199
+  guess_acc                    nan       0.505       0.505       0.508       0.794       0.676       0.536       0.676
+  guess_acc_flagged            nan       0.508       0.505       0.507       0.903       0.760       0.523       0.678
+
+share of the oracle gain recovered (misalignment only)
+  always_anchor              0.935       1.000       0.964
+  always_anchor_wrong       -1.769      -1.209      -0.945
+  gate_anchor_known          0.566       0.955       0.963
+  gate_drop_known            0.050       0.670       0.822
+  gate_anchor_guess         -0.006       0.103       0.173
+  gate_drop_guess           -0.244       0.009       0.138
+  gate_anchor_random        -0.234      -0.091       0.010
+
+-> /workspace/task2/runs/gating_test_restormer.json  [32244s]
+

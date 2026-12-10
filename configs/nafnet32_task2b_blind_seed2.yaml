@@ -1,0 +1,34 @@
+# Task 2b: as Task 2 plus through-plane misalignment (5 corruption families), blind reliability, seed 2.
+# Recipe shared with Task 1 (TRAINING.md) plus the Task 2 section there.
+run_name: nafnet32_task2b_blind_seed2
+model: nafnet32
+seed: 2
+task2:
+  mode: blind          # blind | oracle | inferred
+  p_clean: 0.2           # both sources clean
+  p_drop: 0.15           # one source dropped (zero-filled, reliability 0)
+  min_severity: 0.05     # else: one source corrupted, severity ~ U[min, 1]
+  detach_reliability: true    # head is a pure estimator (identifiability probe)
+  artifacts: [motion, ghosting, bias, rician, misalign]
+data:
+  slices_dir: data/slices
+  splits_dir: splits
+train:
+  epochs: 20
+  batch_size: 16
+  lr: 0.0002
+  min_lr: 0.000001
+  warmup_steps: 500
+  weight_decay: 0.0001
+  betas: [0.9, 0.999]
+  grad_clip: 1.0
+  amp: true             # bf16 autocast
+  num_workers: 4
+val:
+  batch_size: 32
+  mask: head_fov        # metric mask: target foreground within the FOV common to all contrasts
+  lpips_subjects: 12    # LPIPS ('mixed' condition) on a fixed 12-subject val subset
+loss:
+  ssim_weight: 1.0      # loss = L1 + 1.0 * (1 - SSIM), full image, z-score space
+  reliability_weight: 1.0
+  reliability_loss: bce      # on logits; l1 collapsed in the first seed-0 run

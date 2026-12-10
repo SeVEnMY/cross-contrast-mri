@@ -1,0 +1,49 @@
+paper words: 6648; run length >= 5
+covered by any source: 16 words (0.24%)
+
+== arxiv-1703.04977.pdf: 7005 words, 0 shared runs, 0 paper words (0.00%)
+
+== arxiv-1802.01221.pdf: 8272 words, 0 shared runs, 0 paper words (0.00%)
+
+== arxiv-1807.00263.pdf: 6762 words, 0 shared runs, 0 paper words (0.00%)
+
+== arxiv-1807.07356.pdf: 10618 words, 1 shared runs, 5 paper words (0.08%)
+  [  5] the network was trained with
+
+== arxiv-1904.12200.pdf: 16222 words, 1 shared runs, 6 paper words (0.09%)
+  [  6] the input which is the case
+
+== arxiv-1906.02530.pdf: 11505 words, 0 shared runs, 0 paper words (0.00%)
+
+== arxiv-2002.05000.pdf: 8765 words, 0 shared runs, 0 paper words (0.00%)
+
+== arxiv-2102.02051.pdf: 9312 words, 0 shared runs, 0 paper words (0.00%)
+
+== arxiv-2106.15542.pdf: 4787 words, 0 shared runs, 0 paper words (0.00%)
+
+== arxiv-2106.16031.pdf: 15758 words, 0 shared runs, 0 paper words (0.00%)
+
+== arxiv-2110.06465.pdf: 7572 words, 0 shared runs, 0 paper words (0.00%)
+
+== arxiv-2204.13738.pdf: 13119 words, 0 shared runs, 0 paper words (0.00%)
+
+== arxiv-2207.08208.pdf: 14667 words, 0 shared runs, 0 paper words (0.00%)
+
+== arxiv-2211.02701.pdf: 9313 words, 0 shared runs, 0 paper words (0.00%)
+
+== arxiv-2302.03679.pdf: 22855 words, 0 shared runs, 0 paper words (0.00%)
+
+== arxiv-2306.02050.pdf: 10865 words, 0 shared runs, 0 paper words (0.00%)
+
+== arxiv-2402.16897.pdf: 6864 words, 0 shared runs, 0 paper words (0.00%)
+
+== arxiv-2506.22736.pdf: 10997 words, 1 shared runs, 5 paper words (0.08%)
+  [  5] degraded and misaligned medical images
+
+== arxiv-2603.09316.pdf: 4364 words, 0 shared runs, 0 paper words (0.00%)
+
+== arxiv-2606.00146.pdf: 7870 words, 0 shared runs, 0 paper words (0.00%)
+
+== 4d11a218-Multi-Modality_MR_Image_Synthesis_via_Confidence-Guided_Aggregation_and_Cross-Modality_Refinement_1.pdf: 7147 words, 0 shared runs, 0 paper words (0.00%)
+
+== 66903e9e-PURD_A_Prior-Guided_and_Uncertainty-Aware_Residual_Diffusion_Model_for_Multi-Modal_MRI_Synthesis.pdf: 13140 words, 0 shared runs, 0 paper words (0.00%)

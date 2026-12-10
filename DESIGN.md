@@ -60,7 +60,8 @@ so early:
   to T1 per subject (SimpleITK, multi-resolution); brain mask via
   percentile-threshold + morphology on T1 (used for normalization stats, QC
   and metrics masking); intensity normalization per volume (z-score inside
-  the mask); extract axial 2D slices (middle ~60% of slices), 256×256.
+  the mask); extract 2D slices along the first array axis (sagittal, not axial as first
+  written; middle ~60% of slices), 256×256.
 - **Preprocessing as-run corrections (2026-11-30, from the local pipeline
   run — these supersede the original scaffold):** (i) a do-no-harm guard
   keeps, per contrast, whichever resample (registered vs header-aligned) has

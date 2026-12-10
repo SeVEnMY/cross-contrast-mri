@@ -1,0 +1,191 @@
+===== gating_test_s0 (data v2, seed 0, test; thresholds/calibration fit on val) =====
+gating eval: 116 val subjects (tau and guess rule fit on first 58), store 14s
+  clean         n 31149 blind 32.434 oracle 32.503  [1378s]
+  misalign1     n 31149 blind 29.178 oracle 30.468  [2739s]
+  misalign2     n 31149 blind 26.865 oracle 29.796  [4100s]
+  misalign3     n 31149 blind 25.562 oracle 29.502  [5461s]
+  rician/sev    n 31149 blind 31.315 oracle 31.355  [6791s]
+  motion/sev    n 31149 blind 30.284 oracle 30.680  [8153s]
+  bias/sev      n 31149 blind 31.710 oracle 31.948  [9514s]
+  ghosting/sev  n 31149 blind 31.600 oracle 31.585  [10875s]
+
+tau = 0.2560 (from runs/gating_val.json); guess rule: less influential source is corrupted (fit accuracy nan)
+
+PSNR, all subjects
+  policy                     clean   misalign1   misalign2   misalign3  rician/sev  motion/sev    bias/sev ghosting/se
+  blind                     32.434      29.178      26.865      25.562      31.315      30.284      31.710      31.600
+  oracle_true               32.503      30.468      29.796      29.502      31.355      30.680      31.948      31.585
+  always_anchor             32.314      30.342      29.796      29.343      31.340      30.593      32.012      31.680
+  always_anchor_wrong       32.315      26.572      23.081      21.583      29.371      29.401      30.675      31.091
+  gate_anchor_known         32.420      29.867      29.612      29.325      31.328      30.393      31.779      31.633
+  gate_drop_known           32.016      29.124      28.775      28.838      29.357      29.805      31.073      31.012
+  gate_anchor_guess         32.434      29.152      27.106      26.152      31.203      30.267      31.614      31.569
+  gate_drop_guess           32.255      28.779      26.791      26.008      29.506      29.894      31.364      31.230
+  gate_anchor_random        32.420      28.791      26.509      25.466      30.612      30.182      31.632      31.534
+  flag_rate                  0.082       0.468       0.913       0.993       0.688       0.322       0.166       0.181
+  guess_acc                    nan       0.504       0.505       0.507       0.953       0.664       0.545       0.675
+  guess_acc_flagged            nan       0.511       0.506       0.508       0.936       0.676       0.527       0.585
+
+share of the oracle gain recovered (misalignment only)
+  always_anchor              0.902       1.000       0.960
+  always_anchor_wrong       -2.020      -1.291      -1.010
+  gate_anchor_known          0.534       0.937       0.955
+  gate_drop_known           -0.042       0.652       0.831
+  gate_anchor_guess         -0.020       0.082       0.150
+  gate_drop_guess           -0.309      -0.025       0.113
+  gate_anchor_random        -0.300      -0.122      -0.024
+
+-> /workspace/task2/runs/gating_test.json  [10875s]
+
+===== anchor_test (data v2, seed 0, test; thresholds/calibration fit on val) =====
+anchor eval (test, 116 subjects, tau 0.2560 from runs/gating_val.json), store 13s
+  clean         n 31149 blind 32.434 oracle 32.503 always 32.315 gate 32.420 ANCHOR 32.461 ctrl 32.486 | a-b +0.027 [+0.019,+0.033]  [1746s]
+  misalign1     n 31149 blind 29.178 oracle 30.468 always 30.342 gate 29.867 ANCHOR 30.134 ctrl 29.204 | a-b +0.956 [+0.880,+1.030]  [3452s]
+  misalign2     n 31149 blind 26.865 oracle 29.796 always 29.796 gate 29.612 ANCHOR 29.362 ctrl 26.878 | a-b +2.497 [+2.364,+2.631]  [5185s]
+  misalign3     n 31149 blind 25.562 oracle 29.502 always 29.343 gate 29.325 ANCHOR 28.884 ctrl 25.572 | a-b +3.322 [+3.173,+3.473]  [6920s]
+  rician/sev    n 31149 blind 31.315 oracle 31.355 always 30.356 gate 30.612 ANCHOR 31.371 ctrl 31.378 | a-b +0.056 [+0.051,+0.062]  [8657s]
+  motion/sev    n 31149 blind 30.284 oracle 30.680 always 29.997 gate 30.182 ANCHOR 30.426 ctrl 30.386 | a-b +0.142 [+0.127,+0.156]  [10371s]
+  bias/sev      n 31149 blind 31.710 oracle 31.948 always 31.344 gate 31.632 ANCHOR 31.764 ctrl 31.797 | a-b +0.054 [+0.047,+0.061]  [12095s]
+  ghosting/sev  n 31149 blind 31.600 oracle 31.585 always 31.385 gate 31.534 ANCHOR 31.654 ctrl 31.661 | a-b +0.054 [+0.046,+0.060]  [13829s]
+  rician/mod    n 31149 blind 31.739 oracle 31.784 always 31.291 gate 31.563 ANCHOR 31.784 ctrl 31.795 | a-b +0.045 [+0.041,+0.050]  [15558s]
+  motion/mod    n 31149 blind 31.338 oracle 31.446 always 31.212 gate 31.324 ANCHOR 31.390 ctrl 31.402 | a-b +0.052 [+0.045,+0.059]  [17285s]
+  bias/mod      n 31149 blind 32.047 oracle 32.174 always 31.805 gate 32.013 ANCHOR 32.087 ctrl 32.116 | a-b +0.040 [+0.033,+0.047]  [18988s]
+  ghosting/mod  n 31149 blind 32.001 oracle 32.011 always 31.886 gate 31.983 ANCHOR 32.047 ctrl 32.058 | a-b +0.046 [+0.040,+0.051]  [20717s]
+
+PSNR (dB), all items of the split
+  policy                       clean   misalign1   misalign2   misalign3  rician/sev  motion/sev    bias/sev ghosting/se  rician/mod  motion/mod    bias/mod ghosting/mo
+  blind                       32.434      29.178      26.865      25.562      31.315      30.284      31.710      31.600      31.739      31.338      32.047      32.001
+  oracle_true                 32.503      30.468      29.796      29.502      31.355      30.680      31.948      31.585      31.784      31.446      32.174      32.011
+  always_flag                 32.315      30.342      29.796      29.343      30.356      29.997      31.344      31.385      31.291      31.212      31.805      31.886
+  gate_flag                   32.420      29.867      29.612      29.325      30.612      30.182      31.632      31.534      31.563      31.324      32.013      31.983
+  anchor_net                  32.461      30.134      29.362      28.884      31.371      30.426      31.764      31.654      31.784      31.390      32.087      32.047
+  anchor_net_refclean         32.460      30.134      29.362      28.884      31.365      30.556      31.802      31.690      31.780      31.416      32.107      32.060
+  anchor_net_refcorrupt       32.461      27.437      23.378      21.677      31.377      30.295      31.726      31.618      31.789      31.364      32.067      32.035
+  control_ft                  32.486      29.204      26.878      25.572      31.378      30.386      31.797      31.661      31.795      31.402      32.116      32.058
+
+anchor_net minus X: mean [95% subject bootstrap]
+  anchor_net-blind           +0.03[+0.02,+0.03] +0.96[+0.88,+1.03] +2.50[+2.36,+2.63] +3.32[+3.17,+3.47] +0.06[+0.05,+0.06] +0.14[+0.13,+0.16] +0.05[+0.05,+0.06] +0.05[+0.05,+0.06] +0.05[+0.04,+0.05] +0.05[+0.04,+0.06] +0.04[+0.03,+0.05] +0.05[+0.04,+0.05]
+  anchor_net-always_flag     +0.15[+0.13,+0.16] -0.21[-0.23,-0.19] -0.43[-0.45,-0.42] -0.46[-0.47,-0.44] +1.02[+0.98,+1.05] +0.43[+0.40,+0.46] +0.42[+0.40,+0.45] +0.27[+0.25,+0.29] +0.49[+0.47,+0.51] +0.18[+0.16,+0.19] +0.28[+0.26,+0.30] +0.16[+0.15,+0.18]
+  anchor_net-gate_flag       +0.04[+0.03,+0.05] +0.27[+0.22,+0.32] -0.25[-0.28,-0.22] -0.44[-0.46,-0.42] +0.76[+0.72,+0.80] +0.24[+0.22,+0.27] +0.13[+0.12,+0.15] +0.12[+0.11,+0.13] +0.22[+0.20,+0.24] +0.07[+0.06,+0.07] +0.07[+0.07,+0.08] +0.06[+0.06,+0.07]
+  anchor_net-oracle_true     -0.04[-0.06,-0.03] -0.33[-0.35,-0.32] -0.43[-0.45,-0.42] -0.62[-0.64,-0.60] +0.02[+0.00,+0.03] -0.25[-0.28,-0.23] -0.18[-0.20,-0.16] +0.07[+0.05,+0.08] +0.00[-0.01,+0.01] -0.06[-0.07,-0.04] -0.09[-0.10,-0.07] +0.04[+0.02,+0.05]
+  anchor_net-control_ft      -0.02[-0.03,-0.02] +0.93[+0.85,+1.00] +2.48[+2.35,+2.62] +3.31[+3.16,+3.47] -0.01[-0.01,-0.00] +0.04[+0.03,+0.05] -0.03[-0.04,-0.03] -0.01[-0.01,-0.00] -0.01[-0.01,-0.01] -0.01[-0.02,-0.01] -0.03[-0.03,-0.02] -0.01[-0.02,-0.01]
+
+-> /workspace/task2/runs/anchor_test_ft.json  [20717s]
+
+===== unc_test_s0 (data v2, seed 0, test; thresholds/calibration fit on val) =====
+uncertainty eval nafnet32_unc_blind_seed0: 116 test subjects (calibration from runs/nafnet32_unc_blind_seed0/eval_uncertainty_full_val.json), store 14s
+  clean         n 31149 psnr 32.422 err 0.1418 b 0.1281  [858s]
+  drop          n 31149 psnr 28.831 err 0.2005 b 0.1764  [1699s]
+  misalign1     n 31149 psnr 29.135 err 0.1995 b 0.1565  [2540s]
+  misalign2     n 31149 psnr 26.766 err 0.2607 b 0.2245  [3381s]
+  misalign3     n 31149 psnr 25.454 err 0.3049 b 0.2874  [4208s]
+  rician/mod    n 31149 psnr 31.739 err 0.1528 b 0.1372  [5038s]
+  rician/sev    n 31149 psnr 31.295 err 0.1605 b 0.1497  [5879s]
+  motion/mod    n 31149 psnr 31.366 err 0.1567 b 0.1390  [6721s]
+  motion/sev    n 31149 psnr 30.372 err 0.1740 b 0.1608  [7562s]
+  ghosting/sev  n 31149 psnr 31.582 err 0.1553 b 0.1397  [8403s]
+  bias/sev      n 31149 psnr 31.665 err 0.1559 b 0.1319  [9245s]
+  tp/s3         n 31149 psnr 31.179 err 0.1596 b 0.1403  [10086s]
+  tp/s5         n 31149 psnr 30.411 err 0.1729 b 0.1579  [10923s]
+  ip0/s5        n 31149 psnr 30.882 err 0.1642 b 0.1492  [11742s]
+
+global scale: c_clean 1.110 (fit on clean, first half), c_all 1.155
+
+DETECTION (image score, source-derived mask). AUROC = clean vs this condition, unpaired; rho = Spearman(score, image error)
+  condition       psnr | AUROC b   loso    tta |  rho b   loso    tta | paired_b
+  clean          32.42 |    nan    nan    nan |  0.956 -0.326  0.954 | nan
+  drop           28.83 |  0.793  1.000  0.821 |  0.863  0.304  0.857 | 0.997
+  misalign1      29.14 |  0.662  0.866  0.565 |  0.724  0.314  0.718 | 0.993
+  misalign2      26.77 |  0.839  0.975  0.664 |  0.571  0.524  0.552 | 0.999
+  misalign3      25.45 |  0.930  0.993  0.717 |  0.535  0.544  0.499 | 1.000
+  rician/mod     31.74 |  0.538  0.783  0.574 |  0.964 -0.247  0.962 | 0.640
+  rician/sev     31.29 |  0.572  0.928  0.616 |  0.959 -0.006  0.958 | 0.734
+  motion/mod     31.37 |  0.577  0.650  0.538 |  0.953 -0.141  0.942 | 0.843
+  motion/sev     30.37 |  0.665  0.841  0.597 |  0.946  0.245  0.940 | 0.978
+  ghosting/sev   31.58 |  0.556  0.694  0.552 |  0.951 -0.035  0.946 | 0.649
+  bias/sev       31.67 |  0.526  0.664  0.543 |  0.906 -0.179  0.909 | 0.817
+  tp/s3          31.18 |  0.571  0.692  0.550 |  0.952 -0.050  0.937 | 0.705
+  tp/s5          30.41 |  0.642  0.843  0.606 |  0.938  0.128  0.928 | 0.874
+  ip0/s5         30.88 |  0.614  0.845  0.606 |  0.949  0.238  0.953 | 0.767
+  POOLED               |  0.641  0.814  0.594 |  0.906  0.319  0.831   (AUROC: clean vs all non-drop corruptions)
+
+LOCALISATION (evaluation mask): pixel corr with |err|; share of total |err| in the 10% most uncertain pixels (chance 0.10)
+  condition     | corr b   loso    tta |  top b   loso    tta
+  clean         |  0.481  0.265  0.315 |  0.217  0.173  0.185
+  drop          |  0.474  0.082  0.332 |  0.221  0.141  0.194
+  misalign1     |  0.482  0.401  0.298 |  0.215  0.211  0.181
+  misalign2     |  0.479  0.518  0.299 |  0.214  0.243  0.182
+  misalign3     |  0.465  0.566  0.294 |  0.207  0.252  0.179
+  rician/mod    |  0.470  0.242  0.302 |  0.211  0.167  0.180
+  rician/sev    |  0.465  0.223  0.296 |  0.208  0.163  0.178
+  motion/mod    |  0.487  0.275  0.314 |  0.217  0.175  0.184
+  motion/sev    |  0.487  0.288  0.311 |  0.216  0.179  0.184
+  ghosting/sev  |  0.468  0.250  0.305 |  0.211  0.168  0.180
+  bias/sev      |  0.446  0.258  0.295 |  0.203  0.167  0.176
+  tp/s3         |  0.492  0.270  0.314 |  0.219  0.174  0.185
+  tp/s5         |  0.495  0.263  0.319 |  0.219  0.172  0.186
+  ip0/s5        |  0.491  0.246  0.321 |  0.218  0.169  0.186
+
+CALIBRATION (second half of subjects). ratio = c_clean*sum(b) / sum|err| (1 = calibrated); cov90 = coverage of the nominal 90% interval; c_needed = factor that would be calibrated here
+  condition      ratio  cov90 cov90_all c_needed
+  clean          0.553  0.923     0.932    1.122
+  drop           0.538  0.911     0.921    1.213
+  misalign1      0.482  0.876     0.886    1.313
+  misalign2      0.503  0.896     0.905    1.206
+  misalign3      0.480  0.913     0.921    1.123
+  rician/mod     0.535  0.921     0.930    1.133
+  rician/sev     0.547  0.931     0.939    1.088
+  motion/mod     0.529  0.918     0.927    1.143
+  motion/sev     0.559  0.927     0.935    1.098
+  ghosting/sev   0.535  0.919     0.928    1.140
+  bias/sev       0.528  0.889     0.900    1.260
+  tp/s3          0.530  0.914     0.924    1.160
+  tp/s5          0.554  0.922     0.931    1.123
+  ip0/s5         0.541  0.921     0.930    1.129
+
+-> /workspace/task2/runs/nafnet32_unc_blind_seed0/eval_uncertainty_full_test.json  [11755s]
+
+===== calib_all_s0 (data v2, seed 0, test; thresholds/calibration fit on val) =====
+
+VAL: fit on clean, first half of subjects; evaluate second half
+  b    fit: delta 0.0000  c 1.106
+  tta  fit: delta 0.0312  c 1.828
+  loso fit: delta 0.1074  c 0.591
+  condition     |    b cov90   nll  width |  tta cov90   nll  width | loso cov90   nll  width
+  clean         |      0.922 -0.426 0.340 |      0.901 -0.285 0.375 |      0.897 -0.176 0.430
+  drop          |      0.908 -0.042 0.461 |      0.870  0.135 0.498 |      0.939  0.408 1.098
+  misalign1     |      0.875 -0.058 0.413 |      0.825  0.151 0.390 |      0.894  0.069 0.549
+  misalign2     |      0.895  0.199 0.582 |      0.770  0.569 0.418 |      0.899  0.268 0.696
+  misalign3     |      0.913  0.359 0.740 |      0.738  0.836 0.442 |      0.905  0.392 0.808
+  rician/mod    |      0.918 -0.332 0.362 |      0.893 -0.185 0.399 |      0.904 -0.089 0.484
+  rician/sev    |      0.928 -0.277 0.393 |      0.891 -0.122 0.423 |      0.912 -0.022 0.550
+  motion/mod    |      0.917 -0.318 0.368 |      0.880 -0.166 0.382 |      0.895 -0.093 0.463
+  motion/sev    |      0.925 -0.212 0.424 |      0.863 -0.035 0.399 |      0.897  0.009 0.524
+  ghosting/sev  |      0.919 -0.312 0.371 |      0.885 -0.167 0.391 |      0.901 -0.082 0.480
+  bias/sev      |      0.890 -0.273 0.350 |      0.882 -0.153 0.389 |      0.900 -0.069 0.478
+  tp/s3         |      0.911 -0.304 0.370 |      0.879 -0.145 0.387 |      0.895 -0.068 0.478
+  tp/s5         |      0.920 -0.226 0.415 |      0.869 -0.052 0.407 |      0.898  0.023 0.545
+  ip0/s5        |      0.916 -0.269 0.391 |      0.880 -0.111 0.405 |      0.910 -0.013 0.569
+
+TEST: fit on all val clean; evaluate all test subjects
+  b    fit: delta 0.0000  c 1.113
+  tta  fit: delta 0.0312  c 1.871
+  loso fit: delta 0.1094  c 0.596
+  condition     |    b cov90   nll  width |  tta cov90   nll  width | loso cov90   nll  width
+  clean         |      0.923 -0.463 0.329 |      0.909 -0.323 0.375 |      0.904 -0.215 0.427
+  drop          |      0.912 -0.077 0.453 |      0.878  0.092 0.498 |      0.944  0.389 1.116
+  misalign1     |      0.874 -0.080 0.402 |      0.831  0.118 0.390 |      0.902  0.039 0.552
+  misalign2     |      0.896  0.178 0.574 |      0.778  0.527 0.421 |      0.909  0.238 0.707
+  misalign3     |      0.913  0.346 0.734 |      0.744  0.803 0.446 |      0.913  0.370 0.822
+  rician/mod    |      0.921 -0.368 0.352 |      0.901 -0.223 0.399 |      0.913 -0.128 0.487
+  rician/sev    |      0.932 -0.311 0.385 |      0.899 -0.160 0.425 |      0.920 -0.056 0.553
+  motion/mod    |      0.918 -0.353 0.357 |      0.890 -0.204 0.383 |      0.903 -0.130 0.463
+  motion/sev    |      0.927 -0.245 0.413 |      0.872 -0.077 0.401 |      0.905 -0.029 0.527
+  ghosting/sev  |      0.919 -0.347 0.359 |      0.895 -0.207 0.392 |      0.908 -0.117 0.479
+  bias/sev      |      0.889 -0.305 0.339 |      0.892 -0.194 0.388 |      0.907 -0.108 0.474
+  tp/s3         |      0.915 -0.342 0.360 |      0.888 -0.187 0.388 |      0.904 -0.110 0.479
+  tp/s5         |      0.923 -0.261 0.406 |      0.879 -0.094 0.409 |      0.906 -0.014 0.549
+  ip0/s5        |      0.921 -0.307 0.383 |      0.889 -0.153 0.407 |      0.917 -0.048 0.572
+
+-> /workspace/task2/runs/nafnet32_unc_blind_seed0/calib_analysis.json
+

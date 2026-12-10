@@ -1,0 +1,10 @@
+Thu Dec 10 20:57:23 UTC 2026
+90 slices, 3 draws each; values = mean brain RMSE in z-score units (levels: mild 0.33, moderate 0.67, severe 1.0)
+severity                       0.10   0.20   0.33   0.50   0.67   0.85   1.00
+rician                        0.036  0.072  0.119  0.178  0.237  0.301  0.354   mild/severe 0.34 (evenness 1.01)
+bias                          0.021  0.043  0.072  0.108  0.144  0.184  0.218   mild/severe 0.33 (evenness 0.99)
+ghosting                      0.014  0.029  0.048  0.072  0.096  0.122  0.143   mild/severe 0.33 (evenness 1.00)
+motion (configured: geometri  0.032  0.065  0.107  0.164  0.219  0.286  0.328   mild/severe 0.33 (evenness 0.98)
+motion unwarped (u = s)       0.018  0.030  0.068  0.121  0.180  0.258  0.328   mild/severe 0.21 (evenness 0.62)
+refit MOTION_WARP from this sample: (0.000, 0.210, 0.326, 0.430, 0.529, 0.622, 0.706, 0.783, 0.859, 0.930, 1.000)
+Thu Dec 10 20:57:59 UTC 2026

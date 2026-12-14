@@ -197,7 +197,8 @@ directory, JSON/NPZ and logs in `seed1hyb_v2.tar`.
 - 12-13: the last two numbers without an archived source (the v1-vs-v2 PSNR gain and the v1
   numbers in the Discussion) were rewritten from archived files: the a25 epoch logs of v1 and
   v2, and the v1 and v2 `gating_val.json` (`PAPER_DATA.md`, item 8). 620 numbers, 0
-  mismatches, every one with a source in the repo.
+  mismatches. One v1 result remains without an archived source: the told-slab-thickness
+  comparison for registration residual (labelled as v1 in the paper).
 
 ## Archives on the RunPod network volume
 

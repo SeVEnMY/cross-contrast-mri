@@ -620,4 +620,6 @@ ok   text: v1 gating recovers misalign3 (val, %)                paper      73  f
 ok   text: v2 gating recovers misalign3 (val, %)                paper      96  file   95.9388  results/v2/raw/pod2_v2/runs/gating_val.json
 
 620 numbers checked, 0 mismatches.
-Every checked number has a source file in the repo.
+Not checkable from the repo (no source file archived; see docs/PAPER_DATA.md):
+  tab:identharm + text  registration residual, network told the slab thickness: "within 0.05 dB;
+                        first data version" (v1 run, not archived)

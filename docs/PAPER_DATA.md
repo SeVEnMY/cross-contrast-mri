@@ -70,7 +70,10 @@ Fixed on 2026-12-10 (in the repo and on Overleaf; the paper still fits 10 pages)
    never archived, so it is dropped). Same 58 validation subjects in both versions
    (`splits/` unchanged since 6abf064). Still 10 pages.
 
-Every number in the paper now has a source file in the repo.
+Still without a source in the repo: the v1 result that a network told the slab thickness is
+no better on registration residual ("within 0.05 dB; first data version"), in Table IV and in
+the Robustness paragraph. The told-thickness run was v1 only and not archived; the paper
+labels it as v1 and says it was not repeated on v2.
 
 ## Tables
 

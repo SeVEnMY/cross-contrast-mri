@@ -7,12 +7,12 @@ and hashes in [`EXPERIMENT_LOG.md`](EXPERIMENT_LOG.md#archives-on-the-runpod-net
 `runs/` paths are relative to the project root on the pods and are inside those archives.
 
 **Automatic check.** `python scripts/check_paper_numbers.py` reads `main.tex` and the files
-below and compares 611 numbers (all of Tables I-III, V-VII and almost all in-text numbers);
+below and compares 620 numbers (all of Tables I-III, V-VII and almost all in-text numbers);
 the latest report is `results/paper_number_check.txt`. The text tables in `results/v2/`
 print three decimals; where such a value ends in 5, the rounding to two decimals is a tie,
 and the script decides it with the full-precision value from `results/v2/raw/` (evaluation
-JSONs copied from the archives, see its README). After the fixes of 2026-12-10 (items 1-7
-below) all 611 agree. Run it again after every edit of the paper.
+JSONs copied from the archives, see its README). After the fixes of 2026-12-10 and 12-13
+(items 1-8 below) all agree. Run it again after every edit of the paper.
 
 ## Open items before submission
 
@@ -58,8 +58,19 @@ Fixed on 2026-12-10 (in the repo and on Overleaf; the paper still fits 10 pages)
    the blind network (0.01 dB under misalignment)": under severe motion it is 0.10 dB above
    the blind network, as Table III shows.
 
-Still open: the v1 comparison in the Discussion and the +2.1-2.3 dB from data v2 rest on v1
-runs that were not archived (see below).
+8. **The two v1 comparisons rewritten from archived data (2026-12-13).** Both rested on v1
+   runs that were not archived. Data section: "At equal training length, the PSNR of every
+   target rose by about 2.1-2.3 dB" -> a25 trained for the same 20 epochs "gained 2.2-2.6 dB
+   of clean-input validation PSNR on every target" (v1 `results/v1_archive/
+   train_ctx3_anchor_epochs.log` vs v2 `results/v2/raw/pod2_v2/runs/
+   nafnet32_ctx3_anchor_seed0/train.log`, epoch 20: T1 +2.23, T2 +2.63, PD +2.38; on the
+   training mixture +2.13 / +2.37 / +2.14). Discussion: the v1 test numbers (AUROC 0.70 /
+   0.87 / 0.94; gating 26 / 62 / 73%) -> the archived validation numbers, "gating recovered
+   19%, 63% and 73% of the oracle's gain, against 52%, 93% and 96% on v2" (v1 AUROC was
+   never archived, so it is dropped). Same 58 validation subjects in both versions
+   (`splits/` unchanged since 6abf064). Still 10 pages.
+
+Every number in the paper now has a source file in the repo.
 
 ## Tables
 
@@ -103,10 +114,10 @@ Contribution 3 (up to 2.73 dB, at most 0.13 dB): `hybrid_gate2.txt`. Contributio
 item A3 and `splits/`. 10,383 test slices = 31,149 items / 3 targets (`n 31149` in every
 result file). Census numbers (0.32-0.39, 48-100%, 0.58 deg, 0.77 mm, -0.01 slice, SD 0.07):
 `results/data_qc/t1_offset_census_v1_unbiased.txt` and `t1_offset_census_v2.txt` (last
-comment line for rotation and translation). "+2.1-2.3 dB at equal training length": per-epoch
-validation PSNR of the v1 runs (`results/<run>/metrics.jsonl`, `results/v1_archive/*_epochs.log`)
-against the v2 runs (`metrics.jsonl` inside `pod1_v2.tar` / `pod2_v2.tar`); no single summary
-file.
+comment line for rotation and translation). "2.2-2.6 dB of clean-input validation PSNR"
+(a25, 20 epochs, v1 vs v2): last `epoch 19 done` line of
+`results/v1_archive/train_ctx3_anchor_epochs.log` and of
+`results/v2/raw/pod2_v2/runs/nafnet32_ctx3_anchor_seed0/train.log` (item 8).
 
 **Methods.** tau = 0.256: `v2_s0_test_tables.txt` (gating_test_s0, "tau = 0.2560 (from
 runs/gating_val.json)"). lambda = 0.222, delta = 0.0043: `hybrid_gate2.txt` ("primary").
@@ -167,10 +178,11 @@ best validation PSNR of a25 (difference 0.002 dB: 31.4961 vs 31.4942) is from th
 `results/v2/raw/pod2_v2/runs/nafnet32_regresft_blind_seed0/eval_regres_ft.json` (20
 validation subjects, item 2).
 
-**Discussion.** v1 comparison (AUROC 0.70 / 0.87 / 0.94; gating 26 / 62 / 73%): from the v1
-test runs of 2026-12-04, recorded in the project notes at the time; the v1 run directories
-were on pods 1-2 under `runs_v1/` and are not in `results/` (`results/v1_archive/` holds v1
-validation only, where gating recovers 19 / 63 / 73%).
+**Discussion.** v1 comparison on validation (gating recovers 19 / 63 / 73% on v1 against
+52 / 93 / 96% on v2): `results/v1_archive/gating_val.json` and
+`results/v2/raw/pod2_v2/runs/gating_val.json` (`recovered.gate_anchor_known`). The earlier
+v1 test numbers (AUROC 0.70 / 0.87 / 0.94; gating 26 / 62 / 73%) were removed: their runs
+stayed on pods 1-2 under `runs_v1/` and were not archived (item 8).
 
 **Limitations.** Seed counts: `configs/` and the chain scripts `scripts/run_v2.sh`,
 `run_seeds12.sh`, `run_seed1_hyb.sh` (seed 0 only for aft, its control, a2d and b25; seeds

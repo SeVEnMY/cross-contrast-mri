@@ -609,9 +609,15 @@ ok   text: registration residual in-plane s1                    paper   32.59  f
 ok   text: registration residual in-plane s2                    paper   32.29  file   32.2902  results/v2/raw/pod2_v2/runs/nafnet32_regresft_blind_seed0/eval_regres_ft.json
 ok   text: registration residual in-plane s3                    paper   31.85  file   31.8539  results/v2/raw/pod2_v2/runs/nafnet32_regresft_blind_seed0/eval_regres_ft.json
 ok   text: seed-1 vs seed-0 a25 best val PSNR, |diff|           paper   0.002  file    0.0019  results/v2/raw/{pod2_v2,seed1hyb}/runs/nafnet32_ctx3_anchor_seed*/train.log
+ok   text: a25 v1 and v2 both trained 20 epochs                 paper    true  file 20 epochs  results/v1_archive/train_ctx3_anchor_epochs.log vs raw/pod2_v2/runs/nafnet32_ctx3_anchor_seed0/train.log
+ok   text: v2 gain in clean val PSNR, min over targets          paper     2.2  file    2.2324  results/v1_archive/train_ctx3_anchor_epochs.log vs raw/pod2_v2/runs/nafnet32_ctx3_anchor_seed0/train.log
+ok   text: v2 gain in clean val PSNR, max over targets          paper     2.6  file    2.6278  results/v1_archive/train_ctx3_anchor_epochs.log vs raw/pod2_v2/runs/nafnet32_ctx3_anchor_seed0/train.log
+ok   text: v1 gating recovers misalign1 (val, %)                paper      19  file   19.3422  results/v1_archive/gating_val.json
+ok   text: v2 gating recovers misalign1 (val, %)                paper      52  file   51.5878  results/v2/raw/pod2_v2/runs/gating_val.json
+ok   text: v1 gating recovers misalign2 (val, %)                paper      63  file   62.6683  results/v1_archive/gating_val.json
+ok   text: v2 gating recovers misalign2 (val, %)                paper      93  file   92.5258  results/v2/raw/pod2_v2/runs/gating_val.json
+ok   text: v1 gating recovers misalign3 (val, %)                paper      73  file   73.1097  results/v1_archive/gating_val.json
+ok   text: v2 gating recovers misalign3 (val, %)                paper      96  file   95.9388  results/v2/raw/pod2_v2/runs/gating_val.json
 
-611 numbers checked, 0 mismatches.
-
-Not checkable from the repo (no source file archived; see docs/PAPER_DATA.md):
-  text  v1 comparison in the Discussion (v1 test runs; not archived)
-  text  +2.1-2.3 dB from data v2 at equal epochs (per-epoch metrics.jsonl of v1 and v2 runs)
+620 numbers checked, 0 mismatches.
+Every checked number has a source file in the repo.

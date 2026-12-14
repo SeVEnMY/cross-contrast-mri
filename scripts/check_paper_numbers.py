@@ -709,11 +709,35 @@ b1 = best_val("seed1hyb/runs/nafnet32_ctx3_anchor_seed1/train.log")
 chk("text: seed-1 vs seed-0 a25 best val PSNR, |diff|", "0.002", abs(b1 - b0),
     "results/v2/raw/{pod2_v2,seed1hyb}/runs/nafnet32_ctx3_anchor_seed*/train.log")
 
+# Data v1 vs v2 (archived v1 validation results in results/v1_archive)
+def epochs(path):
+    out = {}
+    for ln in Path(path).read_text().splitlines():
+        m = re.search(r"epoch (\d+) done: (.*)", ln)
+        if m:
+            kv = m.group(2).split()
+            out[int(m.group(1))] = {kv[i]: float(kv[i + 1]) for i in range(0, len(kv), 2)}
+    return out
+EV1 = epochs(ROOT / "results/v1_archive/train_ctx3_anchor_epochs.log")
+EV2 = epochs(RAW / "pod2_v2/runs/nafnet32_ctx3_anchor_seed0/train.log")
+SRC_EP = "results/v1_archive/train_ctx3_anchor_epochs.log vs raw/pod2_v2/runs/nafnet32_ctx3_anchor_seed0/train.log"
+last = max(EV1)
+chk_true("text: a25 v1 and v2 both trained 20 epochs", last == max(EV2) == 19, "20 epochs", SRC_EP)
+gain = [EV2[last][f"clean_psnr_{c}"] - EV1[last][f"clean_psnr_{c}"] for c in ("t1", "t2", "pd")]
+chk("text: v2 gain in clean val PSNR, min over targets", "2.2", min(gain), SRC_EP)
+chk("text: v2 gain in clean val PSNR, max over targets", "2.6", max(gain), SRC_EP)
+GV1 = json.loads((ROOT / "results/v1_archive/gating_val.json").read_text())["conditions"]
+GV2 = rawj("pod2_v2/runs/gating_val.json")["conditions"]
+rec = lambda G, k: (json.loads(G[k]["recovered"]) if isinstance(G[k]["recovered"], str)
+                    else G[k]["recovered"])["gate_anchor_known"]
+for i, (p1, p2) in enumerate(zip(("19", "63", "73"), ("52", "93", "96"))):
+    chk(f"text: v1 gating recovers misalign{i + 1} (val, %)", p1, rec(GV1, f"misalign{i + 1}"),
+        "results/v1_archive/gating_val.json", 100)
+    chk(f"text: v2 gating recovers misalign{i + 1} (val, %)", p2, rec(GV2, f"misalign{i + 1}"),
+        "results/v2/raw/pod2_v2/runs/gating_val.json", 100)
+
 # ------------------------------------------------------------------- report
-NOT_IN_REPO = """\
-Not checkable from the repo (no source file archived; see docs/PAPER_DATA.md):
-  text  v1 comparison in the Discussion (v1 test runs; not archived)
-  text  +2.1-2.3 dB from data v2 at equal epochs (per-epoch metrics.jsonl of v1 and v2 runs)"""
+NOT_IN_REPO = ""  # numbers with no source file in the repo (none left)
 
 if __name__ == "__main__":
     only_fail = "--failures" in sys.argv
@@ -726,6 +750,5 @@ if __name__ == "__main__":
     print(f"\n{len(ROWS)} numbers checked, {nfail} mismatches.")
     if TIES:
         print("Rounding ties with no full-precision source (pass either way): " + "; ".join(TIES))
-    print()
-    print(NOT_IN_REPO)
+    print(NOT_IN_REPO or "Every checked number has a source file in the repo.")
     sys.exit(1 if nfail else 0)

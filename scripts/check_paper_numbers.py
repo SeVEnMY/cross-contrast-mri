@@ -737,7 +737,10 @@ for i, (p1, p2) in enumerate(zip(("19", "63", "73"), ("52", "93", "96"))):
         "results/v2/raw/pod2_v2/runs/gating_val.json", 100)
 
 # ------------------------------------------------------------------- report
-NOT_IN_REPO = ""  # numbers with no source file in the repo (none left)
+NOT_IN_REPO = """\
+Not checkable from the repo (no source file archived; see docs/PAPER_DATA.md):
+  tab:identharm + text  registration residual, network told the slab thickness: "within 0.05 dB;
+                        first data version" (v1 run, not archived)"""
 
 if __name__ == "__main__":
     only_fail = "--failures" in sys.argv

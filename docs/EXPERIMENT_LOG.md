@@ -194,6 +194,10 @@ directory, JSON/NPZ and logs in `seed1hyb_v2.tar`.
   the three-decimal text tables. That found 25 numbers (20 table cells, 5 in the text) rounded
   the wrong way at the second decimal and one overstatement about the inferred network (`PAPER_DATA.md`, items 5-7);
   all fixed in the repo and on Overleaf (still 10 pages). 611 numbers, 0 mismatches.
+- 12-13: the last two numbers without an archived source (the v1-vs-v2 PSNR gain and the v1
+  numbers in the Discussion) were rewritten from archived files: the a25 epoch logs of v1 and
+  v2, and the v1 and v2 `gating_val.json` (`PAPER_DATA.md`, item 8). 620 numbers, 0
+  mismatches, every one with a source in the repo.
 
 ## Archives on the RunPod network volume
 

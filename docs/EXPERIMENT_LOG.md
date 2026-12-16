@@ -346,6 +346,43 @@ three criteria, (b) against test primary on the same items.
   matches the pod's) and `results/v2/lsm_test.txt`. Eval log, per-item NPZ and setup log in
   `lsm_test_v2.tar` on the volume.
 
+### 16c. Tie-break toward offset 0 (12-16)
+
+Fix for the stack-edge misses of 16/16b, computed from the stored per-item results
+(`scripts/lsm_tiebreak.py`, CPU only, no new network outputs).
+
+- Rule: per anchor, an LSM pick != 0 becomes offset 0 when pmax - p(offset 0) <= eps. The
+  a25 input at offset 0 is the stored a25 input, so a switched item takes the stored a25
+  PSNR of that item and anchor (items the LSM already sends to 0 match it on average, 16).
+  eps chosen on val from {1e-6, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 1} by the
+  15-condition mean (ties to the smaller eps); test computed once, after eps was fixed.
+  Criteria fixed in the script before the run (test): (1) mean(15) above LSM's; (2) worst
+  LSM+TB - a25 closer to 0 than LSM's -0.037; (3) every misalignment condition within
+  -0.02 dB of LSM.
+- Val grid: the mean is 31.8149 for every eps from 1e-6 to 0.3 (31.7473 at 0.5, 31.1155 at 1,
+  which is a25), so every switch is an exact tie in the stored probabilities (1.1-2.3% of
+  items in the non-misaligned conditions, the stack-edge items of 16). Chosen eps 1e-6: no
+  fitting in effect.
+- Test (`results/v2/lsm_tb.txt`): all three criteria pass. Mean(15) LSM 31.876 -> LSM+TB
+  31.886 (primary 31.650, a25 31.204). Clean and artifacts: LSM+TB - LSM +0.013 to +0.024,
+  every CI above 0; pick accuracy clean 0.986 -> 0.999, artifacts 0.95-0.99 -> 0.97-1.00.
+  LSM+TB - a25 there is now -0.001 to -0.013 (worst ghosting/sev -0.013 [-0.016, -0.010];
+  motion/sev -0.008), from the non-tie wrong picks that remain (accuracy 0.97 on those
+  two). Misalignment: misalign1 -0.003 (0.2% of items switched, a few correct picks lost),
+  misalign2/3 and f15/f25 unchanged, f05 -0.002 (n.s.; 19% switched, but at shift 0.5
+  offsets 0 and -1 are both right). Val shows the same pattern (mean 31.805 -> 31.815).
+- First attempt stopped at a sanity assert (the eps = 1 endpoint must equal a25): it
+  differs by 6e-7 dB because items the LSM sends to 0 keep their own PSNR. Tolerance set to
+  1e-3 before any test number was computed; the failed run's backup was deleted from the
+  volume together with its SHA256SUMS and README lines.
+- CPU pod `ccmri-tb` (2 vCPU, 8 GB, $0.08/h, EU-RO-1, volume attached, runpod/base image:
+  Python 3.8, numpy 1.17.4 from apt), about 18:23-18:35 ET, about $0.02. No Jupyter on that
+  image: files went in through the web terminal (hash-checked), results came out through a
+  short-lived `http.server` on port 8888 serving only the two result files (hash-checked).
+- Files: `scripts/lsm_tiebreak.py`, `results/v2/lsm_tb.txt` (sha256 first 16
+  46d58b14335c2aa4, same as on the pod). The JSON (per-eps val grid, per-condition results
+  with CIs; 9fef41baea7dd4c4) is in `lsm_tb_v2.tar` on the volume.
+
 ## Archives on the RunPod network volume
 
 Volume `ccmri-v2-archive` (ID `ixarjvnfvk`, EU-RO-1, 30 GB), directory `/ccmri_v2/`, with
@@ -366,3 +403,4 @@ recommend the volume for long-term storage: keep a second copy.
 | `regresmeta_v2.tar` | 138 MB | told-slab-thickness regres fine-tune: best.pt, train.log, eval JSON, run log, MANIFEST | 90c7677631d09f2c |
 | `lsm_v2.tar` | small (16 files) | slice matcher pilot: `runs/lsm_seed0` (last.pt, train.log), train/eval logs, val JSON + per-item NPZ, code, setup logs, MANIFEST | in `SHA256SUMS` (checked on write; not copied here) |
 | `lsm_test_v2.tar` | small | slice matcher test eval: log, test JSON + per-item NPZ, setup log, MANIFEST | 9f4285d1f55167e6 |
+| `lsm_tb_v2.tar` | small | tie-break toward offset 0: result JSON and text, script, MANIFEST | 355df1f5387e6fd9 |

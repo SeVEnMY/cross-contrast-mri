@@ -1,0 +1,28 @@
+{
+ "run": "restormer_task1_seed0",
+ "ckpt": "best.pt",
+ "epoch": 17,
+ "mode": "task1",
+ "split": "test",
+ "mask": "head_fov",
+ "n_subjects": 116,
+ "levels": {
+  "mild": 0.3333333333333333,
+  "moderate": 0.6666666666666666,
+  "severe": 1.0
+ },
+ "results": {
+  "clean": {
+   "psnr_t1": 28.324442344973406,
+   "ssim_t1": 0.7719075704808067,
+   "psnr_t2": 34.54751734461247,
+   "ssim_t2": 0.9152992723489398,
+   "psnr_pd": 37.20734887029881,
+   "ssim_pd": 0.9410609946388231,
+   "psnr_avg": 33.35976951996156,
+   "ssim_avg": 0.8760892791561898,
+   "n_items": 31149,
+   "n_skipped_small_mask": 0
+  }
+ }
+}

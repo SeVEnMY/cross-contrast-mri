@@ -1,0 +1,46 @@
+store: 58 val subjects, 5199 slices, 12s
+loaded nafnet32_task2b_blind_seed0: mode blind
+loaded nafnet32_ctx3_anchor_seed0: mode anchor
+check1 clean 3000 items 44s
+check1 drop 3000 items 26s
+check1 misalign1 3000 items 43s
+check1 misalign2 3000 items 43s
+check1 misalign3 3000 items 41s
+check1 rician/mod 3000 items 33s
+check1 rician/sev 3000 items 38s
+check1 motion/mod 3000 items 58s
+check1 motion/sev 3000 items 52s
+check1 ghosting/sev 3000 items 36s
+check1 bias/sev 3000 items 34s
+check1 tp/s3 3000 items 19s
+check1 tp/s5 3000 items 34s
+check1 ip0/s5 3000 items 44s
+
+CHECK 1 AUROC clean vs condition
+condition ngf_s0 ngf_s1 gmc_s0 gmc_s1 lap_max
+drop 1.000 1.000 1.000 1.000 0.288
+misalign1 0.665 0.660 0.620 0.615 0.498
+misalign2 0.826 0.853 0.763 0.774 0.494
+misalign3 0.932 0.959 0.853 0.874 0.488
+rician/mod 0.691 0.586 0.559 0.492 1.000
+rician/sev 0.758 0.657 0.601 0.481 1.000
+motion/mod 0.591 0.548 0.571 0.531 0.361
+motion/sev 0.686 0.657 0.639 0.602 0.329
+ghosting/sev 0.574 0.575 0.500 0.506 0.408
+bias/sev 0.513 0.513 0.510 0.512 0.505
+tp/s3 0.555 0.563 0.552 0.540 0.273
+tp/s5 0.635 0.651 0.617 0.610 0.253
+ip0/s5 0.616 0.620 0.583 0.563 0.256
+pooled 0.670 0.653 0.614 0.592 0.489
+done, 558s; wrote ../edge_check1_val.json
+store: 58 val subjects, 5199 slices, 12s
+loaded nafnet32_task2b_blind_seed0: mode blind
+loaded nafnet32_ctx3_anchor_seed0: mode anchor
+check2 clean 150 items 230s blind share 0.277 band/rest 25.97/31.34 a25 share 0.278 band/rest 26.01/31.41
+check2 misalign2 150 items 220s blind share 0.268 band/rest 21.41/26.59 a25 share 0.267 band/rest 24.42/29.58
+check2 rician/sev 150 items 196s blind share 0.269 band/rest 25.43/30.63 a25 share 0.274 band/rest 25.48/30.78
+check2 motion/sev 150 items 209s blind share 0.271 band/rest 24.59/29.84 a25 share 0.275 band/rest 24.95/30.27
+check2 ghosting/sev 150 items 220s blind share 0.269 band/rest 25.64/30.84 a25 share 0.272 band/rest 25.76/31.03
+check2 bias/sev 150 items 224s blind share 0.270 band/rest 25.68/30.91 a25 share 0.271 band/rest 25.79/31.04
+done, 1312s; wrote ../edge_check2_val.json
+ALL_DONE

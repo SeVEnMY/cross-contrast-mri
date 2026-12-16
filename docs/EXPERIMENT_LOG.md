@@ -219,6 +219,44 @@ directory, JSON/NPZ and logs in `seed1hyb_v2.tar`.
   <= 0.035 dB. Paper updated (`PAPER_DATA.md`, item 9). 626 numbers, 0 mismatches, every one
   with a source in the repo.
 
+## 15. Edge check for a possible follow-up paper (12-16)
+
+Two cheap checks of an idea for a second paper (edge-aware training or edge-based corruption
+detection). Validation split only (58 subjects); nothing in the paper changed.
+
+- **Check 1, edge agreement as a corruption detector.** Scores computed on the two sources
+  alone, inside the source-derived mask: `ngf` = 1 - mean squared cosine of the two
+  sources' gradient directions; `gmc` = 1 - correlation of gradient magnitudes; `_s1`
+  smooths with a Gaussian (sigma 1) first; `lap_max` is a single-source baseline (larger of
+  the two sources' mean |Laplacian|). 3000 evenly spaced items per condition, the same
+  conditions and corruption code as `eval_uncertainty_full.py`. AUROC clean vs condition,
+  compared with the LOSO / b / TTA AUROCs already in
+  `results/v2/raw/pod2_v2/runs/nafnet32_unc_blind_seed0/eval_uncertainty_full_val.json`.
+- **Check 2, where the error sits.** Edge band = top 10% Sobel magnitude of the clean target
+  inside `head_fov`. Blind (`nafnet32_task2b_blind_seed0`) and a25
+  (`nafnet32_ctx3_anchor_seed0`, anchor = the clean source) on 150 evenly spaced items per
+  condition (W = 3 context, same items in every condition): share of squared error in the
+  band, PSNR in band / rest / all (peak 64), and the band's share of the excess error over
+  clean.
+- Code: `scripts/edge_check.py` (run with `--n1 3000 --n2 150`, threads 2) on top of the
+  `code.txz` bundle in `hyb_v2.tar`, whose nine modules used here have the same syntax trees
+  as the repo's. Checkpoint hashes matched the archive manifest (a25 a0588c48..., blind
+  cdda367e...). Summary: `scripts/edge_check_summary.py` -> `results/v2/edge_check_val.txt`.
+- CPU pod `ccmri-edge` (2 vCPU, 8 GB, $0.08/h, EU-RO-1, volume attached), about 10:14-10:58
+  ET, about $0.07 (balance $39.06 -> $38.99). Check 1 took 558 s, check 2 1312 s. Results
+  copied off and checked (numeric leaf count and weighted sum of both JSON files match the
+  pod's), scratch folder `/workspace/edge_tmp` deleted, pod terminated.
+- Result, check 1: edge agreement is a weaker detector than LOSO on every non-drop condition
+  (pooled 0.670 for `ngf_s0` vs 0.822 for LOSO; misalignment 0.67/0.83/0.93 vs
+  0.88/0.98/1.00); bias field is invisible to it (0.51). Rician noise is caught perfectly by
+  the single-source `lap_max` (1.000), so it needs no cross-contrast cue at all.
+- Result, check 2: on clean inputs about 28% of the squared error sits in the 10% edge band
+  (band PSNR about 5.4 dB below the rest, both models). Corruption does not move the excess
+  error towards edges (excess share 0.19-0.26, at or below the clean share). Edges are a
+  general weakness of the synthesis, not a corruption-specific one.
+- Files: `results/v2/edge_check/edge_check1_val.json`, `edge_check2_val.json`,
+  `edge_run.log`; `results/v2/edge_check_val.txt`.
+
 ## Archives on the RunPod network volume
 
 Volume `ccmri-v2-archive` (ID `ixarjvnfvk`, EU-RO-1, 30 GB), directory `/ccmri_v2/`, with

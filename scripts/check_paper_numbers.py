@@ -736,11 +736,25 @@ for i, (p1, p2) in enumerate(zip(("19", "63", "73"), ("52", "93", "96"))):
     chk(f"text: v2 gating recovers misalign{i + 1} (val, %)", p2, rec(GV2, f"misalign{i + 1}"),
         "results/v2/raw/pod2_v2/runs/gating_val.json", 100)
 
+# Told slab thickness vs blind, registration-residual fine-tunes (data v2, val, 20 subjects)
+RB = rawj("pod2_v2/runs/nafnet32_regresft_blind_seed0/eval_regres_ft.json")
+RM = rawj("regresmeta_v2/runs/nafnet32_regresft_meta_seed0/eval_regres_ft.json")
+SRC_RM = "results/v2/raw/{pod2_v2,regresmeta_v2}/runs/nafnet32_regresft_*_seed0/eval_regres_ft.json"
+chk_true("text: told network fine-tuned likewise from the oracle network",
+         RM["init"] == "nafnet32_task2b_oracle_seed0" and RM["steps"] == RB["steps"]
+         and RM["n_subjects"] == RB["n_subjects"] == 20, "same steps, 20 val subjects", SRC_RM)
+told = {k.split("|")[0]: RM["results"][k]["psnr_avg"] - RB["results"][k.split("|")[0] + "|true"]["psnr_avg"]
+        for k in RM["results"] if k.endswith("|true")}
+resid = {k: v for k, v in told.items() if "/s" in k}
+chk("tab:identharm Registration residual gain from r (max)", "0.30", max(resid.values()), SRC_RM)
+chk("text: told - blind, through-plane 5 voxels", "0.30", resid["tp/s5"], SRC_RM)
+rest = [v for k, v in resid.items() if k != "tp/s5"]
+chk("text: told - blind elsewhere, min", "0.04", min(rest), SRC_RM)
+chk("text: told - blind elsewhere, max", "0.14", max(rest), SRC_RM)
+chk("text: told - blind clean-input offset", "0.09", told["clean"], SRC_RM)
+
 # ------------------------------------------------------------------- report
-NOT_IN_REPO = """\
-Not checkable from the repo (no source file archived; see docs/PAPER_DATA.md):
-  tab:identharm + text  registration residual, network told the slab thickness: "within 0.05 dB;
-                        first data version" (v1 run, not archived)"""
+NOT_IN_REPO = ""  # numbers with no source file in the repo (none left)
 
 if __name__ == "__main__":
     only_fail = "--failures" in sys.argv

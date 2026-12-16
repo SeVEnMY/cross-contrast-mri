@@ -200,6 +200,25 @@ directory, JSON/NPZ and logs in `seed1hyb_v2.tar`.
   mismatches. One v1 result remains without an archived source: the told-slab-thickness
   comparison for registration residual (labelled as v1 in the paper).
 
+## 14. Told slab thickness on data v2 (12-15)
+
+- The last v1-only result (a network told the slab thickness is no better on registration
+  residual) re-run on v2: `finetune_regres.py --init oracle --seed 0 --run-name
+  nafnet32_regresft_meta_seed0`, same recipe as `nafnet32_regresft_blind_seed0` (4 epochs,
+  9020 steps, lr 5e-5; 20 validation subjects, each residual condition with the true
+  reliability and with r = 1).
+- Code: the `code.txz` bundle in `hyb_v2.tar`, whose nine files used here have the same syntax
+  trees as the repo's (docstrings and comments aside); `splits/train.txt` copied from the
+  repo; inputs checked against the archive hashes (oracle checkpoint 74f1a216...).
+- GPU pod `ccmri-regresmeta` (RTX PRO 4500, $0.73/h, EU-RO-1, volume attached), 18:31-19:47
+  ET, about $0.90. Training 47.7 min, evaluation 17 min. Archived as `regresmeta_v2.tar` on the
+  volume (entry added to `SHA256SUMS` and `README.txt`); eval JSON, train.log and run log in
+  `results/v2/raw/regresmeta_v2/`. Pod terminated after the copy was verified.
+- Result (told minus blind fine-tune): +0.04 to +0.14 dB in-plane and through-plane up to 3
+  voxels, +0.30 dB through-plane at 5 voxels, +0.09 dB on clean inputs; blind seeds 0-2 SD
+  <= 0.035 dB. Paper updated (`PAPER_DATA.md`, item 9). 626 numbers, 0 mismatches, every one
+  with a source in the repo.
+
 ## Archives on the RunPod network volume
 
 Volume `ccmri-v2-archive` (ID `ixarjvnfvk`, EU-RO-1, 30 GB), directory `/ccmri_v2/`, with
@@ -217,3 +236,4 @@ recommend the volume for long-term storage: keep a second copy.
 | `gate2_v2.tar` | 31 MB | per-item MI scores, gate fit, logs, scripts | cf469cb26489c673 |
 | `seed1hyb_v2.tar` | 860 MB | a25 seed 1 run, seed-1 hybrid val/test, gate fit, logs | b4fa1fdc4a74c17c |
 | `examples_v2.tar.xz` | 0.8 MB | example-figure arrays, script, log | d32276d2bc0a1ca5 |
+| `regresmeta_v2.tar` | 138 MB | told-slab-thickness regres fine-tune: best.pt, train.log, eval JSON, run log, MANIFEST | 90c7677631d09f2c |

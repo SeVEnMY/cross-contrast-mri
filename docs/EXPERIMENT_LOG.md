@@ -297,19 +297,54 @@ the paper is unchanged. Plan, criteria and design fixed before the run.
   +1.12 everywhere. LSM on misalign 1/2/3 (32.52-32.53) equals clean a25 (32.53).
   (c) Worst LSM - a25 -0.034 (ghosting/sev); on clean, rician, motion, bias and ghosting
   LSM - a25 is -0.02 to -0.03 dB.
-- Caveat on the small negatives: the stored results come from an RTX PRO 4500 run. On
-  items where the input is identical (LSM picks 0, or the MI pick), PSNR differs from the
-  stored value by up to 0.023 dB for the good anchor (0.066 at most for the bad anchor); on
-  clean 98.6% of good-anchor inputs are identical to a25's and LSM - a25 is still -0.017,
-  so the -0.02 to -0.03 dB gaps are most likely GPU numerics, not the method. A same-GPU re-run of a25 would settle it.
+- Where the small negatives come from (corrected 12-16 evening; an earlier version of this
+  log blamed GPU numerics, which is wrong). Split each non-misalign condition's items by
+  whether the LSM picks offset 0 (input identical to a25's). On those items the mean
+  LSM - stored a25 is 0.0000 (|d| <= 0.0001 in all 9 conditions, both anchors; single items
+  differ by up to 0.07 dB, but these average out). The whole -0.01 to -0.05 dB comes from the
+  1.4-4.9% of items with a non-zero pick, each costing 0.5-1.6 dB (clean, good anchor:
+  98.64% pick 0, the rest -1.10 dB on average). So it is the method's few wrong picks on
+  aligned inputs, not numerics.
 - The misses on clean, misalign 1 and misalign 2 are the same 212 items; 174 of them pick
   offset -3, one per (subject, target), most likely ties among clamped duplicate candidates
   at the stack edge (a pick among identical slices). LSM confidence separates misses from
-  hits (mean max softmax 0.31-0.68 vs 0.99).
+  hits (mean max softmax 0.31-0.68 vs 0.99). Candidate fix, to be fitted on val only:
+  break ties (equal or near-equal scores, or duplicated candidate slices) toward offset 0.
 - Files: `slice_match.py`, `scripts/eval_lsm.py`, `scripts/lsm_summary.py`;
   `results/v2/lsm_val.json` (copied off the pod; numeric-leaf count and weighted sum match
   the pod's) and `results/v2/lsm_val.txt`. Checkpoint, logs and per-item NPZ in
   `lsm_v2.tar` on the volume.
+
+### 16b. Test confirmation (12-16)
+
+Same checkpoint (`last.pt` sha 07ebf235a323254a), same code (`slice_match.py`
+c05ec0c2b0d18d02, `eval_lsm.py` e7de979c0440e5bc), no change after the val result; the same
+three criteria, (b) against test primary on the same items.
+
+- Pod `ccmri-lsm-test` (RTX PRO 4500 Blackwell 32 GB, 62 GB RAM in the container, $0.73/h
+  with disk, EU-RO-1, volume attached), about 15:46-18:14 ET 12-16, about $1.8 (balance
+  $36.62 -> $34.89). Setup 4 min (archive hashes, code and checkpoint hashes all checked);
+  evaluation 8338 s (15 conditions x about 553 s, 31,149 items each, all valid); backup
+  chained after it (`lsm_test_v2.tar`, BACKUP_OK); results copied and the pod terminated
+  about 5 min after the eval ended (self-stop 40 min after backup and a cap watchdog were
+  set as fallbacks, not needed).
+- Result (`results/v2/lsm_test.txt`): all three criteria pass on test.
+  (a) Pick accuracy LSM vs MI: clean 0.986 vs 0.821; misalign 1/2/3 0.986/0.986/0.998 vs
+  0.821/0.821/0.911; artifacts 0.95-0.99 vs 0.71-0.82; fractional 0.99-1.00 vs 0.96-0.98.
+  (b) Equal-weight mean over 15 conditions: LSM 31.876, primary 31.650, MI hybrid 31.345,
+  a25 31.204. LSM - primary: misalign 1/2/3 +1.29/+0.73/+0.36, f15/f25 +0.34/+0.13,
+  artifacts +0.03 to +0.10, clean +0.01 [+0.00, +0.03]; every CI above 0. LSM - MI hybrid
+  +0.05 to +1.07 everywhere. LSM on misalign 1/2/3 (32.58-32.59) is at clean a25 (32.59).
+  (c) Worst LSM - a25 -0.037 (ghosting/sev); clean and artifacts -0.01 to -0.04, every CI
+  below 0.
+- Same split of the small negatives on test: on pick-0 items mean LSM - a25 is 0.0000 in all
+  9 non-misalign conditions, both anchors; non-zero picks (good anchor 1.4-5.3%, bad anchor
+  1.5-1.9%) cost 0.5-1.1 dB (good) and 1.1-1.8 dB (bad). Clean misses: 451, of which 347
+  pick -3 (116 subjects x 3 targets = 348, so again about one stack-edge item per
+  (subject, target)), 91 pick -1, 13 pick +1.
+- Files: `results/v2/lsm_test.json` (copied off the pod; 320 numeric leaves, weighted sum
+  matches the pod's) and `results/v2/lsm_test.txt`. Eval log, per-item NPZ and setup log in
+  `lsm_test_v2.tar` on the volume.
 
 ## Archives on the RunPod network volume
 
@@ -330,3 +365,4 @@ recommend the volume for long-term storage: keep a second copy.
 | `examples_v2.tar.xz` | 0.8 MB | example-figure arrays, script, log | d32276d2bc0a1ca5 |
 | `regresmeta_v2.tar` | 138 MB | told-slab-thickness regres fine-tune: best.pt, train.log, eval JSON, run log, MANIFEST | 90c7677631d09f2c |
 | `lsm_v2.tar` | small (16 files) | slice matcher pilot: `runs/lsm_seed0` (last.pt, train.log), train/eval logs, val JSON + per-item NPZ, code, setup logs, MANIFEST | in `SHA256SUMS` (checked on write; not copied here) |
+| `lsm_test_v2.tar` | small | slice matcher test eval: log, test JSON + per-item NPZ, setup log, MANIFEST | 9f4285d1f55167e6 |

@@ -1,0 +1,28 @@
+{
+ "run": "unet_task1_seed1",
+ "ckpt": "best.pt",
+ "epoch": 17,
+ "mode": "task1",
+ "split": "val",
+ "mask": "head_fov",
+ "n_subjects": 58,
+ "levels": {
+  "mild": 0.3333333333333333,
+  "moderate": 0.6666666666666666,
+  "severe": 1.0
+ },
+ "results": {
+  "clean": {
+   "psnr_t1": 27.92011785167849,
+   "ssim_t1": 0.7562616869769984,
+   "psnr_t2": 34.01767730859638,
+   "ssim_t2": 0.9090384834430428,
+   "psnr_pd": 36.686596749539234,
+   "ssim_pd": 0.9365793135698586,
+   "psnr_avg": 32.87479730327137,
+   "ssim_avg": 0.8672931613299666,
+   "n_items": 15597,
+   "n_skipped_small_mask": 0
+  }
+ }
+}

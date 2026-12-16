@@ -228,7 +228,7 @@ Family & Visible in input & Harmful & Gain from $r$ \\
 Rician, ghosting & yes & yes & none ($\le0.08$~dB) \\
 Motion & yes & yes & small: $+0.40$~dB severe [$+0.41\pm0.03$], $+0.11$ moderate \\
 Bias field & no & mildly & small: $+0.24$~dB severe, $+0.13$ moderate \\
-Registration residual & yes & yes & none (within 0.05~dB; first data version) \\
+Registration residual & yes & yes & small: $\le0.30$~dB (val.) \\
 Misalignment & no & yes & large, and one bit suffices \\
 \bottomrule
 \end{tabular}
@@ -374,7 +374,7 @@ Mean of 15 (equal weights) & 30.12 & 31.09 & 31.20 & 31.20 & 31.35 & 31.55 & \te
 
 \emph{Backbone.} With Restormer, the blind and oracle networks reach 33.18 and 33.27~dB on clean inputs, and the oracle gains $+1.55$ / $+3.43$ / $+4.55$~dB at 1 / 2 / 3 slices (blind 29.59 / 27.13 / 25.75~dB). Its LOSO threshold (0.246) raises alarms on 7.3\% of clean items and 49\% / 94\% / 99.8\% of misaligned ones; the identification guess is at chance (0.505--0.508); gating recovers 57\% / 95\% / 96\% of the oracle's gain with the known reference and $-1\%$ / 10\% / 17\% with the guess. A stronger backbone leaves the conclusions unchanged.
 
-\emph{Registration residual.} A blind network fine-tuned with the registration-residual probe reaches 32.51 / 31.87 / 31.28 / 30.45~dB at through-plane slab thicknesses of 1 / 2 / 3 / 5 voxels and 32.59 / 32.29 / 31.85~dB in-plane at 1 / 2 / 3 (validation, 20 subjects). On the first data version a network told the slab thickness was no better (within 0.05~dB); that comparison was not repeated on v2.
+\emph{Registration residual.} A blind network fine-tuned with the registration-residual probe reaches 32.51 / 31.87 / 31.28 / 30.45~dB at through-plane slab thicknesses of 1 / 2 / 3 / 5 voxels and 32.59 / 32.29 / 31.85~dB in-plane at 1 / 2 / 3 (validation, 20 subjects). A network told the slab thickness (fine-tuned likewise from the oracle network) gains 0.30~dB at 5 voxels through-plane and 0.04--0.14~dB elsewhere, near its +0.09~dB clean-input offset.
 
 % ===========================================================================
 \section{Discussion}

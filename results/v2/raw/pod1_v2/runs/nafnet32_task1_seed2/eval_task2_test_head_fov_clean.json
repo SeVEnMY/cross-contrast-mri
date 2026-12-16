@@ -1,0 +1,28 @@
+{
+ "run": "nafnet32_task1_seed2",
+ "ckpt": "best.pt",
+ "epoch": 17,
+ "mode": "task1",
+ "split": "test",
+ "mask": "head_fov",
+ "n_subjects": 116,
+ "levels": {
+  "mild": 0.3333333333333333,
+  "moderate": 0.6666666666666666,
+  "severe": 1.0
+ },
+ "results": {
+  "clean": {
+   "psnr_t1": 27.703438139508297,
+   "ssim_t1": 0.7476825557507774,
+   "psnr_t2": 33.68877051352628,
+   "ssim_t2": 0.9034893167141739,
+   "psnr_pd": 36.49579317257674,
+   "ssim_pd": 0.9333009400212052,
+   "psnr_avg": 32.629333941870435,
+   "ssim_avg": 0.8614909374953855,
+   "n_items": 31149,
+   "n_skipped_small_mask": 0
+  }
+ }
+}

@@ -25,3 +25,8 @@ wandb/
 
 # OS
 .DS_Store
+
+# Raw evaluation files copied from the run archives (JSONs and logs, no checkpoints):
+# sources for scripts/check_paper_numbers.py
+!results/v2/raw/*/runs/
+!results/v2/raw/**/*.log

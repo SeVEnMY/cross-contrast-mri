@@ -11,6 +11,7 @@ No checkpoints, no NPZ arrays and no image data are included.
 | `pod2_v2/` | `pod2_v2.tar` (143642ab814b3e86) | seed 0: Task 2b blind/oracle/inferred eval, counterfactual reliability, designation, gating val/test, anchor fine-tune, 2.5D context (`ctx_*_seed0.json`), registration residual, uncertainty and calibration; Restormer Task 1; `train.log` of a25 seed 0; `v2_s0.log` |
 | `pod3_v2/` | `pod3_v2.tar` (c735fa4bd4c47126) | Restormer gating val/test |
 | `seed1hyb/` | `seed1hyb_v2.tar` (b4fa1fdc4a74c17c) | seed-1 hybrid JSON; `train.log` of a25 seed 1 |
+| `regresmeta_v2/` | `regresmeta_v2.tar` (90c7677631d09f2c, added 2026-12-15) | told-slab-thickness registration-residual fine-tune: eval JSON, `train.log`, run log; `MANIFEST.txt` (best.pt stays in the archive) |
 
 Each `MANIFEST.txt` is the archive's own file list (sha256, size, path); every
 copied file matches its entry. `seed1hyb_v2.tar` has no manifest; its two files

@@ -618,8 +618,12 @@ ok   text: v1 gating recovers misalign2 (val, %)                paper      63  f
 ok   text: v2 gating recovers misalign2 (val, %)                paper      93  file   92.5258  results/v2/raw/pod2_v2/runs/gating_val.json
 ok   text: v1 gating recovers misalign3 (val, %)                paper      73  file   73.1097  results/v1_archive/gating_val.json
 ok   text: v2 gating recovers misalign3 (val, %)                paper      96  file   95.9388  results/v2/raw/pod2_v2/runs/gating_val.json
+ok   text: told network fine-tuned likewise from the oracle network paper    true  file same steps, 20 val subjects  results/v2/raw/{pod2_v2,regresmeta_v2}/runs/nafnet32_regresft_*_seed0/eval_regres_ft.json
+ok   tab:identharm Registration residual gain from r (max)      paper    0.30  file    0.2955  results/v2/raw/{pod2_v2,regresmeta_v2}/runs/nafnet32_regresft_*_seed0/eval_regres_ft.json
+ok   text: told - blind, through-plane 5 voxels                 paper    0.30  file    0.2955  results/v2/raw/{pod2_v2,regresmeta_v2}/runs/nafnet32_regresft_*_seed0/eval_regres_ft.json
+ok   text: told - blind elsewhere, min                          paper    0.04  file    0.0395  results/v2/raw/{pod2_v2,regresmeta_v2}/runs/nafnet32_regresft_*_seed0/eval_regres_ft.json
+ok   text: told - blind elsewhere, max                          paper    0.14  file    0.1359  results/v2/raw/{pod2_v2,regresmeta_v2}/runs/nafnet32_regresft_*_seed0/eval_regres_ft.json
+ok   text: told - blind clean-input offset                      paper    0.09  file    0.0865  results/v2/raw/{pod2_v2,regresmeta_v2}/runs/nafnet32_regresft_*_seed0/eval_regres_ft.json
 
-620 numbers checked, 0 mismatches.
-Not checkable from the repo (no source file archived; see docs/PAPER_DATA.md):
-  tab:identharm + text  registration residual, network told the slab thickness: "within 0.05 dB;
-                        first data version" (v1 run, not archived)
+626 numbers checked, 0 mismatches.
+Every checked number has a source file in the repo.

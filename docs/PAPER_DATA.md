@@ -7,12 +7,12 @@ and hashes in [`EXPERIMENT_LOG.md`](EXPERIMENT_LOG.md#archives-on-the-runpod-net
 `runs/` paths are relative to the project root on the pods and are inside those archives.
 
 **Automatic check.** `python scripts/check_paper_numbers.py` reads `main.tex` and the files
-below and compares 620 numbers (all of Tables I-III, V-VII and almost all in-text numbers);
+below and compares 626 numbers (all of Tables I-III, V-VII and almost all in-text numbers);
 the latest report is `results/paper_number_check.txt`. The text tables in `results/v2/`
 print three decimals; where such a value ends in 5, the rounding to two decimals is a tie,
 and the script decides it with the full-precision value from `results/v2/raw/` (evaluation
-JSONs copied from the archives, see its README). After the fixes of 2026-12-10 and 12-13
-(items 1-8 below) all agree. Run it again after every edit of the paper.
+JSONs copied from the archives, see its README). After the fixes of 2026-12-10, 12-13 and
+12-15 (items 1-9 below) all agree. Run it again after every edit of the paper.
 
 ## Open items before submission
 
@@ -70,10 +70,19 @@ Fixed on 2026-12-10 (in the repo and on Overleaf; the paper still fits 10 pages)
    never archived, so it is dropped). Same 58 validation subjects in both versions
    (`splits/` unchanged since 6abf064). Still 10 pages.
 
-Still without a source in the repo: the v1 result that a network told the slab thickness is
-no better on registration residual ("within 0.05 dB; first data version"), in Table IV and in
-the Robustness paragraph. The told-thickness run was v1 only and not archived; the paper
-labels it as v1 and says it was not repeated on v2.
+9. **Told slab thickness, re-run on v2 (2026-12-15).** The v1 result "a network told the slab
+   thickness was no better (within 0.05 dB; first data version)" had no archived source.
+   Re-run on v2: `finetune_regres.py --init oracle --seed 0` (the blind run's recipe, 9020
+   steps, 20 validation subjects), GPU pod `ccmri-regresmeta`; result in
+   `results/v2/raw/regresmeta_v2/` (archive `regresmeta_v2.tar`). Told minus blind
+   fine-tune: +0.04 to +0.14 dB in-plane and through-plane up to 3 voxels, +0.30 dB
+   through-plane at 5 voxels, against +0.09 dB on clean inputs (the two networks start from
+   different Task 2b networks); the blind fine-tunes of seeds 0-2 differ by an SD of at most
+   0.035 dB. So on v2 the information is worth a little at thick through-plane slabs and about
+   the clean-input offset elsewhere: Table IV "none (within 0.05 dB; first data version)" ->
+   "small: <=0.30 dB (val.)"; Robustness sentence rewritten with these numbers. Still 10 pages.
+
+Every number in the paper now has a source file in the repo.
 
 ## Tables
 
@@ -84,7 +93,7 @@ Numbering follows the order of the floats in `main.tex`.
 | I `tab:corruptions` | Corruption families, source RMSE per level | `results/v2/corruption_rmse_val58.txt` (58 val subjects; 6-subject protocol: `corruption_rmse_val6.txt`) | `scripts/calibrate_corruptions.py --split val` (ccmri-rmse pod, 2026-12-10) | the run is deterministic given the seed; no per-item file |
 | II `tab:census` | Through-plane offset v1 vs v2 | `results/data_qc/t1_offset_census_v1_unbiased.txt`, `t1_offset_census_v2.txt` | `scripts/t1_offset_census.py` | `splits/` QC records |
 | III `tab:grid` | Task 2b grid: blind / oracle / inferred, test; oracle - blind on val in brackets | blind and oracle: `results/v2/diag_ctx_test.txt` (columns `blind`, `oracle_`); val brackets: `diag_ctx_val.txt`. Dropped-source row and Inferred column: `results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json` (`psnr_avg`) | `eval_task2.py` -> `runs/nafnet32_task2b_{blind,oracle,inferred}_seed0/eval_task2_test.json`; `eval_ctx.py` + `scripts/diag_ctx.py` | `pod2_v2.tar` |
-| IV `tab:identharm` | When does reliability help | severe/moderate: `diag_ctx_test.txt`; motion over 3 seeds: `v2_s0_test_tables.txt` (gating_test_s0) + `gating_test_seed{1,2}.json`; mild level: `results/v2/raw/` (eval_task2 JSONs); registration residual (v1): v1 runs | as above | `pod2_v2.tar`, `pod1_v2.tar` |
+| IV `tab:identharm` | When does reliability help | severe/moderate: `diag_ctx_test.txt`; motion over 3 seeds: `v2_s0_test_tables.txt` (gating_test_s0) + `gating_test_seed{1,2}.json`; mild level: `results/v2/raw/` (eval_task2 JSONs); registration residual (validation): `results/v2/raw/{pod2_v2,regresmeta_v2}/runs/nafnet32_regresft_*_seed0/eval_regres_ft.json` (item 9) | as above | `pod2_v2.tar`, `pod1_v2.tar` |
 | V `tab:calib` | Interval calibration, test | `results/v2/v2_s0_test_tables.txt`, block `calib_all_s0`, "TEST: fit on all val clean" | `calib_analysis.py --run nafnet32_unc_blind_seed0` | `runs/nafnet32_unc_blind_seed0/calib_analysis.json` (`pod2_v2.tar`) |
 | VI `tab:gating` | Fixed reference contrast: blind / always flag / gate | `results/v2/diag_ctx_test.txt` (columns `blind`, `always_`, `gate_fl`; same values as `anchor_test` block of `v2_s0_test_tables.txt`). Off misalignment these average both anchors | `eval_anchor.py`, `eval_ctx.py` | `runs/anchor_test_ft.json`, `runs/ctx_test.json` (`pod2_v2.tar`) |
 | VII `tab:final` | Correction given the anchor | 2D blind, 2D oracle, gated MI: `results/v2/hybrid_test.txt` (PSNR table); a25, ungated, LOSO gate, confidence gate and the 15-condition means: `results/v2/hybrid_gate2.txt` ("test: PSNR"); last two columns and the significance marks: `hybrid_gate2.txt` blocks "test primary-a25" and "test primary-oracle_true". Means of blind / oracle / gated MI: mean of the 15 rows of `hybrid_test.txt` | `eval_ctx.py --hybrid a25`, `scripts/mi_margin.py`, `scripts/fit_reselect_gate.py` | `hyb_v2.tar`, `gate2_v2.tar` |
@@ -179,7 +188,9 @@ best validation PSNR of a25 (difference 0.002 dB: 31.4961 vs 31.4942) is from th
 / +4.55, 29.59 / 27.13 / 25.75, 0.246, 7.3% and 49 / 94 / 99.8%, 0.505-0.508, 57 / 95 / 96%, -1 / 10 /
 17%): `results/v2/v2_restormer_gating.txt`, test section. Registration residual:
 `results/v2/raw/pod2_v2/runs/nafnet32_regresft_blind_seed0/eval_regres_ft.json` (20
-validation subjects, item 2).
+validation subjects, item 2); the told-thickness network (0.30 / 0.04-0.14 / +0.09 dB):
+`results/v2/raw/regresmeta_v2/runs/nafnet32_regresft_meta_seed0/eval_regres_ft.json`, minus
+the blind run (item 9).
 
 **Discussion.** v1 comparison on validation (gating recovers 19 / 63 / 73% on v1 against
 52 / 93 / 96% on v2): `results/v1_archive/gating_val.json` and

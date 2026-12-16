@@ -1,6 +1,6 @@
 # Learned slice matcher (LSM) as the hybrid's re-selection step, val split (58 subjects, stride 1), no gate.
 # LSM picks the other source's slice (offsets -3..3) against the anchor's centre slice; the frozen a25 reads the re-centred window.
-# a25, hyb (MI re-selection, ungated) and primary (stricter gate t 0.2219, delta 0.00425) are the stored per-item results of the same items (other GPU).
+# a25, hyb (MI re-selection, ungated) and primary (stricter gate t 0.2219, delta 0.00425) are the stored per-item results of the same items (an earlier run).
 # acc: share of items whose good-anchor pick is the right slice (|pick + shift| <= 0.5). Diffs: mean [95% subject-cluster bootstrap CI].
 ## PSNR (dB) and pick accuracy
 cond                n  lsm_acc  mi_acc      a25      hyb  primary      lsm

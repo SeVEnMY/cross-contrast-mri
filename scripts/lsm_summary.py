@@ -21,7 +21,7 @@ def main():
     L.append("# a25, hyb (MI re-selection, ungated) and primary (stricter gate "
              f"t {g.get('t', float('nan')):.4f}, delta "
              f"{g.get('delta', float('nan')):.5f}) are the stored per-item "
-             "results of the same items (other GPU).")
+             "results of the same items (an earlier run).")
     L.append("# acc: share of items whose good-anchor pick is the right slice "
              "(|pick + shift| <= 0.5). Diffs: mean [95% subject-cluster "
              "bootstrap CI].")
@@ -53,9 +53,11 @@ def main():
         L.append("## criteria (fixed before the run)")
         L.append(f"  (a) LSM acc >= MI acc in every condition: "
                  f"{cr['a_hit_ge_mi']}")
+        extra = (f"; > 31.582: {cr['b_mean_gt_31582']}"
+                 if d["split"] == "val" else "")
         L.append(f"  (b) mean(15) LSM > primary on the same items: "
                  f"{cr['b_mean_gt_primary']} ({m['lsm']:.3f} vs "
-                 f"{m['primary']:.3f}); > 31.582: {cr['b_mean_gt_31582']}")
+                 f"{m['primary']:.3f}){extra}")
         L.append(f"  (c) worst condition LSM - a25 >= -0.10 dB: {cr['c_ok']} "
                  f"(worst {cr['c_worst_vs_a25']:+.3f})")
     print("\n".join(L))

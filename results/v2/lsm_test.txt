@@ -1,0 +1,76 @@
+# Learned slice matcher (LSM) as the hybrid's re-selection step, test split (116 subjects, stride 1), no gate.
+# LSM picks the other source's slice (offsets -3..3) against the anchor's centre slice; the frozen a25 reads the re-centred window.
+# a25, hyb (MI re-selection, ungated) and primary (stricter gate t 0.2219, delta 0.00425) are the stored per-item results of the same items (an earlier run).
+# acc: share of items whose good-anchor pick is the right slice (|pick + shift| <= 0.5). Diffs: mean [95% subject-cluster bootstrap CI].
+## PSNR (dB) and pick accuracy
+cond                n  lsm_acc  mi_acc      a25      hyb  primary      lsm
+clean           31149    0.986   0.821   32.593   31.985   32.562   32.576
+misalign1       31149    0.986   0.821   30.561   31.995   31.293   32.579
+misalign2       31149    0.986   0.821   29.987   32.004   31.856   32.582
+misalign3       31149    0.998   0.911   29.506   32.296   32.233   32.589
+rician/sev      31149    0.980   0.743   31.551   30.456   31.447   31.526
+motion/sev      31149    0.947   0.711   30.722   30.129   30.610   30.694
+bias/sev        31149    0.986   0.815   31.873   31.309   31.817   31.857
+ghosting/sev    31149    0.948   0.715   31.876   31.094   31.746   31.839
+rician/mod      31149    0.982   0.777   31.960   31.020   31.839   31.940
+motion/mod      31149    0.983   0.770   31.595   30.990   31.543   31.580
+bias/mod        31149    0.986   0.817   32.214   31.634   32.170   32.197
+ghosting/mod    31149    0.978   0.761   32.219   31.470   32.145   32.198
+misalign_f05    31149    0.989   0.955   31.306   31.256   31.304   31.325
+misalign_f15    31149    0.989   0.955   30.276   31.258   30.989   31.328
+misalign_f25    31149    1.000   0.980   29.823   31.284   31.204   31.331
+mean(15)                                 31.204   31.345   31.650   31.876
+## lsm - a25
+  clean         -0.02 [-0.02,-0.01]*
+  misalign1     +2.02 [+1.95,+2.08]*
+  misalign2     +2.60 [+2.52,+2.67]*
+  misalign3     +3.08 [+3.00,+3.17]*
+  rician/sev    -0.03 [-0.04,-0.02]*
+  motion/sev    -0.03 [-0.03,-0.02]*
+  bias/sev      -0.02 [-0.02,-0.01]*
+  ghosting/sev  -0.04 [-0.04,-0.03]*
+  rician/mod    -0.02 [-0.03,-0.01]*
+  motion/mod    -0.01 [-0.02,-0.01]*
+  bias/mod      -0.02 [-0.02,-0.01]*
+  ghosting/mod  -0.02 [-0.03,-0.01]*
+  misalign_f05  +0.02 [+0.01,+0.03]*
+  misalign_f15  +1.05 [+1.02,+1.08]*
+  misalign_f25  +1.51 [+1.47,+1.55]*
+## lsm - primary
+  clean         +0.01 [+0.00,+0.03]*
+  misalign1     +1.29 [+1.20,+1.37]*
+  misalign2     +0.73 [+0.63,+0.82]*
+  misalign3     +0.36 [+0.31,+0.41]*
+  rician/sev    +0.08 [+0.05,+0.11]*
+  motion/sev    +0.08 [+0.07,+0.10]*
+  bias/sev      +0.04 [+0.02,+0.06]*
+  ghosting/sev  +0.09 [+0.07,+0.12]*
+  rician/mod    +0.10 [+0.07,+0.14]*
+  motion/mod    +0.04 [+0.02,+0.05]*
+  bias/mod      +0.03 [+0.01,+0.04]*
+  ghosting/mod  +0.05 [+0.03,+0.07]*
+  misalign_f05  +0.02 [+0.01,+0.03]*
+  misalign_f15  +0.34 [+0.29,+0.39]*
+  misalign_f25  +0.13 [+0.10,+0.16]*
+## lsm - hyb
+  clean         +0.59 [+0.52,+0.66]*
+  misalign1     +0.58 [+0.51,+0.66]*
+  misalign2     +0.58 [+0.50,+0.65]*
+  misalign3     +0.29 [+0.25,+0.33]*
+  rician/sev    +1.07 [+0.97,+1.17]*
+  motion/sev    +0.57 [+0.52,+0.61]*
+  bias/sev      +0.55 [+0.48,+0.61]*
+  ghosting/sev  +0.75 [+0.67,+0.81]*
+  rician/mod    +0.92 [+0.82,+1.02]*
+  motion/mod    +0.59 [+0.53,+0.65]*
+  bias/mod      +0.56 [+0.50,+0.63]*
+  ghosting/mod  +0.73 [+0.65,+0.80]*
+  misalign_f05  +0.07 [+0.05,+0.09]*
+  misalign_f15  +0.07 [+0.05,+0.09]*
+  misalign_f25  +0.05 [+0.03,+0.06]*
+## checks (|LSM - stored| where the input is the same; nonzero only from GPU / batch numerics)
+  pick0_good_maxdiff 0.0678  pick0_bad_maxdiff 0.0669  same_as_mi_good_maxdiff 0.0407
+## criteria (fixed before the run)
+  (a) LSM acc >= MI acc in every condition: True
+  (b) mean(15) LSM > primary on the same items: True (31.876 vs 31.650)
+  (c) worst condition LSM - a25 >= -0.10 dB: True (worst -0.037)

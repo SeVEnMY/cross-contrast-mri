@@ -257,6 +257,60 @@ detection). Validation split only (58 subjects); nothing in the paper changed.
 - Files: `results/v2/edge_check/edge_check1_val.json`, `edge_check2_val.json`,
   `edge_run.log`; `results/v2/edge_check_val.txt`.
 
+## 16. Learned slice matcher pilot (12-16)
+
+First check of a follow-up idea: replace the hybrid's NMI slice search (and its gate) with a
+learned cross-contrast slice matcher (LSM). Validation split only; nothing selected on it;
+the paper is unchanged. Plan, criteria and design fixed before the run.
+
+- Model (`slice_match.py`): pairwise scorer. Input: the anchor's centre slice and one
+  candidate slice of the other source (avg-pooled to 128 x 128), plus a one-hot of the
+  ordered contrast pair (6 kinds); 5 conv stages (stride 2), global pool, MLP -> one score;
+  softmax over the 7 candidates (offsets -3..3), cross-entropy on the true offset (-shift;
+  0 when the other source is not misaligned; dropped other source left out). 0.76 M params.
+- Training: `context.ContextTrainDataset` sampling (W = 3, the a25 stream) with misalignment
+  4 times as likely among the corrupted items (`--misalign-weight 4`); 403 train subjects,
+  6000 steps, batch 32, AdamW 1e-3, cosine, last checkpoint (11.4 min with loading). Running
+  training accuracy ended at 0.98-0.99; the loss spiked in the second half (a few
+  over-confident ties), accuracy did not.
+- Evaluation (`scripts/eval_lsm.py`): the 15 validation conditions of the hybrid evaluation,
+  same items and windows (`ContextEvalDataset`, context 6, seed_context 3; k, shift, target
+  of every item asserted equal to the stored run). For each anchor the LSM picks an offset,
+  `eval_ctx.hybrid_input` re-centres the other source's window, the frozen a25 reads it. No
+  gate. a25, ungated MI hybrid and the stricter gate (primary) come per item from the stored
+  `ctx_val_hyb.npz` / `mi_margin_val.npz` through `fit_reselect_gate.load` / `policy`
+  (gate2-archive version of that script; `policy` identical to the repo's). Stored means
+  reproduced exactly (a25 31.116, hyb 31.251, primary 31.582).
+- Pod `ccmri-lsm` (RTX PRO 4000 24 GB, 10 vCPU / 31 GB in the container, $0.57/h + disk,
+  EU-RO-1, volume attached), 11:29-15:36 ET 12-16, about $2.37 (balance $38.99 -> $36.62).
+  Setup, smoke test (20 steps, 2 conditions) and training took 25 min, evaluation 92 min
+  (about 6 min per condition, GPU-bound); the pod then sat idle about 2 h before it was
+  terminated (the wrap-up check-in fired but the session paused after copying the results).
+  Archive hashes checked; code bundle from `hyb_v2.tar` matched the repo by AST hash (all 13
+  modules used; Python 3.12); a25 `best.pt` sha a0588c48500f23a5 as in the manifest.
+- Result (`results/v2/lsm_val.txt`): all three criteria pass.
+  (a) Pick accuracy LSM vs MI: clean 0.986 vs 0.817; misalign 1/2/3 0.986/0.986/0.999 vs
+  0.817/0.817/0.912; artifacts 0.95-0.99 vs 0.71-0.81; fractional 0.99-1.00 vs 0.96-0.98.
+  (b) Equal-weight mean over the 15 conditions: LSM 31.805, primary 31.582, MI hybrid
+  31.251, a25 31.116. LSM - primary: misalign 1/2/3 +1.32/+0.76/+0.37, f15/f25
+  +0.35/+0.12, artifacts +0.02 to +0.08, clean +0.00 (n.s.). LSM - MI hybrid +0.04 to
+  +1.12 everywhere. LSM on misalign 1/2/3 (32.52-32.53) equals clean a25 (32.53).
+  (c) Worst LSM - a25 -0.034 (ghosting/sev); on clean, rician, motion, bias and ghosting
+  LSM - a25 is -0.02 to -0.03 dB.
+- Caveat on the small negatives: the stored results come from an RTX PRO 4500 run. On
+  items where the input is identical (LSM picks 0, or the MI pick), PSNR differs from the
+  stored value by up to 0.023 dB for the good anchor (0.066 at most for the bad anchor); on
+  clean 98.6% of good-anchor inputs are identical to a25's and LSM - a25 is still -0.017,
+  so the -0.02 to -0.03 dB gaps are most likely GPU numerics, not the method. A same-GPU re-run of a25 would settle it.
+- The misses on clean, misalign 1 and misalign 2 are the same 212 items; 174 of them pick
+  offset -3, one per (subject, target), most likely ties among clamped duplicate candidates
+  at the stack edge (a pick among identical slices). LSM confidence separates misses from
+  hits (mean max softmax 0.31-0.68 vs 0.99).
+- Files: `slice_match.py`, `scripts/eval_lsm.py`, `scripts/lsm_summary.py`;
+  `results/v2/lsm_val.json` (copied off the pod; numeric-leaf count and weighted sum match
+  the pod's) and `results/v2/lsm_val.txt`. Checkpoint, logs and per-item NPZ in
+  `lsm_v2.tar` on the volume.
+
 ## Archives on the RunPod network volume
 
 Volume `ccmri-v2-archive` (ID `ixarjvnfvk`, EU-RO-1, 30 GB), directory `/ccmri_v2/`, with
@@ -275,3 +329,4 @@ recommend the volume for long-term storage: keep a second copy.
 | `seed1hyb_v2.tar` | 860 MB | a25 seed 1 run, seed-1 hybrid val/test, gate fit, logs | b4fa1fdc4a74c17c |
 | `examples_v2.tar.xz` | 0.8 MB | example-figure arrays, script, log | d32276d2bc0a1ca5 |
 | `regresmeta_v2.tar` | 138 MB | told-slab-thickness regres fine-tune: best.pt, train.log, eval JSON, run log, MANIFEST | 90c7677631d09f2c |
+| `lsm_v2.tar` | small (16 files) | slice matcher pilot: `runs/lsm_seed0` (last.pt, train.log), train/eval logs, val JSON + per-item NPZ, code, setup logs, MANIFEST | in `SHA256SUMS` (checked on write; not copied here) |

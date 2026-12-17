@@ -50,3 +50,5 @@ Their records agree with the citing sentences; pluim2003, now read, describes
 studholme1999's normalised MI as less sensitive to overlap. The dagger after
 `\cite{efron1993,field2007}` marks the group because efron1993 is unread;
 field2007 itself has been read.
+
+The user could not obtain either PDF (2026-12-17). Both stay cited as they are; the dagger macro prints nothing in the submitted version, and this file keeps the record that the two were checked only against their records.

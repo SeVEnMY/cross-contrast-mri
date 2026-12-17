@@ -15,8 +15,14 @@ steps:
 
 ## Status
 
-Full paper draft for IEEE TMI in `paper/` (10 pages, also on Overleaf). All experiments
-reported in it are done on data v2; no runs are in progress.
+The paper in `paper/` (IEEE TMI format, 10 pages) is the version submitted to IEEE
+Transactions on Medical Imaging. *This work has been submitted to the IEEE for possible
+publication. Copyright may be transferred without notice, after which this version may no
+longer be accessible.*
+
+All experiments reported in the paper use data v2. A follow-up pilot that is not part of
+the paper (a learned slice matcher, `slice_match.py`, in place of mutual-information
+re-selection) is recorded in `docs/EXPERIMENT_LOG.md` §16–16e.
 
 ## Where things are
 
@@ -39,8 +45,8 @@ reported in it are done on data v2; no runs are in progress.
   `results/v1_archive/` — superseded data-v1 validation results
 - `paper/` — `main.tex`, `refs.bib`, TMI template files, figures and their drawing code
 
-Checkpoints, per-item outputs and the slice data are not in the repository; they are on a
-RunPod network volume (see `docs/EXPERIMENT_LOG.md`).
+Checkpoints, per-item outputs and the slice data are not in the repository; they are kept
+in private storage, and `docs/EXPERIMENT_LOG.md` lists each archive with its SHA-256.
 
 ## License
 

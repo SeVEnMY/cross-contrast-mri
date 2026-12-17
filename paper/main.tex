@@ -9,10 +9,9 @@
 \usepackage{xcolor}
 \usepackage{url}
 % ---------------------------------------------------------------------------
-% DRAFT MARKS. \nrf marks a citation whose paper has not yet been read in full
-% (only its record or abstract was checked). Remove the marks before submission
-% by replacing the definition with \newcommand{\nrf}{}.
-\newcommand{\nrf}{\textsuperscript{\textcolor{red}{\dag}}}
+% \nrf marked citations not yet read in full; it prints nothing in the
+% submitted version. docs/CITATION_READS.md lists the two still unread.
+\newcommand{\nrf}{}
 \newcommand{\todo}[1]{\textcolor{red}{[#1]}}
 % ---------------------------------------------------------------------------
 \newcommand{\aaa}{a25}
@@ -20,10 +19,10 @@
 {Jiang: Cross-Contrast MRI Synthesis When One Source Contrast Is Corrupted}
 \begin{document}
 \bstctlcite{IEEEexample:BSTcontrol}
+\urldef{\codeurl}\url{https://github.com/SeVEnMY/cross-contrast-mri}
 \title{Cross-Contrast MRI Synthesis When One Source Contrast Is Corrupted}
 \author{Zhangnan Jiang
-\thanks{\todo{Draft of 8 December 2026. Affiliation, funding and author list to be completed.} Code and result files: \todo{repository link}.}
-\thanks{\textcolor{red}{Draft note: a red dagger (\dag) after a citation marks a paper whose full text has not yet been read; only its bibliographic record or abstract was checked.}}}
+\thanks{Z. Jiang is an independent researcher (e-mail: zj2028@nyu.edu). Code and result files are available at \codeurl.}}
 
 \maketitle
 

@@ -243,7 +243,7 @@ detection). Validation split only (58 subjects); nothing in the paper changed.
   as the repo's. Checkpoint hashes matched the archive manifest (a25 a0588c48..., blind
   cdda367e...). Summary: `scripts/edge_check_summary.py` -> `results/v2/edge_check_val.txt`.
 - CPU pod `ccmri-edge` (2 vCPU, 8 GB, $0.08/h, EU-RO-1, volume attached), about 10:14-10:58
-  ET, about $0.07 (balance $39.06 -> $38.99). Check 1 took 558 s, check 2 1312 s. Results
+  ET, about $0.07. Check 1 took 558 s, check 2 1312 s. Results
   copied off and checked (numeric leaf count and weighted sum of both JSON files match the
   pod's), scratch folder `/workspace/edge_tmp` deleted, pod terminated.
 - Result, check 1: edge agreement is a weaker detector than LOSO on every non-drop condition
@@ -282,7 +282,7 @@ the paper is unchanged. Plan, criteria and design fixed before the run.
   (gate2-archive version of that script; `policy` identical to the repo's). Stored means
   reproduced exactly (a25 31.116, hyb 31.251, primary 31.582).
 - Pod `ccmri-lsm` (RTX PRO 4000 24 GB, 10 vCPU / 31 GB in the container, $0.57/h + disk,
-  EU-RO-1, volume attached), 11:29-15:36 ET 12-16, about $2.37 (balance $38.99 -> $36.62).
+  EU-RO-1, volume attached), 11:29-15:36 ET 12-16, about $2.37.
   Setup, smoke test (20 steps, 2 conditions) and training took 25 min, evaluation 92 min
   (about 6 min per condition, GPU-bound); the pod then sat idle about 2 h before it was
   terminated (the wrap-up check-in fired but the session paused after copying the results).
@@ -322,8 +322,7 @@ c05ec0c2b0d18d02, `eval_lsm.py` e7de979c0440e5bc), no change after the val resul
 three criteria, (b) against test primary on the same items.
 
 - Pod `ccmri-lsm-test` (RTX PRO 4500 Blackwell 32 GB, 62 GB RAM in the container, $0.73/h
-  with disk, EU-RO-1, volume attached), about 15:46-18:14 ET 12-16, about $1.8 (balance
-  $36.62 -> $34.89). Setup 4 min (archive hashes, code and checkpoint hashes all checked);
+  with disk, EU-RO-1, volume attached), about 15:46-18:14 ET 12-16, about $1.8. Setup 4 min (archive hashes, code and checkpoint hashes all checked);
   evaluation 8338 s (15 conditions x about 553 s, 31,149 items each, all valid); backup
   chained after it (`lsm_test_v2.tar`, BACKUP_OK); results copied and the pod terminated
   about 5 min after the eval ended (self-stop 40 min after backup and a cap watchdog were
@@ -429,7 +428,7 @@ Plan approved before the run (Claude Doc "端到端：LSM 和 a25 联合 fine-tu
   separate question about a25's training length, not about alignment.
 - Pod `ccmri-e2e` (RTX PRO 4500 Blackwell 32 GB, about 24 CPUs, 62 GB RAM, EU-RO-1, volume
   attached, $0.73/h) ran from about 21:14 ET on 12-16 to 03:27 ET on 12-17, about 6.2 h
-  and $4.5 (balance $34.82 -> $30.28). The chain (`run_e2e.sh`: train A, train B, val
+  and $4.5. The chain (`run_e2e.sh`: train A, train B, val
   evals, summary, test of A, final backup) needed no intervention. Results were copied off
   through the JupyterLab contents API; JSON numeric leaves and weighted sums were checked,
   and all four result files are byte-identical to the pod's. The pod was terminated right
@@ -480,7 +479,7 @@ of partial volume remains, and a25 never saw that.
   This is an interpretation, not tested here.
 - Pod `ccmri-frac` (RTX PRO 4500 Blackwell 32 GB, about 10 CPUs, 62 GB RAM, EU-RO-1, volume
   attached, $0.73/h) ran from about 11:13 to 13:17 ET on 12-17, about 2.1 h and $1.5
-  (balance $30.23 -> $28.73). The chain (`run_frac.sh`: train, val eval, summary,
+ . The chain (`run_frac.sh`: train, val eval, summary,
   decision, final backup) needed no intervention. The result files were copied off through
   the JupyterLab contents API; the JSON numeric-leaf count and weighted sum were checked,
   and both files are byte-identical to the pod's. The pod was terminated right after.

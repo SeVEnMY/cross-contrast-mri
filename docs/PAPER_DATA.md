@@ -82,6 +82,12 @@ Fixed on 2026-12-10 (in the repo and on Overleaf; the paper still fits 10 pages)
    the clean-input offset elsewhere: Table IV "none (within 0.05 dB; first data version)" ->
    "small: <=0.30 dB (val.)"; Robustness sentence rewritten with these numbers. Still 10 pages.
 
+10. **Submission front matter (2026-12-17).** First-page footnote: sole author, independent
+   researcher, zj2028@nyu.edu, code link to this repository (made public). Draft note
+   removed; `\nrf` prints nothing. 33 of the 35 daggered citations were read in full
+   (`docs/CITATION_READS.md`); studholme1999 and efron1993 could not be obtained and stay
+   cited as checked against their records only. Still 10 pages.
+
 Every number in the paper now has a source file in the repo.
 
 ## Tables

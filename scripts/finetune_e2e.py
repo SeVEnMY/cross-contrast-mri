@@ -18,13 +18,19 @@ Two arms, same data, schedule and seed:
 Data: a25's own recipe (context.ContextTrainDataset with its config: anchor
 sampling, misalignment only on the non-anchor source), windows of half-width
 W = 6 so that every re-centring keeps 7 slices; the sampling stream continues
-a25's (epochs 20, 21, ...). Fixed schedule, last checkpoint: nothing is
+a25's (epochs 20, 21, ...). --frac-prob p: a misaligned sample takes, with
+probability p, a non-integer offset U(0, --frac-max) instead (same sign;
+context.frac_shift / window_frac, the interpolation of the eval-only
+misalign_f conditions). The choice has its own generator, so with p = 0 the
+data are those of the integer-only runs (EXPERIMENT_LOG 16e). Fixed schedule, last checkpoint: nothing is
 selected on validation. Saves runs/<run>/best.pt (a25 format, so
 eval_anchor.load reads it; it is the last step, not a selection) and
 runs/<run>/lsm.pt (slice_match.load_matcher format).
 
     python scripts/finetune_e2e.py --arm joint --run e2e_joint_seed0
     python scripts/finetune_e2e.py --arm frozen --run e2e_frozen_seed0
+    python scripts/finetune_e2e.py --arm frozen --run e2e_frac_seed0 \
+        --frac-prob 0.5
 """
 import argparse
 import copy
@@ -43,8 +49,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from context import (ContextTrainDataset, corrupt_window,      # noqa: E402
-                     misalign_shift, window)
-from data import MISALIGN, read_split                          # noqa: E402
+                     frac_shift, misalign_shift, window, window_frac)
+from data import MISALIGN, MISALIGN_MAX_SLICES, read_split     # noqa: E402
 from eval_ctx import hybrid_input                              # noqa: E402
 from metrics import ssim_loss                                  # noqa: E402
 from reliability import load_checkpoint_model                  # noqa: E402
@@ -60,7 +66,12 @@ class E2ETrainDataset(ContextTrainDataset):
     """ContextTrainDataset.__getitem__ (same random stream) with the offset
     label of the other source (index WM - shift, as in
     slice_match.MatchTrainDataset) and a CE weight (0 for a dropped other
-    source). Returns (x, y, target, code, label, weight)."""
+    source). Returns (x, y, target, code, label, weight). frac_prob: see
+    the module docstring; the label of a non-integer shift is its nearest
+    integer offset."""
+
+    frac_prob = 0.0
+    frac_max = float(MISALIGN_MAX_SLICES)
 
     def __getitem__(self, idx):
         Wd = self.W
@@ -92,6 +103,16 @@ class E2ETrainDataset(ContextTrainDataset):
                                             sign)
                 wins[k] = window(self.store, idx, src[k], shift, Wd)
                 anchor = 1 - k
+                if self.frac_prob > 0:
+                    h = np.random.default_rng([self.seed, self.epoch, idx,
+                                               4242])
+                    if h.random() < self.frac_prob:
+                        m = float(h.uniform(0.0, self.frac_max))
+                        shift = frac_shift(self.store, idx, m, sign)
+                        wins[k] = window_frac(self.store, idx, src[k], shift,
+                                              Wd)
+                        sev = m / MISALIGN_MAX_SLICES
+        self._last = (art, shift)
         if flipped:
             y = y[:, :, ::-1]
             wins = [w[:, :, ::-1] for w in wins]
@@ -101,7 +122,7 @@ class E2ETrainDataset(ContextTrainDataset):
         x = np.ascontiguousarray(np.concatenate(wins, axis=0))
         code = np.zeros(2, dtype=np.float32)
         code[anchor] = 1.0
-        label = WM - int(shift)
+        label = WM - int(round(shift))
         assert 0 <= label <= 2 * WM, (shift, label)
         return (torch.from_numpy(x), torch.from_numpy(np.ascontiguousarray(y)),
                 target, torch.from_numpy(code), label, weight)
@@ -154,6 +175,8 @@ def main():
     ap.add_argument("--warmup", type=int, default=200)
     ap.add_argument("--weight-decay", type=float, default=1e-4)
     ap.add_argument("--ce-weight", type=float, default=1.0)
+    ap.add_argument("--frac-prob", type=float, default=0.0)
+    ap.add_argument("--frac-max", type=float, default=float(WM))
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--limit-train-subjects", type=int, default=None)
     ap.add_argument("--num-workers", type=int, default=12)
@@ -199,6 +222,7 @@ def main():
                          seed=args.seed, p_clean=t2["p_clean"],
                          p_drop=t2["p_drop"], min_severity=t2["min_severity"],
                          artifacts=tuple(t2["artifacts"]), context=W)
+    ds.frac_prob, ds.frac_max = args.frac_prob, args.frac_max
     steps_per_epoch = len(ds) // args.batch_size
     total = steps_per_epoch * args.epochs
     if args.max_steps:

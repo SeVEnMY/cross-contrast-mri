@@ -439,6 +439,55 @@ Plan approved before the run (Claude Doc "端到端：LSM 和 a25 联合 fine-tu
   `results/v2/e2e_{val,test}.{json,txt}`. Checkpoints of both arms, train logs, per-item
   NPZ and logs are in `e2e_v2.tar` on the volume.
 
+### 16e. Arm C: non-integer offsets in training (12-17)
+
+Plan approved before the run (Claude Doc "Arm C：训练加入连续 offset，针对半 slice 错位（val 定，test 确认）").
+It targets the largest remaining gap: the half-slice conditions misalign_f05/f15/f25
+are about 1.26 dB below clean, because after the LSM's nearest-integer pick half a slice
+of partial volume remains, and a25 never saw that.
+
+- Code: `scripts/finetune_e2e.py --frac-prob 0.5`. Half of the misaligned training
+  samples take a non-integer offset U(0, 3) with the same sign, built with
+  `context.frac_shift` / `window_frac` (the interpolation the eval-only misalign_f
+  conditions use). A separate generator makes this choice, so with `--frac-prob 0` the data
+  are byte-identical to arms A and B. Arm C is otherwise arm B: LSM frozen, init from a25
+  and the LSM, 3 epochs, lr 5e-5, seed 0, per-net clipping. Reference on val: B (16d,
+  integer offsets only). `scripts/frac_summary.py` compares per item with B, LSM+TB and
+  a25. Group means (fractional 3, integer 12, all 15) weight conditions equally, with a
+  joint subject bootstrap.
+- Criteria fixed before the run (val, C - B): (a) fractional mean >= +0.10 dB with CI above
+  0; (b) integer mean >= -0.02 dB and no integer condition below -0.05. Test only if both
+  held.
+- Checks: `scripts/check_frac.py`. With `--frac-prob 0`, 64 of 64 samples are identical to
+  the integer-only dataset. With `--frac-prob 1`, 98 of 98 misaligned samples have
+  non-integer shifts (|shift| 0.02-2.99, median 1.56). The 30-step smoke run and the
+  checkpoint round trip were clean.
+- Training: 38.8 min (0.33 s per step).
+- Val (`results/v2/frac_val.txt`): mean(15) C 31.875, B 31.859, LSM+TB 31.815, primary
+  31.582, a25 31.116. Pick accuracy is identical to B (same frozen LSM).
+  - Fractional: C - B is +0.086 [+0.072, +0.102] (f05 +0.084, f15 +0.088, f25 +0.088).
+    C - LSM+TB is +0.049.
+  - Integer: C - B is -0.0026 [-0.0043, -0.0009]; worst is motion/sev at -0.005. C -
+    LSM+TB is +0.062.
+  - All 15: C - B is +0.015 [+0.012, +0.019].
+  - Criteria: (a) not met (+0.086 is below +0.10; the CI upper end is +0.102); (b) met. So
+    C was not run on test, and these are val numbers only.
+- Reading: training on partial-volume shifts helps the half-slice conditions by about
+  0.09 dB, at a cost of about 0.003 dB elsewhere. That is under 7% of the 1.3 dB gap
+  between the half-slice conditions and clean (C: f25 31.300 vs clean 32.600). The gap
+  looks mostly like missing information (the right slice is not in the input, and
+  interpolated neighbours cannot restore it) rather than a training-distribution mismatch.
+  This is an interpretation, not tested here.
+- Pod `ccmri-frac` (RTX PRO 4500 Blackwell 32 GB, about 10 CPUs, 62 GB RAM, EU-RO-1, volume
+  attached, $0.73/h) ran from about 11:13 to 13:17 ET on 12-17, about 2.1 h and $1.5
+  (balance $30.23 -> $28.73). The chain (`run_frac.sh`: train, val eval, summary,
+  decision, final backup) needed no intervention. The result files were copied off through
+  the JupyterLab contents API; the JSON numeric-leaf count and weighted sum were checked,
+  and both files are byte-identical to the pod's. The pod was terminated right after.
+- Files: `scripts/finetune_e2e.py` (`--frac-prob`, `--frac-max`), `scripts/frac_summary.py`,
+  `scripts/check_frac.py`, `results/v2/frac_val.{json,txt}`. The checkpoint, train log,
+  per-item NPZ and logs are in `frac_v2.tar` on the volume.
+
 ## Archives on the RunPod network volume
 
 Volume `ccmri-v2-archive` (ID `ixarjvnfvk`, EU-RO-1, 30 GB), directory `/ccmri_v2/`, with
@@ -461,3 +510,4 @@ recommend the volume for long-term storage: keep a second copy.
 | `lsm_test_v2.tar` | small | slice matcher test eval: log, test JSON + per-item NPZ, setup log, MANIFEST | 9f4285d1f55167e6 |
 | `lsm_tb_v2.tar` | small | tie-break toward offset 0: result JSON and text, script, MANIFEST | 355df1f5387e6fd9 |
 | `e2e_v2.tar` | not checked | end-to-end fine-tune: a25 best.pt (last step) and lsm.pt of the joint and frozen arms, train logs, val/test eval JSON + per-item NPZ, summaries, code, logs, MANIFEST | abd24b380688e6db |
+| `frac_v2.tar` | not checked | arm C (non-integer offsets in training): a25 best.pt (last step) and lsm.pt, train log, val eval JSON + per-item NPZ, summary, code, logs, MANIFEST | 6a4f68ca5201f856 |

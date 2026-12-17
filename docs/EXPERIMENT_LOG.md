@@ -383,6 +383,62 @@ Fix for the stack-edge misses of 16/16b, computed from the stored per-item resul
   46d58b14335c2aa4, same as on the pod). The JSON (per-eps val grid, per-condition results
   with CIs; 9fef41baea7dd4c4) is in `lsm_tb_v2.tar` on the volume.
 
+### 16d. End-to-end fine-tune of LSM and a25, with a control (12-16/17)
+
+Plan approved before the run (Claude Doc "端到端：LSM 和 a25 联合 fine-tune，带对照组，先 val 后 test").
+
+- Code: `scripts/finetune_e2e.py`. The pair runs as at evaluation: the LSM picks
+  an offset (`slice_match.pick_offset`, ties to 0), `eval_ctx.hybrid_input` re-centres the
+  other source's window, and a25 reads it. Arm A (joint): both nets train, straight-through
+  (the forward pass uses the hard pick, the gradient reaches the LSM through the
+  softmax-weighted sum of the 7 re-centred inputs), loss L1 + (1 - SSIM) + 1.0 CE(offset).
+  Arm B (frozen, control): the LSM is frozen, and a25 trains on its hard picks with
+  L1 + (1 - SSIM). Both arms: init from a25 `nafnet32_ctx3_anchor_seed0` and LSM `lsm_seed0`,
+  a25's own data recipe (W = 6 windows so every re-centring keeps 7 slices; sampling epochs
+  20-22), 3 epochs = 6,765 steps, batch 16, AdamW wd 1e-4, a25 lr 5e-5 (LSM 1e-4 in A),
+  warmup 200, cosine to 1e-6, bf16, seed 0. Last step saved as `best.pt` (not selected).
+  Evaluation: `scripts/eval_lsm.py --tiebreak` with the fine-tuned pair, on the same items
+  and windows as the stored results; `scripts/e2e_summary.py` compares per item with a25,
+  LSM+TB (16c) and the other arm.
+- One change from the plan, made after the smoke test and before the full run: each net's
+  gradient is clipped on its own (norm 1). In the smoke test both arms showed batch-mean CE
+  around 2.7 from a few over-confident items, and a shared clip would have shrunk a25's step
+  in A only.
+- Checks before the run: archive and code hashes; 30 steps per arm (finite losses,
+  checkpoint round trip exact); the original pair with `--tiebreak` on val (stride 97)
+  reproduces the stored LSM+TB, with 0 offset mismatches of 4,830 and |d| <= 0.014 dB.
+- Training: A 40.7 min, B 38.8 min (0.34 / 0.33 s per step).
+- Val (`results/v2/e2e_val.txt`), equal-weight mean over 15 conditions: a25 31.116,
+  primary 31.582, LSM+TB 31.815, A 31.859, B 31.859.
+  - A - LSM+TB is +0.0445 [+0.039, +0.050]. It is +0.050 to +0.075 on the 12 integer
+    conditions (every CI above 0) and -0.035 to -0.037 on f05/f15/f25 (CIs below 0).
+  - A - B is +0.0001 [-0.0016, +0.0018]. Per condition |A - B| <= 0.003, and every CI
+    includes 0. Pick accuracy is the same in both arms (clean 0.999; motion/ghosting sev about
+    0.97).
+  - Pre-set criteria: (i) A above LSM+TB: met. (ii) No condition below -0.05: met; worst is
+    f05 at -0.037. (iii) A above B with the CI above 0: not met. So only A went to test.
+- Test (`results/v2/e2e_test.txt`), A only: mean 31.927 vs LSM+TB 31.886, primary
+  31.650, a25 31.204.
+  - A - LSM+TB is +0.041 [+0.036, +0.045]. Integer conditions +0.044 to +0.072, every CI
+    above 0; f05/f15/f25 -0.037 to -0.038, CIs below 0. On f05, A is 0.020 below a25.
+- Reading: the gain over LSM+TB comes from three more epochs of a25 at a low learning
+  rate, and the frozen control gets all of it. Training the matcher jointly adds nothing
+  measurable. The extra fine-tuning sees integer offsets only, and it costs about
+  0.035 dB on the fractional (half-slice) conditions. The two-stage pipeline (LSM with ties
+  to 0, then a25) needs no end-to-end training. A longer or restarted a25 schedule is a
+  separate question about a25's training length, not about alignment.
+- Pod `ccmri-e2e` (RTX PRO 4500 Blackwell 32 GB, about 24 CPUs, 62 GB RAM, EU-RO-1, volume
+  attached, $0.73/h) ran from about 21:14 ET on 12-16 to 03:27 ET on 12-17, about 6.2 h
+  and $4.5 (balance $34.82 -> $30.28). The chain (`run_e2e.sh`: train A, train B, val
+  evals, summary, test of A, final backup) needed no intervention. Results were copied off
+  through the JupyterLab contents API; JSON numeric leaves and weighted sums were checked,
+  and all four result files are byte-identical to the pod's. The pod was terminated right
+  after.
+- Files: `scripts/finetune_e2e.py`, `scripts/e2e_summary.py`, `scripts/check_tb.py`,
+  `scripts/eval_lsm.py` (`--tiebreak`), `slice_match.pick_offset`,
+  `results/v2/e2e_{val,test}.{json,txt}`. Checkpoints of both arms, train logs, per-item
+  NPZ and logs are in `e2e_v2.tar` on the volume.
+
 ## Archives on the RunPod network volume
 
 Volume `ccmri-v2-archive` (ID `ixarjvnfvk`, EU-RO-1, 30 GB), directory `/ccmri_v2/`, with
@@ -404,3 +460,4 @@ recommend the volume for long-term storage: keep a second copy.
 | `lsm_v2.tar` | small (16 files) | slice matcher pilot: `runs/lsm_seed0` (last.pt, train.log), train/eval logs, val JSON + per-item NPZ, code, setup logs, MANIFEST | in `SHA256SUMS` (checked on write; not copied here) |
 | `lsm_test_v2.tar` | small | slice matcher test eval: log, test JSON + per-item NPZ, setup log, MANIFEST | 9f4285d1f55167e6 |
 | `lsm_tb_v2.tar` | small | tie-break toward offset 0: result JSON and text, script, MANIFEST | 355df1f5387e6fd9 |
+| `e2e_v2.tar` | not checked | end-to-end fine-tune: a25 best.pt (last step) and lsm.pt of the joint and frozen arms, train logs, val/test eval JSON + per-item NPZ, summaries, code, logs, MANIFEST | abd24b380688e6db |

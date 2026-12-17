@@ -241,6 +241,22 @@ def main():
         f"total_min={(time.time()-t0)/60:.1f} -> {run_dir/'last.pt'}")
 
 
+TIE = 1e-6
+
+
+def pick_offset(prob, tiebreak=True, tie=TIE):
+    """Offset (-WM..WM) picked from the matcher's softmax (B, 2WM+1).
+    tiebreak: offset 0 when its probability is within tie of the
+    maximum. Identical candidates (window positions clamped at the stack
+    edge) always tie and argmax would take the first, -WM
+    (EXPERIMENT_LOG 16-16c)."""
+    off = prob.argmax(1).long() - WM
+    if tiebreak:
+        t = (prob.max(1).values - prob[:, WM]) <= tie
+        off = torch.where(t, torch.zeros_like(off), off)
+    return off
+
+
 def load_matcher(path, dev):
     ck = torch.load(path, map_location=dev)
     m = SliceMatcher(ch=tuple(ck["config"]["channels"])).to(dev)

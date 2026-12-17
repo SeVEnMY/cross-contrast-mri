@@ -27,6 +27,10 @@ stricter gate's (31.582 on the full validation split); (c) no condition
 more than 0.10 dB below a25.
 
     python scripts/eval_lsm.py --lsm runs/lsm_seed0/last.pt --split val
+
+--tiebreak picks offset 0 at exact ties (slice_match.pick_offset); --a25 and
+--lsm also take the fine-tuned pair of scripts/finetune_e2e.py
+(--a25 <run> --lsm runs/<run>/lsm.pt).
 """
 import argparse
 import json
@@ -48,7 +52,8 @@ from eval_anchor import boot_ci, load                           # noqa: E402
 from eval_ctx import hybrid_input                               # noqa: E402
 from eval_uncertainty_full import mmean                         # noqa: E402
 from fit_reselect_gate import load as load_ref, policy          # noqa: E402
-from slice_match import WM, load_matcher, pair_id               # noqa: E402
+from slice_match import (WM, load_matcher, pair_id,              # noqa: E402
+                         pick_offset)
 from train_task2 import autocast                                # noqa: E402
 
 W = 6            # dataset half-width of the hybrid evaluation (3 + WM)
@@ -71,7 +76,7 @@ def conditions():
 
 
 @torch.no_grad()
-def run_condition(lsm, a25, ds, idx, dev, bs, nw):
+def run_condition(lsm, a25, ds, idx, dev, bs, nw, tiebreak=False):
     dl = DataLoader(Subset(ds, idx), batch_size=bs, shuffle=False,
                     num_workers=nw)
     n_w = 2 * W + 1
@@ -93,7 +98,7 @@ def run_condition(lsm, a25, ds, idx, dev, bs, nw):
             with autocast(dev):
                 s = lsm(ref, cands, pair_id(target, anc)).float()
             prob = s.softmax(1)
-            off = s.argmax(1).long() - WM
+            off = pick_offset(prob, tiebreak)
             xh = hybrid_input(x, W, n_w, anc, off, WM)
             code = torch.zeros(n, 2, device=dev)
             code[ar, anc] = 1.0
@@ -134,6 +139,9 @@ def main():
     p.add_argument("--num-workers", type=int, default=10)
     p.add_argument("--device", default="cuda")
     p.add_argument("--out", default=None)
+    p.add_argument("--tiebreak", action="store_true",
+                   help="offset 0 when p(0) is within 1e-6 of the maximum "
+                        "(slice_match.pick_offset; EXPERIMENT_LOG 16c)")
     p.add_argument("--no-ref", action="store_true",
                    help="skip the stored-run comparison (smoke tests)")
     args = p.parse_args()
@@ -179,7 +187,7 @@ def main():
     tag = args.out or str(ROOT / "runs" / f"lsm_{args.split}")
     out_json, out_npz = Path(tag + ".json"), Path(tag + ".npz")
     summ = {"split": args.split, "lsm": args.lsm, "a25": args.a25,
-            "stride": args.stride, "n_subjects": len(subjects),
+            "tiebreak": bool(args.tiebreak), "stride": args.stride, "n_subjects": len(subjects),
             "gate_primary": gate, "conditions": {}}
     npz = {}
     for name, cond in conds:
@@ -188,7 +196,7 @@ def main():
                                 return_shift=True, seed_context=SEED_W)
         assert ds.items == probe.items
         o = run_condition(lsm, a25, ds, idx, dev, args.batch_size,
-                          args.num_workers)
+                          args.num_workers, args.tiebreak)
         vsub = o.pop("_valid")
         assert np.array_equal(vsub, valid_full[idx]), name
         pos = pos_full[idx][vsub]

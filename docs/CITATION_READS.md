@@ -1,10 +1,10 @@
 # Citation reads
 
 Status of the citations that `paper/main.tex` marked with the red dagger
-(`\nrf`, "not read in full") as of 2026-12-15. A citation loses its dagger once
+(`\nrf`, "not read in full") as of 2026-12-17 (first pass 2026-12-15). A citation loses its dagger once
 the paper's methods and results were read against the sentence that cites it.
 
-## Read in full (dagger removed, 26)
+## Read in full (dagger removed, 26 on 2026-12-15, 7 more on 2026-12-17)
 
 | Key | Version read | Citing claim holds? |
 |---|---|---|
@@ -34,10 +34,19 @@ the paper's methods and results were read against the sentence that cites it.
 | chen2022nafnet | arXiv 2204.04676v4 | yes: width 32 is the paper's default |
 | ronneberger2015 | arXiv 1505.04597v1 | yes |
 | zamir2022 | arXiv 2111.09881v2 | yes |
+| maes1997 | publisher PDF (IEEE Xplore, NYU access) | yes: MI proposed as the matching criterion for multimodality (CT/MR/PET) rigid registration |
+| viola1997 | publisher PDF (IJCV, NYU access) | yes: alignment by maximising MI, incl. MR-MR registration |
+| pluim2003 | publisher PDF (IEEE Xplore, NYU access) | yes: survey; MI became the most investigated measure for medical image registration. It also describes Studholme's normalised MI as less sensitive to overlap (supports the studholme1999 sentence second-hand) |
+| mattes2003 | publisher PDF (IEEE Xplore, NYU access) | yes: MI with B-spline Parzen-window joint histogram (50 bins), closed-form gradient, multiresolution, rigid stage before deformable; the formulation behind SimpleITK's Mattes MI metric |
+| sled1998 | publisher PDF (IEEE Xplore, NYU access) | yes: N3 models nonuniformity as a smooth multiplicative field (v = u f + n) |
+| field2007 | publisher PDF (JRSS-B via EBSCO, NYU access) | yes: the cluster bootstrap (resampling whole clusters) gives consistent variance estimates as the number of clusters grows, under both the random-effect and the transformation model; their simulations show it underestimates with 5 or 15 clusters, far fewer than our 58 / 116 subjects |
+| oliveira2026ohana | publisher PDF (IEEE Xplore, CBMS 2026, NYU access) | yes, both sentences: synthetic motion / aliasing / susceptibility / noise artifacts and a four-contrast correction network (MC2-Net extension) in a federated setting |
 
-## Still not read in full (dagger kept, 9)
+## Still not read in full (dagger kept, 2)
 
-No lawful free full text found (OpenAlex, publisher, repositories, web search):
-maes1997, viola1997, pluim2003, studholme1999, mattes2003, sled1998,
-efron1993 (book), field2007, oliveira2026ohana. Their abstracts agree with the
-citing sentences; they need the PDFs (NYU library) before the daggers go.
+studholme1999 (Pattern Recognition 32(1)) and efron1993 (book). No lawful free
+full text was found, and the 2026-12-17 batch of NYU PDFs did not include them.
+Their records agree with the citing sentences; pluim2003, now read, describes
+studholme1999's normalised MI as less sensitive to overlap. The dagger after
+`\cite{efron1993,field2007}` marks the group because efron1993 is unread;
+field2007 itself has been read.

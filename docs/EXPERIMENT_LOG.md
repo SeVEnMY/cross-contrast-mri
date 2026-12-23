@@ -478,14 +478,103 @@ of partial volume remains, and a25 never saw that.
   interpolated neighbours cannot restore it) rather than a training-distribution mismatch.
   This is an interpretation, not tested here.
 - Pod `ccmri-frac` (RTX PRO 4500 Blackwell 32 GB, about 10 CPUs, 62 GB RAM, EU-RO-1, volume
-  attached, $0.73/h) ran from about 11:13 to 13:17 ET on 12-17, about 2.1 h and $1.5
- . The chain (`run_frac.sh`: train, val eval, summary,
+  attached, $0.73/h) ran from about 11:13 to 13:17 ET on 12-17, about 2.1 h and $1.5. The chain (`run_frac.sh`: train, val eval, summary,
   decision, final backup) needed no intervention. The result files were copied off through
   the JupyterLab contents API; the JSON numeric-leaf count and weighted sum were checked,
   and both files are byte-identical to the pod's. The pod was terminated right after.
 - Files: `scripts/finetune_e2e.py` (`--frac-prob`, `--frac-max`), `scripts/frac_summary.py`,
   `scripts/check_frac.py`, `results/v2/frac_val.{json,txt}`. The checkpoint, train log,
   per-item NPZ and logs are in `frac_v2.tar` on the volume.
+
+## 17. Is per-slice re-selection needed? Pooling MI over the series (12-23)
+
+A review of the paper (12-22) noted that no baseline uses the whole volume, while the
+data preparation itself aligns every subject with a 3D rigid registration. Two checks from
+the stored per-item results (no network run), each with a reading fixed before the run.
+
+### 17a. One displacement for the whole series
+
+`scripts/volume_mi.py`, results `results/v2/volume_mi.{txt,json}`. The stored per-slice NMI
+of `gate2_v2.tar` is averaged over the slices of a series (subject, anchor contrast, other
+contrast, signed shift: median 45 slices without and 22 with a shift) and one offset is
+picked for all of them.
+
+- Reading fixed before the run: if the pooled pick is right for >= 98% of the items in clean
+  and misalign1-3 (test), a displacement shared by the whole series is solved by pooling,
+  and the difficulty of the benchmark comes from deciding per slice. **Met**: 0.996 /
+  0.990 / 0.992 / 0.998, against 0.821 / 0.821 / 0.821 / 0.911 per slice.
+- Test PSNR (a25 network):
+
+  | condition | a25 | primary (paper) | LSM + tie-break | volume-level MI |
+  | --- | --- | --- | --- | --- |
+  | clean | 32.593 | 32.562 | 32.592 | 32.582 |
+  | misalign1 | 30.561 | 31.293 | 32.576 | 32.564 |
+  | misalign2 | 29.987 | 31.856 | 32.582 | 32.571 |
+  | misalign3 | 29.506 | 32.233 | 32.589 | 32.589 |
+  | mean of 15 | 31.204 | 31.650 | 31.886 | 31.865 |
+
+  Volume-level MI minus primary: +1.271 / +0.715 / +0.356 dB at 1 / 2 / 3 slices, and it is
+  not below primary by more than 0.03 dB in any condition (half-slice offset: -0.028).
+- Per-slice MI errors are shared by neighbouring slices: pooling 5 or 15 consecutive stored
+  slices gives only 0.849 or 0.875 on clean; the whole series is needed.
+- Only a displaced T1 can occur in IXI (PD and T2 share their geometry). On those items
+  primary - a25 is +0.433 / +1.226 / +1.793 dB, against +0.732 / +1.870 / +2.728 on all.
+- Wrong anchor under misalignment: primary is 2.67 / 4.19 / 4.51 dB below blind.
+- Detection of misalignment against clean: the MI margin is better than LOSO at 1 slice
+  (AUROC 0.935 vs 0.867; true positives 0.792 vs 0.404 at the threshold with 5% false
+  positives on clean val). It does not see the artifacts (AUROC 0.50-0.57), LOSO does
+  (up to 0.930).
+- Half-pixel hypothesis for the header offset (predicted |tx| about 0.47 mm at Guys and HH
+  and 0 at IOP; ty about 0; |tz| about 0.47 mm): medians tx -0.53 / -0.42 / -0.17, ty
+  +0.04 / +0.40 / +0.02, tz -0.28 / -0.62 / +1.90 mm. tx fits; ty at HH and tz do not. Not
+  confirmed; it stays out of the paper.
+
+### 17b. Only a block of the series displaced
+
+`scripts/block_mi.py`, results `results/v2/block_mi.{txt,json}`. A contiguous block (10-100%
+of the stored slices of a series) takes the results of misalign1-3, the rest those of clean.
+Added to the per-slice and whole-series picks: a Potts path (dynamic programming, one
+offset per slice with a price per change and per non-zero offset, both fitted on val: 0.02
+and 0.002, inside the grid).
+
+- Reading fixed before the run: learned per-slice matching has a use that pooling does not
+  cover if, on test, LSM + tie-break beats Potts by >= 0.1 dB with the CI above 0 for at
+  least one displacement at a block of half the series or less. **Met** in all 9 scenes:
+  +0.211 to +0.575 dB, lowest CI bound +0.178.
+- Test PSNR over all slices of the series:
+
+  | displaced | block | a25 | primary | whole series | Potts | LSM + tie-break |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | 1 slice | 25% | 32.093 | 32.244 | 32.037 | 32.175 | 32.588 |
+  | 1 slice | 50% | 31.590 | 31.940 | 31.586 | 32.012 | 32.587 |
+  | 2 slices | 50% | 31.309 | 32.251 | 30.981 | 32.170 | 32.588 |
+  | 3 slices | 50% | 31.076 | 32.416 | 30.857 | 32.298 | 32.590 |
+  | 1 slice | 100% | 30.561 | 31.293 | 32.559 | 32.019 | 32.576 |
+
+  LSM + tie-break stays at 32.58-32.59 dB in every scene; one offset for the series falls
+  below a25 when half of the series is displaced.
+- Limits: (1) the stored series hold about a quarter of the slices, so pooling has less to
+  work with than in a full volume; 17a suggests that denser neighbours add little, but this
+  was not run. (2) At the edge of a block the stored candidate slices assume that the
+  neighbours moved too. (3) A displaced block of sagittal slices is what a movement leaves
+  in a series acquired slice by slice in that plane. IXI's PD and T2 are axial, so this is a
+  simulation, not a situation of this dataset. (4) Synthetic, integer offsets, right anchor.
+
+### 17c. Reading for the paper
+
+- For the scenario the paper describes (a series displaced as a whole) a standard pooled MI
+  search is better than the proposed per-slice re-selection with its gate. The paper has to
+  report it as a baseline.
+- Per-slice matching is useful where one offset per series is wrong. There the learned
+  matcher is the method that works. The paper's MI re-selection with the gate is 0.07-0.16
+  dB better than the Potts path for blocks up to a quarter of the series, and worse for
+  blocks of three quarters or more.
+- LOSO remains the only one of the two scores that sees the artifacts; for misalignment the
+  MI margin is the better detector.
+- Pod `ccmri-volume-mi` (CPU, 2 vCPU, 8 GB, EU-RO-1, volume attached, $0.08/h) ran about 10
+  min on 12-23, under $0.02. Scripts were fetched from this repository by commit and
+  hash-checked; the archives were hash-checked before extraction; the result files here are
+  byte-identical to the pod's. The pod was terminated right after the backup.
 
 ## Archives on the RunPod network volume
 
@@ -510,3 +599,5 @@ recommend the volume for long-term storage: keep a second copy.
 | `lsm_tb_v2.tar` | small | tie-break toward offset 0: result JSON and text, script, MANIFEST | 355df1f5387e6fd9 |
 | `e2e_v2.tar` | not checked | end-to-end fine-tune: a25 best.pt (last step) and lsm.pt of the joint and frozen arms, train logs, val/test eval JSON + per-item NPZ, summaries, code, logs, MANIFEST | abd24b380688e6db |
 | `frac_v2.tar` | not checked | arm C (non-integer offsets in training): a25 best.pt (last step) and lsm.pt, train log, val eval JSON + per-item NPZ, summary, code, logs, MANIFEST | 6a4f68ca5201f856 |
+| `volume_mi_v2.tar` | small | volume-level MI baseline (17a): text, JSON, script, `qc_v2.json`, MANIFEST | 248b806c3aa08d78 |
+| `block_mi_v2.tar` | small | displaced blocks (17b): text, JSON, scripts, MANIFEST | f2d9d9f074c058f0 |

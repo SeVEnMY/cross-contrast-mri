@@ -441,6 +441,9 @@ def build_model(name, in_ch=2, out_ch=1):
         return NAFNet(in_ch=in_ch, out_ch=out_ch, width=32)
     if name == "restormer":
         return Restormer(in_ch=in_ch, out_ch=out_ch, dim=48)
+    if name in ("aginet", "resunet"):       # AGI-Net and its plain ResUNet (published.py)
+        from published import AGINet
+        return AGINet(in_ch=in_ch, out_ch=out_ch, rolling=name == "aginet")
     raise ValueError(f"unknown model {name!r}")
 
 

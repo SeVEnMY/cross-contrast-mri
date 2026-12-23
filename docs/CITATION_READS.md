@@ -51,11 +51,10 @@ the paper's methods and results were read against the sentence that cites it.
 | ma2026mscnet | preprint, most pages | yes: restores a degraded prostate sequence with help from the other contrasts |
 | simonovsky2016 | full text | yes: CNN similarity trained on aligned and misaligned T1-T2 patches of IXI, better than mutual information in deformable registration |
 | chartsias2021 | arXiv version 5, most pages | yes: learned weights for candidate slice pairs, trained with the segmentation |
+| kim1999 | CORE copy of the published paper, through a fetch tool's account of the full text | yes: every EPI slice of the series is registered on its own into the anatomical volume (rigid, 6 parameters), with mutual information as the criterion |
+| zhang2018lpips | arXiv 1801.03924v2, all pages except part of the related work and the dataset section | yes: defines LPIPS, with AlexNet as one of the backbones |
 
-## Still not read in full (dagger kept, 4)
-
-kim1999 (Magn. Reson. Med. 41(5)) and zhang2018lpips (CVPR 2018), added on 2026-12-23, were
-checked against their records only. The other two:
+## Still not read in full (dagger kept, 2)
 
 
 studholme1999 (Pattern Recognition 32(1)) and efron1993 (book). No lawful free

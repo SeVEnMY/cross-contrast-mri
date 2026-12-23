@@ -1,0 +1,179 @@
+# Volume-level MI re-selection from stored per-item results (scripts/volume_mi.py). Nothing fitted; seed 0.
+# acc: share of items whose pick is the right slice (|pick + shift| <= 0.5). Diffs: mean [95% subject-cluster bootstrap CI].
+
+## val: pick accuracy and PSNR (a25 network; vol = volume-level MI, no gate)
+cond                n   grp   sl acc_slice  acc_vol |     a25     hyb primary  lsm_tb     vol | appr_g appr_b
+clean           15597   348   45     0.817    1.000 |  32.530  31.891  32.510  32.528  32.530 |  0.000  0.000
+misalign1       15597   696   22     0.817    0.997 |  30.460  31.886  31.200  32.515  32.522 |  0.001  0.178
+misalign2       15597   696   22     0.817    0.995 |  29.867  31.896  31.761  32.520  32.512 |  0.003  0.178
+misalign3       15597   696   22     0.912    0.998 |  29.374  32.220  32.157  32.526  32.529 |  0.001  0.092
+rician/sev      15597   348   45     0.740    0.989 |  31.478  30.334  31.391  31.473  31.422 |  0.009  0.006
+motion/sev      15597   348   45     0.714    0.998 |  30.640  30.032  30.540  30.633  30.637 |  0.001  0.000
+bias/sev        15597   348   45     0.813    1.000 |  31.806  31.216  31.761  31.804  31.806 |  0.000  0.000
+ghosting/sev    15597   348   45     0.714    1.000 |  31.799  31.000  31.686  31.789  31.799 |  0.000  0.000
+rician/mod      15597   348   45     0.779    0.992 |  31.888  30.905  31.792  31.886  31.869 |  0.006  0.000
+motion/mod      15597   348   45     0.769    1.000 |  31.523  30.903  31.483  31.521  31.523 |  0.000  0.000
+bias/mod        15597   348   45     0.814    1.000 |  32.147  31.537  32.115  32.146  32.147 |  0.000  0.000
+ghosting/mod    15597   348   45     0.759    1.000 |  32.144  31.378  32.087  32.141  32.144 |  0.000  0.000
+misalign_f05    15597   696   22     0.959    1.000 |  31.227  31.177  31.224  31.243  31.197 |  0.268  0.235
+misalign_f15    15597   696   22     0.959    1.000 |  30.156  31.179  30.898  31.247  31.179 |  0.454  0.450
+misalign_f25    15597   696   22     0.983    1.000 |  29.695  31.206  31.132  31.250  31.206 |  0.433  0.444
+mean(15)  blind 30.038  oracle 30.994  a25 31.116  hyb 31.251  primary 31.582  lsm_tb 31.815  vol 31.802
+## val: vol minus
+  clean          a25 +0.000 [+0.000,+0.000]   primary +0.020 [+0.010,+0.031]   lsm_tb +0.002 [+0.000,+0.004]
+  misalign1      a25 +2.062 [+1.984,+2.141]   primary +1.322 [+1.205,+1.431]   lsm_tb +0.007 [-0.014,+0.021]
+  misalign2      a25 +2.645 [+2.546,+2.739]   primary +0.751 [+0.637,+0.863]   lsm_tb -0.008 [-0.032,+0.010]
+  misalign3      a25 +3.155 [+3.042,+3.262]   primary +0.372 [+0.307,+0.436]   lsm_tb +0.003 [+0.000,+0.006]
+  rician/sev     a25 -0.055 [-0.097,-0.021]   primary +0.031 [-0.001,+0.064]   lsm_tb -0.051 [-0.092,-0.015]
+  motion/sev     a25 -0.002 [-0.007,+0.000]   primary +0.098 [+0.077,+0.121]   lsm_tb +0.005 [-0.001,+0.009]
+  bias/sev       a25 +0.000 [+0.000,+0.000]   primary +0.045 [+0.030,+0.061]   lsm_tb +0.002 [+0.000,+0.004]
+  ghosting/sev   a25 +0.000 [+0.000,+0.000]   primary +0.114 [+0.092,+0.138]   lsm_tb +0.010 [+0.007,+0.015]
+  rician/mod     a25 -0.019 [-0.044,+0.000]   primary +0.077 [+0.042,+0.116]   lsm_tb -0.017 [-0.042,+0.002]
+  motion/mod     a25 +0.000 [+0.000,+0.000]   primary +0.039 [+0.026,+0.055]   lsm_tb +0.002 [+0.000,+0.004]
+  bias/mod       a25 +0.000 [+0.000,+0.000]   primary +0.032 [+0.020,+0.045]   lsm_tb +0.001 [-0.000,+0.003]
+  ghosting/mod   a25 +0.000 [+0.000,+0.000]   primary +0.057 [+0.042,+0.073]   lsm_tb +0.003 [+0.001,+0.006]
+  misalign_f05   a25 -0.030 [-0.049,-0.011]   primary -0.027 [-0.042,-0.013]   lsm_tb -0.046 [-0.066,-0.027]
+  misalign_f15   a25 +1.023 [+0.983,+1.062]   primary +0.281 [+0.232,+0.331]   lsm_tb -0.068 [-0.096,-0.040]
+  misalign_f25   a25 +1.512 [+1.458,+1.562]   primary +0.075 [+0.050,+0.101]   lsm_tb -0.044 [-0.064,-0.024]
+## val: pick accuracy against the number of slices pooled
+  clean          N=1 0.826  N=2 0.830  N=3 0.835  N=5 0.842  N=9 0.856  N=15 0.877  all 1.000
+  misalign1      N=1 0.817  N=2 0.832  N=3 0.843  N=5 0.854  N=9 0.896  N=15 0.961  all 0.997
+  misalign2      N=1 0.817  N=2 0.833  N=3 0.841  N=5 0.855  N=9 0.892  N=15 0.958  all 0.995
+  misalign3      N=1 0.912  N=2 0.918  N=3 0.925  N=5 0.934  N=9 0.953  N=15 0.983  all 0.998
+  rician/sev     N=1 0.740  N=2 0.759  N=3 0.764  N=5 0.774  N=9 0.791  N=15 0.811  all 0.989
+  motion/sev     N=1 0.714  N=2 0.755  N=3 0.767  N=5 0.782  N=9 0.806  N=15 0.832  all 0.998
+  bias/sev       N=1 0.823  N=2 0.827  N=3 0.834  N=5 0.842  N=9 0.853  N=15 0.875  all 1.000
+  ghosting/sev   N=1 0.715  N=2 0.753  N=3 0.769  N=5 0.786  N=9 0.809  N=15 0.844  all 1.000
+  rician/mod     N=1 0.779  N=2 0.799  N=3 0.805  N=5 0.812  N=9 0.827  N=15 0.845  all 0.992
+  motion/mod     N=1 0.769  N=2 0.800  N=3 0.811  N=5 0.819  N=9 0.833  N=15 0.863  all 1.000
+  bias/mod       N=1 0.824  N=2 0.831  N=3 0.837  N=5 0.844  N=9 0.856  N=15 0.879  all 1.000
+  ghosting/mod   N=1 0.760  N=2 0.789  N=3 0.804  N=5 0.822  N=9 0.840  N=15 0.865  all 1.000
+  misalign_f05   N=1 0.959  N=2 0.974  N=3 0.977  N=5 0.980  N=9 0.988  N=15 0.999  all 1.000
+  misalign_f15   N=1 0.959  N=2 0.973  N=3 0.976  N=5 0.981  N=9 0.989  N=15 0.999  all 1.000
+  misalign_f25   N=1 0.983  N=2 0.986  N=3 0.988  N=5 0.991  N=9 0.996  N=15 0.999  all 1.000
+## val: accuracy by pair (anchor<-re-selected), per slice / volume
+  clean      T1<-T2 0.759/1.000  T1<-PD 0.552/1.000  T2<-T1 0.882/1.000  T2<-PD 0.990/1.000  PD<-T1 0.729/1.000  PD<-T2 0.987/1.000
+  misalign1  T1<-T2 0.759/1.000  T1<-PD 0.552/0.993  T2<-T1 0.882/1.000  T2<-PD 0.990/1.000  PD<-T1 0.728/0.991  PD<-T2 0.987/1.000
+  misalign3  T1<-T2 0.895/1.000  T1<-PD 0.788/1.000  T2<-T1 0.942/1.000  T2<-PD 1.000/1.000  PD<-T1 0.849/0.991  PD<-T2 1.000/1.000
+## val: only items with T1 displaced
+  misalign1     n  5206 acc 0.804/0.996  blind 33.33 oracle 34.06 a25 34.31 hyb 34.95 primary 34.74 lsm_tb 35.10 vol 35.10  primary-a25 +0.433 [+0.372,+0.502]  vol-primary +0.358 [+0.310,+0.405]
+  misalign2     n  5206 acc 0.804/1.000  blind 31.23 oracle 33.45 a25 33.67 hyb 34.95 primary 34.90 lsm_tb 35.10 vol 35.11  primary-a25 +1.232 [+1.138,+1.326]  vol-primary +0.201 [+0.157,+0.248]
+  misalign3     n  5206 acc 0.895/0.995  blind 29.72 oracle 33.06 a25 33.18 hyb 35.01 primary 34.99 lsm_tb 35.11 vol 35.10  primary-a25 +1.811 [+1.704,+1.914]  vol-primary +0.118 [+0.086,+0.151]
+  misalign_f05  n  5206 acc 0.960/1.000  blind 34.50 oracle 34.65 a25 34.81 hyb 34.83 primary 34.82 lsm_tb 34.85 vol 34.82  primary-a25 +0.012 [+0.003,+0.021]  vol-primary -0.004 [-0.019,+0.009]
+  misalign_f15  n  5206 acc 0.960/1.000  blind 32.51 oracle 33.81 a25 34.02 hyb 34.83 primary 34.71 lsm_tb 34.85 vol 34.83  primary-a25 +0.696 [+0.630,+0.761]  vol-primary +0.120 [+0.096,+0.145]
+  misalign_f25  n  5206 acc 0.981/1.000  blind 30.70 oracle 33.32 a25 33.48 hyb 34.85 primary 34.82 lsm_tb 34.85 vol 34.85  primary-a25 +1.334 [+1.253,+1.411]  vol-primary +0.035 [+0.021,+0.050]
+## val: wrong anchor under misalignment
+  misalign1     blind 29.09  a25 26.82  hyb 26.01  primary 26.42  primary-blind -2.668 [-2.815,-2.523]
+  misalign2     blind 26.78  a25 22.95  hyb 22.62  primary 22.63  primary-blind -4.150 [-4.273,-4.040]
+  misalign3     blind 25.48  a25 21.38  hyb 21.03  primary 21.03  primary-blind -4.443 [-4.550,-4.351]
+  misalign_f05  blind 31.05  a25 30.83  hyb 29.31  primary 30.53  primary-blind -0.523 [-0.592,-0.452]
+  misalign_f15  blind 28.09  a25 24.75  hyb 24.26  primary 24.34  primary-blind -3.753 [-3.890,-3.624]
+  misalign_f25  blind 26.33  a25 22.24  hyb 21.85  primary 21.86  primary-blind -4.465 [-4.580,-4.361]
+## val: detection against clean; thresholds at 5% FPR on clean val (loso 0.2651, margin 0.00304); FPR here loso 0.050 margin 0.050
+  misalign1      AUROC loso 0.880 margin 0.936   TPR loso 0.390 margin 0.788
+  misalign2      AUROC loso 0.983 margin 0.992   TPR loso 0.891 margin 0.961
+  misalign3      AUROC loso 0.996 margin 0.997   TPR loso 0.986 margin 0.984
+  rician/sev     AUROC loso 0.942 margin 0.539   TPR loso 0.596 margin 0.044
+  motion/sev     AUROC loso 0.843 margin 0.561   TPR loso 0.240 margin 0.126
+  bias/sev       AUROC loso 0.670 margin 0.502   TPR loso 0.115 margin 0.050
+  ghosting/sev   AUROC loso 0.687 margin 0.564   TPR loso 0.132 margin 0.154
+  rician/mod     AUROC loso 0.799 margin 0.522   TPR loso 0.224 margin 0.050
+  motion/mod     AUROC loso 0.640 margin 0.531   TPR loso 0.071 margin 0.084
+  bias/mod       AUROC loso 0.594 margin 0.501   TPR loso 0.073 margin 0.050
+  ghosting/mod   AUROC loso 0.590 margin 0.538   TPR loso 0.067 margin 0.106
+  misalign_f05   AUROC loso 0.658 margin 0.694   TPR loso 0.080 margin 0.331
+  misalign_f15   AUROC loso 0.948 margin 0.981   TPR loso 0.706 margin 0.913
+  misalign_f25   AUROC loso 0.991 margin 0.995   TPR loso 0.944 margin 0.976
+
+## test: pick accuracy and PSNR (a25 network; vol = volume-level MI, no gate)
+cond                n   grp   sl acc_slice  acc_vol |     a25     hyb primary  lsm_tb     vol | appr_g appr_b
+clean           31149   696   45     0.821    0.996 |  32.593  31.985  32.562  32.592  32.582 |  0.003  0.002
+misalign1       31149  1392   22     0.821    0.990 |  30.561  31.995  31.293  32.576  32.564 |  0.005  0.176
+misalign2       31149  1392   22     0.821    0.992 |  29.987  32.004  31.856  32.582  32.571 |  0.004  0.178
+misalign3       31149  1392   22     0.911    0.998 |  29.506  32.296  32.233  32.589  32.589 |  0.002  0.092
+rician/sev      31149   696   45     0.743    0.989 |  31.551  30.456  31.447  31.547  31.513 |  0.009  0.003
+motion/sev      31149   696   45     0.711    0.989 |  30.722  30.129  30.610  30.715  30.709 |  0.008  0.002
+bias/sev        31149   696   45     0.815    0.997 |  31.873  31.309  31.817  31.872  31.864 |  0.002  0.002
+ghosting/sev    31149   696   45     0.715    0.990 |  31.876  31.094  31.746  31.863  31.856 |  0.008  0.001
+rician/mod      31149   696   45     0.777    0.993 |  31.960  31.020  31.839  31.957  31.931 |  0.005  0.004
+motion/mod      31149   696   45     0.770    0.992 |  31.595  30.990  31.543  31.593  31.579 |  0.006  0.002
+bias/mod        31149   696   45     0.817    0.996 |  32.214  31.634  32.170  32.213  32.204 |  0.003  0.002
+ghosting/mod    31149   696   45     0.761    0.994 |  32.219  31.470  32.145  32.215  32.200 |  0.004  0.002
+misalign_f05    31149  1392   22     0.955    0.999 |  31.306  31.256  31.304  31.323  31.275 |  0.258  0.223
+misalign_f15    31149  1392   22     0.955    1.000 |  30.276  31.258  30.989  31.328  31.258 |  0.459  0.455
+misalign_f25    31149  1392   22     0.980    1.000 |  29.823  31.284  31.204  31.331  31.284 |  0.439  0.445
+mean(15)  blind 30.122  oracle 31.094  a25 31.204  hyb 31.345  primary 31.650  lsm_tb 31.886  vol 31.865
+## test: vol minus
+  clean          a25 -0.011 [-0.029,+0.000]   primary +0.020 [+0.003,+0.036]   lsm_tb -0.009 [-0.027,+0.001]
+  misalign1      a25 +2.003 [+1.933,+2.068]   primary +1.271 [+1.188,+1.353]   lsm_tb -0.012 [-0.039,+0.010]
+  misalign2      a25 +2.584 [+2.506,+2.662]   primary +0.715 [+0.626,+0.802]   lsm_tb -0.011 [-0.028,+0.002]
+  misalign3      a25 +3.083 [+3.000,+3.168]   primary +0.356 [+0.306,+0.406]   lsm_tb +0.000 [-0.005,+0.004]
+  rician/sev     a25 -0.038 [-0.069,-0.013]   primary +0.067 [+0.037,+0.096]   lsm_tb -0.034 [-0.065,-0.010]
+  motion/sev     a25 -0.013 [-0.028,-0.002]   primary +0.099 [+0.080,+0.118]   lsm_tb -0.005 [-0.020,+0.005]
+  bias/sev       a25 -0.009 [-0.025,+0.000]   primary +0.048 [+0.031,+0.065]   lsm_tb -0.007 [-0.024,+0.002]
+  ghosting/sev   a25 -0.021 [-0.042,-0.006]   primary +0.110 [+0.085,+0.136]   lsm_tb -0.008 [-0.029,+0.007]
+  rician/mod     a25 -0.028 [-0.056,-0.007]   primary +0.092 [+0.059,+0.127]   lsm_tb -0.026 [-0.054,-0.004]
+  motion/mod     a25 -0.016 [-0.033,-0.003]   primary +0.037 [+0.020,+0.053]   lsm_tb -0.014 [-0.031,-0.002]
+  bias/mod       a25 -0.010 [-0.028,+0.000]   primary +0.034 [+0.017,+0.051]   lsm_tb -0.009 [-0.027,+0.001]
+  ghosting/mod   a25 -0.018 [-0.039,-0.003]   primary +0.055 [+0.032,+0.079]   lsm_tb -0.014 [-0.035,+0.000]
+  misalign_f05   a25 -0.031 [-0.046,-0.017]   primary -0.028 [-0.039,-0.018]   lsm_tb -0.048 [-0.062,-0.035]
+  misalign_f15   a25 +0.983 [+0.953,+1.012]   primary +0.270 [+0.237,+0.303]   lsm_tb -0.070 [-0.091,-0.048]
+  misalign_f25   a25 +1.461 [+1.423,+1.500]   primary +0.081 [+0.063,+0.100]   lsm_tb -0.047 [-0.062,-0.031]
+## test: pick accuracy against the number of slices pooled
+  clean          N=1 0.831  N=2 0.834  N=3 0.841  N=5 0.849  N=9 0.859  N=15 0.875  all 0.996
+  misalign1      N=1 0.821  N=2 0.838  N=3 0.846  N=5 0.859  N=9 0.888  N=15 0.944  all 0.990
+  misalign2      N=1 0.821  N=2 0.837  N=3 0.845  N=5 0.858  N=9 0.889  N=15 0.945  all 0.992
+  misalign3      N=1 0.911  N=2 0.918  N=3 0.923  N=5 0.929  N=9 0.945  N=15 0.971  all 0.998
+  rician/sev     N=1 0.743  N=2 0.762  N=3 0.768  N=5 0.779  N=9 0.794  N=15 0.819  all 0.989
+  motion/sev     N=1 0.711  N=2 0.752  N=3 0.768  N=5 0.786  N=9 0.807  N=15 0.835  all 0.989
+  bias/sev       N=1 0.825  N=2 0.832  N=3 0.839  N=5 0.846  N=9 0.858  N=15 0.874  all 0.997
+  ghosting/sev   N=1 0.716  N=2 0.753  N=3 0.771  N=5 0.789  N=9 0.812  N=15 0.840  all 0.990
+  rician/mod     N=1 0.777  N=2 0.797  N=3 0.805  N=5 0.815  N=9 0.829  N=15 0.849  all 0.993
+  motion/mod     N=1 0.770  N=2 0.802  N=3 0.814  N=5 0.828  N=9 0.843  N=15 0.865  all 0.992
+  bias/mod       N=1 0.827  N=2 0.832  N=3 0.839  N=5 0.847  N=9 0.858  N=15 0.875  all 0.996
+  ghosting/mod   N=1 0.762  N=2 0.792  N=3 0.807  N=5 0.822  N=9 0.843  N=15 0.866  all 0.994
+  misalign_f05   N=1 0.955  N=2 0.969  N=3 0.973  N=5 0.977  N=9 0.986  N=15 0.996  all 0.999
+  misalign_f15   N=1 0.955  N=2 0.968  N=3 0.972  N=5 0.977  N=9 0.988  N=15 0.996  all 1.000
+  misalign_f25   N=1 0.980  N=2 0.984  N=3 0.986  N=5 0.990  N=9 0.993  N=15 0.998  all 1.000
+## test: accuracy by pair (anchor<-re-selected), per slice / volume
+  clean      T1<-T2 0.776/0.991  T1<-PD 0.571/0.986  T2<-T1 0.864/1.000  T2<-PD 0.989/1.000  PD<-T1 0.731/1.000  PD<-T2 0.989/1.000
+  misalign1  T1<-T2 0.776/0.989  T1<-PD 0.571/0.967  T2<-T1 0.864/1.000  T2<-PD 0.989/1.000  PD<-T1 0.731/0.983  PD<-T2 0.989/1.000
+  misalign3  T1<-T2 0.895/0.996  T1<-PD 0.797/0.997  T2<-T1 0.926/1.000  T2<-PD 1.000/1.000  PD<-T1 0.849/0.992  PD<-T2 1.000/1.000
+## test: only items with T1 displaced
+  misalign1     n 10521 acc 0.797/0.991  blind 33.34 oracle 34.05 a25 34.32 hyb 34.96 primary 34.75 lsm_tb 35.10 vol 35.10  primary-a25 +0.433 [+0.385,+0.485]  vol-primary +0.352 [+0.320,+0.386]
+  misalign2     n 10521 acc 0.797/0.994  blind 31.24 oracle 33.44 a25 33.68 hyb 34.96 primary 34.91 lsm_tb 35.10 vol 35.11  primary-a25 +1.226 [+1.153,+1.301]  vol-primary +0.195 [+0.165,+0.229]
+  misalign3     n 10521 acc 0.887/0.996  blind 29.76 oracle 33.07 a25 33.20 hyb 35.02 primary 34.99 lsm_tb 35.11 vol 35.11  primary-a25 +1.793 [+1.712,+1.877]  vol-primary +0.111 [+0.092,+0.129]
+  misalign_f05  n 10521 acc 0.955/1.000  blind 34.52 oracle 34.65 a25 34.81 hyb 34.83 primary 34.83 lsm_tb 34.86 vol 34.83  primary-a25 +0.018 [+0.012,+0.025]  vol-primary +0.005 [-0.002,+0.012]
+  misalign_f15  n 10521 acc 0.955/1.000  blind 32.54 oracle 33.81 a25 34.03 hyb 34.83 primary 34.71 lsm_tb 34.86 vol 34.83  primary-a25 +0.684 [+0.639,+0.732]  vol-primary +0.120 [+0.101,+0.138]
+  misalign_f25  n 10521 acc 0.976/1.000  blind 30.73 oracle 33.32 a25 33.50 hyb 34.85 primary 34.82 lsm_tb 34.86 vol 34.85  primary-a25 +1.319 [+1.259,+1.378]  vol-primary +0.029 [+0.021,+0.037]
+## test: wrong anchor under misalignment
+  misalign1     blind 29.18  a25 26.91  hyb 26.06  primary 26.50  primary-blind -2.674 [-2.793,-2.557]
+  misalign2     blind 26.87  a25 22.99  hyb 22.65  primary 22.67  primary-blind -4.192 [-4.283,-4.103]
+  misalign3     blind 25.56  a25 21.40  hyb 21.05  primary 21.06  primary-blind -4.506 [-4.579,-4.429]
+  misalign_f05  blind 31.14  a25 30.90  hyb 29.35  primary 30.59  primary-blind -0.559 [-0.620,-0.497]
+  misalign_f15  blind 28.19  a25 24.81  hyb 24.31  primary 24.39  primary-blind -3.803 [-3.909,-3.698]
+  misalign_f25  blind 26.42  a25 22.27  hyb 21.88  primary 21.90  primary-blind -4.520 [-4.603,-4.435]
+## test: detection against clean; thresholds at 5% FPR on clean val (loso 0.2651, margin 0.00304); FPR here loso 0.063 margin 0.057
+  misalign1      AUROC loso 0.867 margin 0.935   TPR loso 0.404 margin 0.792
+  misalign2      AUROC loso 0.975 margin 0.991   TPR loso 0.886 margin 0.958
+  misalign3      AUROC loso 0.993 margin 0.996   TPR loso 0.987 margin 0.982
+  rician/sev     AUROC loso 0.930 margin 0.539   TPR loso 0.605 margin 0.049
+  motion/sev     AUROC loso 0.834 margin 0.564   TPR loso 0.255 margin 0.128
+  bias/sev       AUROC loso 0.663 margin 0.502   TPR loso 0.134 margin 0.056
+  ghosting/sev   AUROC loso 0.683 margin 0.565   TPR loso 0.148 margin 0.158
+  rician/mod     AUROC loso 0.793 margin 0.524   TPR loso 0.241 margin 0.054
+  motion/mod     AUROC loso 0.642 margin 0.532   TPR loso 0.088 margin 0.088
+  bias/mod       AUROC loso 0.591 margin 0.501   TPR loso 0.090 margin 0.056
+  ghosting/mod   AUROC loso 0.590 margin 0.538   TPR loso 0.085 margin 0.106
+  misalign_f05   AUROC loso 0.656 margin 0.692   TPR loso 0.097 margin 0.321
+  misalign_f15   AUROC loso 0.938 margin 0.980   TPR loso 0.710 margin 0.912
+  misalign_f25   AUROC loso 0.985 margin 0.994   TPR loso 0.941 margin 0.973
+
+CRITERION volume-level acc >= 0.98 in clean and misalign1-3 (test): True  clean 0.9962  misalign1 0.9898  misalign2 0.9919  misalign3 0.9976
+
+## rigid PD->T1 parameters by site, quartiles 25/50/75 (deg, mm); d: header-aligned offset (slices)
+  Guys n 319  d +0.28/+0.41/+0.60  tx -0.72/-0.53/-0.40  ty -0.10/+0.04/+0.23  tz -0.73/-0.28/+0.11  rx -0.45/-0.02/+0.32  ry -0.20/+0.04/+0.29  rz -0.19/-0.02/+0.17
+  HH   n 185  d +0.18/+0.32/+0.58  tx -0.65/-0.42/-0.24  ty +0.24/+0.40/+0.59  tz -1.04/-0.62/-0.19  rx -0.17/+0.34/+0.74  ry -0.29/-0.05/+0.22  rz -0.22/-0.02/+0.22
+  IOP  n 73  d -0.06/+0.07/+0.20  tx -0.31/-0.17/+0.03  ty -0.24/+0.02/+0.18  tz +1.12/+1.90/+3.03  rx -0.41/-0.13/+0.13  ry -0.41/-0.08/+0.20  rz -0.13/+0.02/+0.16
+
+VOLUME_MI_OK

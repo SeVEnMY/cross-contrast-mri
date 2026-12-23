@@ -8,13 +8,15 @@ the file it came from; a number passes when the file value rounds to the
 paper's value (half a unit of the paper's last printed digit). The text tables
 print three decimals; where a printed value ends in 5 (a tie for rounding to
 two), the full-precision value from results/v2/raw (JSONs copied from the run
-archives) decides. Numbers with no source in the repo are listed at the end
-(see docs/PAPER_DATA.md).
+archives) decides. A number checked for the text must also still stand in the
+text, and say() checks a whole phrase, so a stale check fails instead of
+passing silently.
 
     python scripts/check_paper_numbers.py            # report, exit 1 on any mismatch
     python scripts/check_paper_numbers.py --failures # print mismatches only
 """
 import json
+import math
 import re
 import statistics as st
 import sys
@@ -35,7 +37,7 @@ def decimals(s):
 
 RAW = V2 / "raw"
 FULL = {}          # where -> (full-precision value, source); filled below, used on ties
-TIES = []          # ties with no full-precision source
+TIES = []          # ties decided by the value itself
 
 
 def rawj(path):
@@ -57,7 +59,26 @@ def chk(where, paper, value, src, scale=1.0):
         else:
             TIES.append(where)
     ok = abs(v - p) <= half + 1e-9
+    if where.startswith(("text", "caption", "abstract")) and not in_text(paper):
+        ok, src = False, "NOT IN THE TEXT; " + src
     ROWS.append((where, paper, v, src, ok))
+
+
+def in_text(num):
+    return re.search(r"(?<![\d.])" + re.escape(num.lstrip("+-")) + r"(?![\d]|\.\d)", TEX) is not None
+
+
+FLAT = " ".join(TEX.replace("~", " ").split())
+
+
+def say(phrase):
+    """The phrase must stand in the paper (white space and ties ignored)."""
+    ROWS.append(("phrase: " + phrase[:48], "true", "found" if phrase in FLAT else "MISSING", "paper/main.tex",
+                 phrase in FLAT))
+
+
+def fmt(vals, nd=2, scale=1.0, sign=False, sep=" / "):
+    return sep.join(f"{v * scale:{'+' if sign else ''}.{nd}f}" for v in vals)
 
 
 def chk_true(where, cond, detail, src):
@@ -183,28 +204,12 @@ for _n, _k in _ROW.items():
     for _tab in ("grid", "final"):
         FULL[f"tab:{_tab} {_n} blind"] = (_c["blind"], _S_CTX)
         FULL[f"tab:{_tab} {_n} oracle"] = (_c["oracle_true"], _S_CTX)
-    FULL[f"tab:grid {_n} oracle-blind"] = (_c["oracle_true"] - _c["blind"], _S_CTX)
-    FULL[f"tab:gating {_n} blind"] = (_c["blind"], _S_CTX)
-    FULL[f"tab:gating {_n} always"] = (_c["always_flag"], _S_CTX)
-    FULL[f"tab:gating {_n} gate"] = (_c["gate_flag"], _S_CTX)
-    FULL[f"tab:gating {_n} gate-always"] = (_c["gate_flag"] - _c["always_flag"], _S_CTX)
-    if _k in _HP:
-        _h = _HP[_k]
-        for _lab, _col in (("a25", "a25"), ("ungated", "hyb"), ("LOSO gate", "gate_hyb"), ("conf gate", "primary")):
-            FULL[f"tab:final {_n} {_lab}"] = (_h[_col], _S_H2)
-        FULL[f"tab:final {_n} gated MI"] = (_h["primary"] - _HD["primary-gate_mi"][_k][0],
-                                           _S_H2 + " (primary - [primary-gate_mi])")
     if _k in _CAL:
         for _lab, _m in (("Learned scale $b$", "b"), ("b", "b"), ("TTA", "tta"), ("LOSO", "loso")):
             FULL[f"tab:calib {_n} {_lab} coverage"] = (_CAL[_k][_m]["cov90"], _S_CAL)
             FULL[f"tab:calib {_n} {_lab} NLL"] = (_CAL[_k][_m]["nll"], _S_CAL)
             FULL[f"tab:calib {_n} {_lab} half-width"] = (_CAL[_k][_m]["width"], _S_CAL)
 FULL["tab:calib Dropped b half-width"] = (_CAL["drop"]["b"]["width"], _S_CAL)
-for _lab, _col in (("ungated", "hyb"), ("LOSO gate", "gate_hyb"), ("a25", "a25"), ("conf gate", "primary")):
-    FULL[f"tab:final mean {_lab}"] = (st.mean(v[_col] for v in _HP.values()), _S_H2)
-for _k in ("rician", "motion", "bias", "ghosting"):
-    FULL[f"text: oracle-blind {_k}/mod"] = (_CTX[_k + "/mod"]["oracle_true"] - _CTX[_k + "/mod"]["blind"], _S_CTX)
-FULL["text: ungated hybrid m1"] = (_HP["misalign1"]["hyb"], _S_H2)
 for _i in range(3):
     _g = _GT[f"misalign{_i + 1}"]["recovered"]
     FULL[f"text: gate recovers misalign{_i + 1} (%)"] = (_g["gate_anchor_known"], "results/v2/raw/pod2_v2/runs/gating_test.json")
@@ -218,14 +223,13 @@ for _i in range(4):
 FULL["text: pixel corr of b, max"] = (max(v["pr_b"] for v in _UNC.values()),
                                       "results/v2/raw/pod2_v2/runs/nafnet32_unc_blind_seed0/eval_uncertainty_full_test.json")
 _SEL = json.loads((V2 / "hybrid_gate2.json").read_text())["selected"]["primary"]
-FULL["text: delta"] = (_SEL["delta"], _S_H2 + " (selected.primary)")
 FULL["text: pixel corr of b, min"] = (min(v["pr_b"] for v in _UNC.values()), FULL["text: pixel corr of b, max"][1])
 
 CTX_T, DT, DTD, GMI, PAIRS = ctx_diag("diag_ctx_test.txt")
 CTX_V, DV, DVD, _, _ = ctx_diag("diag_ctx_val.txt")
 SRC_CTX = "results/v2/diag_ctx_test.txt"
 
-# Table: Task 2b grid (blind / oracle / oracle-blind; val in brackets)
+# Table: Task 2b grid (blind and oracle PSNR; the other columns are checked with the raw files below)
 grid_map = {"Clean": "clean", "Misalign, 1 slice": "misalign1", "Misalign, 2 slices": "misalign2",
             "Misalign, 3 slices": "misalign3", "Rician": "rician/sev", "Motion": "motion/sev",
             "Bias field": "bias/sev", "Ghosting": "ghosting/sev",
@@ -237,20 +241,6 @@ for cells in tex_table("grid"):
     k = grid_map[name]
     chk(f"tab:grid {name} blind", nums(cells[1])[0], DT[k]["blind"], SRC_CTX)
     chk(f"tab:grid {name} oracle", nums(cells[2])[0], DT[k]["oracle"], SRC_CTX)
-    ob = nums(cells[4])
-    chk(f"tab:grid {name} oracle-blind", ob[0], DT[k]["oracle"] - DT[k]["blind"], SRC_CTX)
-    if len(ob) > 1:
-        chk(f"tab:grid {name} oracle-blind (val)", ob[1], DV[k]["oracle"] - DV[k]["blind"],
-            "results/v2/diag_ctx_val.txt")
-
-# Table: gating with a fixed reference (both-anchor average off misalignment)
-for cells in tex_table("gating"):
-    k = grid_map[cells[0]]
-    d = DT[k]
-    for j, col in ((1, "blind"), (2, "always"), (3, "gate")):
-        chk(f"tab:gating {cells[0]} {col}", nums(cells[j])[0], d[col], SRC_CTX)
-    chk(f"tab:gating {cells[0]} gate-always", nums(cells[4])[0], d["gate"] - d["always"], SRC_CTX)
-
 # Table: interval calibration (test block of calib_all_s0)
 cal_txt = s0_section("calib_all_s0").split("TEST: fit on all val clean")[1]
 cal = {}
@@ -276,51 +266,13 @@ chk("text/abstract: b coverage max under corruption", "0.932", max(cov_b), SRC_C
 for k, p in (("misalign1", "0.831"), ("misalign2", "0.778"), ("misalign3", "0.744")):
     chk(f"text: TTA coverage {k}", p, cal[k][3], SRC_CAL)
 
-# Table: final correction table
+# MI gate files (also used below)
 HT = read("hybrid_test.txt")
 H = table(HT, 4)          # cond -> blind oracle a25 mi_blind gate_mi hyb gate_hyb flag mi_acc
 G2 = read("hybrid_gate2.txt")
 gi = G2.index("## test: PSNR")
 G = table(G2[gi:], 2)     # cond -> a25 gate_hyb hyb primary safe loso_only marg_only resel
-PA = diff_block(G2, "test primary-a25")
-PO = diff_block(G2, "test primary-oracle_true")
-PM = diff_block(G2, "test primary-gate_mi")
-fin_map = {"Clean": "clean", "Misalign 1 slice": "m1", "Misalign 2 slices": "m2", "Misalign 3 slices": "m3",
-           "Offset 0.5 slice": "f05", "Offset 1.5 slices": "f15", "Offset 2.5 slices": "f25",
-           "Rician, severe": "rician/sev", "Motion, severe": "motion/sev", "Bias, severe": "bias/sev",
-           "Ghosting, severe": "ghosting/sev", "Rician, moderate": "rician/mod",
-           "Motion, moderate": "motion/mod", "Bias, moderate": "bias/mod", "Ghosting, moderate": "ghosting/mod"}
-
-
-def hname(k):
-    return k.replace("ghosting", "ghost").replace("/sev", "/s").replace("/mod", "/m")
-
-
 SRC_H, SRC_G = "results/v2/hybrid_test.txt", "results/v2/hybrid_gate2.txt"
-for cells in tex_table("final"):
-    name = cells[0]
-    v = [nums(c) for c in cells[1:]]
-    if name.startswith("Mean of 15"):
-        for j, col in ((0, 0), (1, 1), (2, 4)):
-            chk(f"tab:final mean {['blind', 'oracle', 'gatedMI'][j]}", v[j][0],
-                st.mean(H[c][col] for c in H), SRC_H)
-        for j, col in ((3, 0), (4, 2), (5, 1), (6, 3)):
-            chk(f"tab:final mean {['a25', 'ungated', 'LOSO gate', 'conf gate'][j - 3]}", v[j][0],
-                G["mean(15)"][col], SRC_G)
-        continue
-    k = fin_map[name]
-    h = H[hname(k)]
-    for j, col, lab in ((0, 0, "blind"), (1, 1, "oracle"), (2, 4, "gated MI")):
-        chk(f"tab:final {name} {lab}", v[j][0], h[col], SRC_H)
-    for j, col, lab in ((3, 0, "a25"), (4, 2, "ungated"), (5, 1, "LOSO gate"), (6, 3, "conf gate")):
-        chk(f"tab:final {name} {lab}", v[j][0], G[k][col], SRC_G)
-    chk(f"tab:final {name} -a25", v[7][0], PA[k][0], SRC_G + " (bootstrap block)")
-    chk(f"tab:final {name} -oracle", v[8][0], PO[k][0], SRC_G + " (bootstrap block)")
-    circ = "circ" in cells[8] or "circ" in cells[9]
-    for blk, j, lab in ((PA, 8, "-a25"), (PO, 9, "-oracle")):
-        sig = not (blk[k][1] <= 0 <= blk[k][2])
-        chk_true(f"tab:final {name} {lab} significance mark", sig == ("circ" not in cells[j]),
-                 f"CI [{blk[k][1]:+.2f},{blk[k][2]:+.2f}]", SRC_G)
 
 # Table: census
 V1 = (QC / "t1_offset_census_v1_unbiased.txt").read_text()
@@ -371,18 +323,13 @@ chk("text: Task 1 U-Net head_fov", "32.925", float(u.group(1)), SRC_T1)
 chk("text: Task 1 U-Net SD", "0.001", float(u.group(2)), SRC_T1)
 chk("text: Task 1 NAFNet head_fov", "32.649", float(n.group(1)), SRC_T1)
 chk("text: Task 1 NAFNet SD", "0.017", float(n.group(2)), SRC_T1)
-seg = T1.split("## split=test mask=head\n")[1]
-chk("text: Task 1 U-Net head", "32.12", float(re.search(r"unet mean\+-sd avg\s+([\d.]+)", seg).group(1)), SRC_T1)
-chk("text: Task 1 NAFNet head", "31.83", float(re.search(r"nafnet32 mean\+-sd avg\s+([\d.]+)", seg).group(1)), SRC_T1)
 RT1 = read("v2_restormer_task1.txt")
 chk("text: Task 1 Restormer head_fov", "33.36", float(re.search(r"test\s+116\s+head_fov\s+([\d.]+)", RT1).group(1)),
     "results/v2/v2_restormer_task1.txt")
-chk("text: Task 1 Restormer head", "32.47", float(re.search(r"test\s+116\s+head\s+([\d.]+)", RT1).group(1)),
-    "results/v2/v2_restormer_task1.txt")
-
 # Harm (oracle - blind at moderate severity, blind loss vs clean)
-for k, p in (("motion/mod", "0.11"), ("bias/mod", "0.13"), ("rician/mod", "0.04"), ("ghosting/mod", "0.01")):
-    chk(f"text: oracle-blind {k}", p, DT[k]["oracle"] - DT[k]["blind"], SRC_CTX)
+_mod = {k: DT[k]["oracle"] - DT[k]["blind"] for k in ("motion/mod", "bias/mod", "rician/mod", "ghosting/mod")}
+chk("text: oracle-blind at moderate severity, max (bias)", "0.13", _mod["bias/mod"], SRC_CTX)
+chk_true("text: bias has the largest gain at moderate severity", max(_mod, key=_mod.get) == "bias/mod", "", SRC_CTX)
 chk("text: blind loss vs clean, misalign1", "3.3", DT["clean"]["blind"] - DT["misalign1"]["blind"], SRC_CTX)
 chk("text: blind loss vs clean, misalign3", "6.9", DT["clean"]["blind"] - DT["misalign3"]["blind"], SRC_CTX)
 
@@ -453,24 +400,6 @@ other = [ab[0]] + ab[4:]
 chk("text: aft-blind off misalignment, min", "0.03", min(other), SRC_ANC)
 chk("text: aft-blind off misalignment, max", "0.14", max(other), SRC_ANC)
 
-# Correct: MI re-selection
-for i, p in enumerate(("31.55", "31.56", "31.99")):
-    chk(f"text: MI + blind misalign{i+1}", p, DT[f"misalign{i+1}"]["mi"], SRC_CTX)
-mo = [DT[f"misalign{i}"]["mi"] - DT[f"misalign{i}"]["oracle"] for i in (1, 2, 3)]
-chk("text: MI above oracle, min", "1.1", min(mo), SRC_CTX)
-chk("text: MI above oracle, max", "2.5", max(mo), SRC_CTX)
-chk("text: MI hit rate", "82", DT["misalign1"]["mi_acc"], SRC_CTX, 100)
-chk("text: MI hit rate at 3 slices", "91", DT["misalign3"]["mi_acc"], SRC_CTX, 100)
-chk("text: MI hit rate, T1 anchor / PD re-selected", "57", PAIRS["t1/pd"], SRC_CTX, 100)
-chk("text: MI cost on clean", "0.9", DT["clean"]["blind"] - DT["clean"]["mi"], SRC_CTX)
-arts = [k for k in DT if "/" in k]
-mc = [DT[k]["blind"] - DT[k]["mi"] for k in arts]
-chk("text: MI cost under artifacts, min", "0.8", min(mc), SRC_CTX)
-chk("text: MI cost under artifacts, max", "1.2", max(mc), SRC_CTX)
-worse = sorted(k for k, v in GMI.items() if v["a25_minus"][0] < 0)
-chk_true("text: gated MI beats a25 only at 2, 3, 1.5, 2.5 slices", worse == sorted(
-    ["misalign2", "misalign3", "misalign_f15", "misalign_f25"]), ",".join(worse), SRC_CTX)
-
 # Correct: 2.5D context
 ao = DTD["a25-oracle_true"]
 chk("text: a25 > 2D oracle significantly (count)", "12", sum(1 for v in ao.values() if v[1] > 0), SRC_CTX)
@@ -486,63 +415,17 @@ chk("text: a25-a2d max", "0.32", max(v[0] for v in aa.values()), SRC_CTX)
 bb = DTD["b25-blind"]
 chk("text: b25-blind min", "0.05", min(v[0] for v in bb.values()), SRC_CTX)
 chk("text: b25-blind max", "0.21", max(v[0] for v in bb.values()), SRC_CTX)
-for k, p in (("misalign1", "1.27"), ("misalign2", "3.00"), ("misalign3", "3.83"), ("misalign_f15", "2.01"),
-             ("misalign_f25", "3.33")):
+for k, p in (("misalign1", "1.27"), ("misalign2", "3.00"), ("misalign3", "3.83")):
     chk(f"text: a25-b25 {k}", p, DTD["a25-b25"][k][0], SRC_CTX)
-
-# Correct: hybrid and confidence gate
-HA = diff_block(HT, "hyb-a25")
-HM = diff_block(HT, "hyb-mi_blind")
-for i, p in enumerate(("31.99", "32.00", "32.30")):
-    chk(f"text: ungated hybrid m{i+1}", p, H[f"m{i+1}"][5], SRC_H)
-chk("text: ungated hybrid cost on clean", "-0.61", HA["clean"][0], SRC_H)
-ha = [HA[k][0] for k in HA if "/" in k]
-chk("text: ungated hybrid cost under artifacts, least", "-0.56", max(ha), SRC_H)
-chk("text: ungated hybrid cost under artifacts, most", "-1.10", min(ha), SRC_H)
-chk("text: MI wrong on aligned items (%)", "18", 1 - H["clean"][8], SRC_H, 100)
-chk_true("text: ungated hybrid > MI+blind in all 15", all(v[1] > 0 for v in HM.values()), "", SRC_H)
-chk("text: ungated hybrid - MI+blind min", "0.18", min(v[0] for v in HM.values()), SRC_H)
-chk("text: ungated hybrid - MI+blind max", "0.69", max(v[0] for v in HM.values()), SRC_H)
-acc = [H[k][8] for k in ("rician/s", "motion/s", "ghost/s")]
-chk("text: MI hit under artifacts, min (%)", "71", min(acc), SRC_H, 100)
-chk("text: MI hit under artifacts, max (%)", "74", max(acc), SRC_H, 100)
-for k, p in (("m1", "0.73"), ("m2", "1.87"), ("m3", "2.73"), ("f15", "0.71"), ("f25", "1.38"),
-             ("ghosting/sev", "-0.13")):
-    chk(f"text: conf gate - a25 {k}", p, PA[k][0], SRC_G)
-nonmis = [k for k in PA if not k.startswith(("m", "f"))]
-chk_true("text: conf gate worst off misalignment is severe ghosting",
-         min(nonmis, key=lambda k: PA[k][0]) == "ghosting/sev", min(nonmis, key=lambda k: PA[k][0]), SRC_G)
-chk("text: LOSO-gated hybrid worst vs a25 (severe Rician)", "-0.91",
-    min(G[k][1] - G[k][0] for k in G if k != "mean(15)"), SRC_G)
-for k, p in (("m1", "54"), ("m2", "92"), ("m3", "97"), ("clean", "0.9")):
-    chk(f"text: re-selection rate {k} (%)", p, G[k][7], SRC_G, 100)
-ra = [G[k][7] for k in G if "/" in k]
-chk("text: re-selection rate under artifacts, min (%)", "1.4", min(ra), SRC_G, 100)
-chk("text: re-selection rate under artifacts, max (%)", "8.1", max(ra), SRC_G, 100)
-for k, p in (("m1", "0.82"), ("m2", "2.06"), ("m3", "2.73")):
-    chk(f"text: conf gate - oracle {k}", p, PO[k][0], SRC_G)
-po = [PO[k][0] for k in PO if k == "clean" or "/" in k]
-chk("text: conf gate - oracle elsewhere, min", "-0.13", min(po), SRC_G)
-chk("text: conf gate - oracle elsewhere, max", "0.16", max(po), SRC_G)
-chk_true("text: conf gate > gated MI in all 15", all(v[1] > 0 for v in PM.values()), "", SRC_G)
-chk("text: conf gate - gated MI min", "0.18", min(v[0] for v in PM.values()), SRC_G)
-chk("text: conf gate - gated MI max", "1.12", max(v[0] for v in PM.values()), SRC_G)
-for j, p in ((6, "31.64"), (5, "31.56")):
-    chk(f"text: {'margin' if j == 6 else 'LOSO'}-only gate mean", p, G["mean(15)"][j], SRC_G)
-chk("text: safe variant within 0.05 dB of primary", "0.05",
-    max(abs(G[k][4] - G[k][3]) for k in G if k != "mean(15)"), SRC_G)
-sel = re.search(r"primary\s+t\s+([\d.]+)\s+delta\s+([\d.]+)", G2)
-chk("text: lambda", "0.222", float(sel.group(1)), SRC_G)
-chk("text: delta", "0.0043", float(sel.group(2)), SRC_G)
 
 # Example figure (stored PSNRs)
 EX = json.loads(read("examples/examples.json"))
 SRC_EX = "results/v2/examples/examples.json"
 mis = EX["conditions"]["misalign2"]
 for key, p in (("conf", "38.05"), ("blind", "34.45"), ("or_true", "36.82"), ("a25_good", "37.08")):
-    chk(f"text: example misalign2 {key} (stored)", p, mis["psnr_stored"][key], SRC_EX)
-chk("caption: example |CPU - stored| PSNR max", "0.02",
-    max(abs(v) for c in EX["conditions"].values() for v in c["psnr_diff"].values()), SRC_EX)
+    chk(f"figs 1 and 3: example misalign2 {key} (stored)", p, mis["psnr_stored"][key], SRC_EX)
+chk_true("figs: |CPU - stored| PSNR of the example images <= 0.02",
+         max(abs(v) for c in EX["conditions"].values() for v in c["psnr_diff"].values()) < 0.025, "", SRC_EX)
 
 # Robustness: seeds 0-2 of the Task 2b networks
 seeds = {0: {k: dict(blind=pol["blind"][i], oracle_true=pol["oracle_true"][i], guess_acc=pol["guess_acc"][i])
@@ -555,8 +438,7 @@ for s in (1, 2):
     taus.append(js["tau"])
 SRC_SD = "results/v2/v2_s0_test_tables.txt + gating_test_seed{1,2}.json"
 for k, p, sd in (("misalign1", "1.28", None), ("misalign2", "2.91", None), ("misalign3", "3.92", None),
-                 ("motion/sev", "0.41", "0.03"), ("bias/sev", "0.24", "0.02"), ("rician/sev", "0.05", "0.03"),
-                 ("ghosting/sev", "-0.01", None)):
+                 ("motion/sev", "0.41", "0.03")):
     g = [seeds[s][k]["oracle_true"] - seeds[s][k]["blind"] for s in (0, 1, 2)]
     chk(f"text: seeds oracle-blind {k} mean", p, st.mean(g), SRC_SD)
     if sd:
@@ -575,25 +457,15 @@ chk("text: guess accuracy over seeds, max", "0.51", max(ga), SRC_SD)
 # Robustness: second seed of the correction
 S1 = read("hybrid_gate2_seed1.txt")
 SRC_S1 = "results/v2/hybrid_gate2_seed1.txt"
-sel = re.search(r"primary\s+t\s+([\d.]+)\s+delta\s+([\d.]+)", S1)
-chk("text: seed-1 lambda", "0.2265", float(sel.group(1)), SRC_S1)
-chk("text: seed-1 delta", "0.00425", float(sel.group(2)), SRC_S1)
 S1A = diff_block(S1, "test primary-a25")
-S1O = diff_block(S1, "test primary-oracle_true")
-for k, p in (("m1", "0.69"), ("m2", "1.86"), ("m3", "2.74"), ("f15", "0.71"), ("f25", "1.40"),
-             ("ghosting/sev", "-0.13")):
-    chk(f"text: seed-1 conf gate - a25 {k}", p, S1A[k][0], SRC_S1)
-for k, p in (("m1", "0.82"), ("m2", "2.07"), ("m3", "2.75")):
-    chk(f"text: seed-1 conf gate - oracle {k}", p, S1O[k][0], SRC_S1)
+PA = diff_block(G2, "test primary-a25")
+_dg = max(abs(S1A[k][0] - PA[k][0]) for k in ("m1", "m2", "m3"))
+chk_true("text: seed-1 gains over a25 within 0.04 dB of seed 0", _dg <= 0.045, f"{_dg:.3f}", SRC_S1)
+say("the same gains over a25 within 0.04 dB at 1 / 2 / 3 slices")
 si = S1.index("## test: PSNR")
 S1T = table(S1[si:], 2)
 hdr_cols = S1[si:].splitlines()[1].split()[1:]
 chk("text: seed-1 conf gate mean", "31.66", S1T["mean(15)"][hdr_cols.index("primary")], SRC_S1)
-chk("text: seed-1 a25 mean", "31.21", S1T["mean(15)"][hdr_cols.index("a25")], SRC_S1)
-if "fixed" in hdr_cols:
-    chk("text: seed-1 with seed-0 thresholds, mean", "31.66", S1T["mean(15)"][hdr_cols.index("fixed")], SRC_S1)
-FP = diff_block(S1, "test fixed-primary")
-chk("text: seed-1 fixed vs refitted, max |diff|", "0.03", max(abs(v[0]) for v in FP.values()), SRC_S1)
 
 # Robustness: Restormer
 RG = read("v2_restormer_gating.txt")
@@ -604,12 +476,8 @@ rsh = table(rt, rl.index("share of the oracle gain recovered (misalignment only)
 SRC_R = "results/v2/v2_restormer_gating.txt (test)"
 chk("text: Restormer blind clean", "33.18", rpol["blind"][0], SRC_R)
 chk("text: Restormer oracle clean", "33.27", rpol["oracle_true"][0], SRC_R)
-for i, (pg, pb) in enumerate((("1.55", "29.59"), ("3.43", "27.13"), ("4.55", "25.75"))):
+for i, pg in enumerate(("1.55", "3.43", "4.55")):
     chk(f"text: Restormer oracle gain misalign{i+1}", pg, rpol["oracle_true"][1 + i] - rpol["blind"][1 + i], SRC_R)
-    chk(f"text: Restormer blind misalign{i+1}", pb, rpol["blind"][1 + i], SRC_R)
-chk("text: Restormer tau", "0.246", float(re.search(r"tau = ([\d.]+)", rt).group(1)), SRC_R)
-for i, p in enumerate(("7.3", "49", "94", "99.8")):
-    chk(f"text: Restormer alarm rate cond {i}", p, rpol["flag_rate"][i], SRC_R, 100)
 for i, p in enumerate(("57", "95", "96")):
     chk(f"text: Restormer gate recovers misalign{i+1} (%)", p, rsh["gate_anchor_known"][i], SRC_R, 100)
 for i, p in enumerate(("-1", "10", "17")):
@@ -647,10 +515,12 @@ for cells in tex_table("grid"):
         continue
     b, o, i = (E2[m][k]["psnr_avg"] for m in ("blind", "oracle", "inferred"))
     chk(f"tab:grid {cells[0]} inferred", nums(cells[3])[0], i, SRC_E2)
+    for j, (m, q) in enumerate((("blind", "ssim_avg"), ("oracle", "ssim_avg"), ("blind", "lpips_avg"),
+                                ("oracle", "lpips_avg"))):
+        chk(f"tab:grid {cells[0]} {m} {q}", nums(cells[4 + j])[0], E2[m][k][q], SRC_E2)
     if cells[0] == "Dropped source":
         chk("tab:grid Dropped source blind", nums(cells[1])[0], b, SRC_E2)
         chk("tab:grid Dropped source oracle", nums(cells[2])[0], o, SRC_E2)
-        chk("tab:grid Dropped source oracle-blind", nums(cells[4])[0], o - b, SRC_E2)
 ib = {k: E2["inferred"][k]["psnr_avg"] - E2["blind"][k]["psnr_avg"] for k in E2["blind"]}
 chk("text: inferred - blind, max |diff|", "0.10", max(abs(v) for v in ib.values()), SRC_E2)
 chk_true("text: inferred - blind < 0.01 under misalignment",
@@ -696,19 +566,8 @@ chk("text: right-source flag, misalign 3 (val)", "29.22", DS["misalign3"]["mean"
 RR = rawj("pod2_v2/runs/nafnet32_regresft_blind_seed0/eval_regres_ft.json")
 SRC_RR = "results/v2/raw/pod2_v2/runs/nafnet32_regresft_blind_seed0/eval_regres_ft.json"
 chk("text: registration residual, n subjects (val)", "20", RR["n_subjects"], SRC_RR)
-for s, p in zip((1, 2, 3, 5), ("32.51", "31.87", "31.28", "30.45")):
+for s, p in zip((1, 5), ("32.51", "30.45")):
     chk(f"text: registration residual through-plane s{s}", p, RR["results"][f"tp/s{s}|true"]["psnr_avg"], SRC_RR)
-for s, p in zip((1, 2, 3), ("32.59", "32.29", "31.85")):
-    chk(f"text: registration residual in-plane s{s}", p, RR["results"][f"ip0/s{s}|true"]["psnr_avg"], SRC_RR)
-
-# Seed-1 a25: best validation PSNR vs seed 0 (train.log SUMMARY lines)
-def best_val(path):
-    return float(re.search(r"best_mixed_psnr=([\d.]+)", (RAW / path).read_text()).group(1))
-b0 = best_val("pod2_v2/runs/nafnet32_ctx3_anchor_seed0/train.log")
-b1 = best_val("seed1hyb/runs/nafnet32_ctx3_anchor_seed1/train.log")
-chk("text: seed-1 vs seed-0 a25 best val PSNR, |diff|", "0.002", abs(b1 - b0),
-    "results/v2/raw/{pod2_v2,seed1hyb}/runs/nafnet32_ctx3_anchor_seed*/train.log")
-
 # Data v1 vs v2 (archived v1 validation results in results/v1_archive)
 def epochs(path):
     out = {}
@@ -726,16 +585,6 @@ chk_true("text: a25 v1 and v2 both trained 20 epochs", last == max(EV2) == 19, "
 gain = [EV2[last][f"clean_psnr_{c}"] - EV1[last][f"clean_psnr_{c}"] for c in ("t1", "t2", "pd")]
 chk("text: v2 gain in clean val PSNR, min over targets", "2.2", min(gain), SRC_EP)
 chk("text: v2 gain in clean val PSNR, max over targets", "2.6", max(gain), SRC_EP)
-GV1 = json.loads((ROOT / "results/v1_archive/gating_val.json").read_text())["conditions"]
-GV2 = rawj("pod2_v2/runs/gating_val.json")["conditions"]
-rec = lambda G, k: (json.loads(G[k]["recovered"]) if isinstance(G[k]["recovered"], str)
-                    else G[k]["recovered"])["gate_anchor_known"]
-for i, (p1, p2) in enumerate(zip(("19", "63", "73"), ("52", "93", "96"))):
-    chk(f"text: v1 gating recovers misalign{i + 1} (val, %)", p1, rec(GV1, f"misalign{i + 1}"),
-        "results/v1_archive/gating_val.json", 100)
-    chk(f"text: v2 gating recovers misalign{i + 1} (val, %)", p2, rec(GV2, f"misalign{i + 1}"),
-        "results/v2/raw/pod2_v2/runs/gating_val.json", 100)
-
 # Told slab thickness vs blind, registration-residual fine-tunes (data v2, val, 20 subjects)
 RB = rawj("pod2_v2/runs/nafnet32_regresft_blind_seed0/eval_regres_ft.json")
 RM = rawj("regresmeta_v2/runs/nafnet32_regresft_meta_seed0/eval_regres_ft.json")
@@ -746,12 +595,169 @@ chk_true("text: told network fine-tuned likewise from the oracle network",
 told = {k.split("|")[0]: RM["results"][k]["psnr_avg"] - RB["results"][k.split("|")[0] + "|true"]["psnr_avg"]
         for k in RM["results"] if k.endswith("|true")}
 resid = {k: v for k, v in told.items() if "/s" in k}
-chk("tab:identharm Registration residual gain from r (max)", "0.30", max(resid.values()), SRC_RM)
 chk("text: told - blind, through-plane 5 voxels", "0.30", resid["tp/s5"], SRC_RM)
 rest = [v for k, v in resid.items() if k != "tp/s5"]
 chk("text: told - blind elsewhere, min", "0.04", min(rest), SRC_RM)
 chk("text: told - blind elsewhere, max", "0.14", max(rest), SRC_RM)
 chk("text: told - blind clean-input offset", "0.09", told["clean"], SRC_RM)
+
+# ------------------------------------------------- correction: matcher and MI baselines
+FM = json.loads(read("full_mi.json"))
+FT, FL, FB = FM["test"], FM["test"]["lsm"], FM["test"]["block"]
+VM = json.loads(read("volume_mi.json"))["test"]
+LX = json.loads(read("lsm_example.json"))
+SRC_F, SRC_V, SRC_LX = "results/v2/full_mi.json", "results/v2/volume_mi.json", "results/v2/lsm_example.json"
+MIS = ("misalign1", "misalign2", "misalign3")
+FRAC = ("misalign_f05", "misalign_f15", "misalign_f25")
+ART = [k for k in FL if "/" in k]
+row15 = {k: v for k, v in _ROW.items() if k not in ("Rician", "Motion", "Bias field", "Ghosting") and "," not in k[:9]}
+col = {}
+for cells in tex_table("final"):
+    name = cells[0]
+    if name.startswith("Mean of 15"):
+        for j, lab in enumerate(("blind", "oracle", "a25", "MI slice", "MI slice gated", "MI series", "LSM")):
+            assert len(col[lab]) == 15
+            chk(f"tab:final mean {lab}", nums(cells[1 + j])[0], st.mean(col[lab]), SRC_F + " + " + SRC_V)
+        continue
+    k = _ROW[name]
+    x, v = FL[k], VM["conditions"][k]
+    full = "volf" in x["psnr"]        # every slice pooled (clean and offsets); else the evaluated half
+    vals = dict(blind=x["psnr"]["blind"], oracle=x["psnr"]["oracle"], a25=x["psnr"]["a25"])
+    vals.update({"MI slice": v["psnr"]["hyb"], "MI slice gated": x["psnr"]["primary"],
+                 "MI series": x["psnr"]["volf"] if full else v["psnr"]["vol"], "LSM": x["psnr"]["lsm_tb"]})
+    for j, (lab, val) in enumerate(vals.items()):
+        col.setdefault(lab, []).append(val)
+        chk(f"tab:final {name} {lab}", nums(cells[1 + j].replace("$^{\\dagger}$", ""))[0], val,
+            SRC_V if lab == "MI slice" or (lab == "MI series" and not full) else SRC_F)
+    ds = [x["diff"]["lsm_tb-a25"]]
+    if k not in FRAC:
+        d = v["diff"]["lsm_tb"]
+        ds.append(x["diff"]["lsm_tb-volf"] if full else [-d[0], -d[2], -d[1]])
+    else:
+        chk_true(f"tab:final {name}: no difference to the series MI given", cells[9] == "---", cells[9], "paper")
+        ap = [FT["whole"][k][q] for q in ("approx_good",)]
+        chk_true(f"tab:final {name}: share with the slice-wise PSNR standing in is 25-49 %",
+                 all(0.245 <= a <= 0.495 for a in ap), fmt(ap, 3), SRC_F)
+    for j, d in enumerate(ds):
+        c = cells[8 + j]
+        chk(f"tab:final {name} LSM-{('a25', 'MI series')[j]}", nums(c.replace("$^{\\circ}$", ""))[0], d[0], SRC_F)
+        chk_true(f"tab:final {name} LSM-{('a25', 'MI series')[j]} significance mark",
+                 (d[1] > 0 or d[2] < 0) == ("circ" not in c), f"CI [{d[1]:+.3f},{d[2]:+.3f}]", SRC_F)
+
+G3 = lambda key, ks=MIS, part=None: [(FL[k] if part is None else FL[k][part])["diff"][key][0] for k in ks]
+P3 = lambda key, ks=MIS: [FL[k]["psnr"][key] for k in ks]
+clean_a25 = FL["clean"]["psnr"]["a25"]
+
+
+def say_vals(tmpl, *vals):
+    """tmpl with the file values put in; the result must stand in the paper."""
+    say(tmpl.format(*vals))
+
+
+# matcher
+acc = [100 * FL[k]["acc"] for k in MIS]
+say_vals("It picks the right slice for {:.1f}\\% / {:.1f}\\% / {:.1f}\\% of items at 1 / 2 / 3 slices, {:.1f}\\% on clean inputs "
+         "and at least {:.1f}\\% under the artifacts", *acc, 100 * FL["clean"]["acc"], 100 * min(FL[k]["acc"] for k in ART))
+say_vals("a25 then reaches {:.2f} / {:.2f} / {:.2f} dB, against {:.2f} dB on clean inputs", *P3("lsm_tb"), clean_a25)
+say_vals("a gain of {:.2f} / {:.2f} / {:.2f} dB over a25 alone", *G3("lsm_tb-a25"))
+other = {k: FL[k]["diff"]["lsm_tb-a25"][0] for k in ["clean"] + ART}
+wk = min(other, key=other.get)
+chk_true("text: largest loss of the matcher is severe ghosting", wk == "ghosting/sev", wk, SRC_F)
+say_vals("it loses at most {:.3f} dB in the other conditions (severe ghosting)", -other[wk])
+say_vals("At offsets of 1.5 and 2.5 slices the gain is {:.2f} and {:.2f} dB, but at half a slice {:.2f} dB",
+         *G3("lsm_tb-a25", FRAC[1:]), *G3("lsm_tb-a25", FRAC[:1]))
+best = max(max(FL[k]["psnr"].values()) for k in FRAC)
+chk_true("text: every policy stays at least 1.2 dB below clean inputs at fractional offsets", clean_a25 - best >= 1.2,
+         f"{clean_a25 - best:.3f}", SRC_F)
+say("every policy stays at least 1.2 dB below clean inputs")
+chk_true("text/abstract: within 0.02 dB of aligned inputs at whole offsets",
+         clean_a25 - min(P3("lsm_tb")) <= 0.02, f"{clean_a25 - min(P3('lsm_tb')):.4f}", SRC_F)
+# MI per slice
+vc = VM["conditions"]
+say_vals("NMI picks the right slice for only {:.0f}\\% / {:.0f}\\% / {:.0f}\\% of items at 1 / 2 / 3 slices",
+         *[100 * vc[k]["acc_slice"] for k in MIS])
+say_vals("when T1 is the anchor and PD the re-selected source ({:.0f}\\% on clean inputs; the matcher {:.1f}\\%)",
+         100 * vc["clean"]["acc_by_pair"]["T1<-PD"][0], 100 * FL["clean"]["acc_by_pair"]["T1<-PD"])
+mc = {k: vc[k]["psnr"]["a25"] - vc[k]["psnr"]["hyb"] for k in ["clean"] + ART}
+say_vals("wrong picks cost {:.2f} dB on clean inputs and {:.2f}--{:.2f} dB under the artifacts", mc["clean"],
+         min(mc[k] for k in ART), max(mc[k] for k in ART))
+gc = max(vc[k]["psnr"]["a25"] - vc[k]["psnr"]["primary"] for k in ["clean"] + ART)
+say_vals("The gate limits this cost to {:.2f} dB, but re-selects only {:.0f}\\% of the items at 1 slice", gc,
+         100 * G["m1"][7])
+chk_true("text: matcher better than gated MI in all 15 conditions",
+         len(FL) == 15 and all(FL[k]["diff"]["lsm_tb-primary"][1] > 0 for k in FL), f"{len(FL)} conditions", SRC_F)
+say_vals("The matcher is better than gated MI in all 15 conditions, by {:.2f} / {:.2f} / {:.2f} dB", *G3("lsm_tb-primary"))
+chk("text: gate threshold on LOSO", "0.222", _SEL["t"], _S_H2)
+chk("text: gate threshold on the MI margin", "0.0043", _SEL["delta"], _S_H2)
+# MI per series
+nser = 116 * 3 * 2
+right = round(FT["whole"]["clean"]["acc_series"] * nser)
+say_vals("One offset per series is right for {} of {} clean series and {:.1f}\\% of the items at 1--3 slices", right, nser,
+         100 * FT["whole"]["misalign1"]["acc"])
+chk_true("text: 99.9 % of the items at each offset", all(round(100 * FT["whole"][k]["acc"], 1) == 99.9 for k in MIS),
+         fmt([FT["whole"][k]["acc"] for k in MIS], 4), SRC_F)
+chk_true("text: series MI equals clean inputs at 1-3 slices", all(abs(v - clean_a25) < 0.005 for v in P3("volf")),
+         fmt(P3("volf"), 3), SRC_F)
+dv = [-v for v in G3("lsm_tb-volf")]
+say_vals("The matcher is {:.3f}--{:.3f} dB below", min(dv), max(dv))
+# T1 displaced, wrong anchor
+say_vals("the matcher gains {:.2f} / {:.2f} / {:.2f} dB over a25 at 1 / 2 / 3 slices, and gated MI {:.2f} / {:.2f} / {:.2f} dB",
+         *G3("lsm_tb-a25", part="t1"), *[FL[k]["t1"]["psnr"]["primary"] - FL[k]["t1"]["psnr"]["a25"] for k in MIS])
+say_vals("PSNR is {:.1f} / {:.1f} / {:.1f} dB below the blind network", *[-FL[k]["wrong_anchor"]["lsm_tb-blind"][0] for k in MIS])
+say_vals("({:.1f}\\% of the misaligned items displace T1", 100 * int(re.search(r"n\s+(\d+) acc", read("volume_mi.txt").split(
+    "## test: only items with T1 displaced")[1]).group(1)) / 31149)
+# detection by the correction's scores
+det2 = VM["detection"]
+say_vals("the margin of the MI pick has an AUROC of {:.3f} / {:.3f} / {:.3f} at 1 / 2 / 3 slices",
+         *[det2[k]["margin"]["auroc"] for k in MIS])
+au = [FL[k]["auroc_1-p0"] for k in MIS]
+chk_true("text: matcher AUROC exceeds 0.998 at 1-3 slices", min(au) > 0.998, fmt(au, 4), SRC_F)
+up2 = lambda v: math.ceil(100 * v) / 100         # printed as an upper bound, so rounded up
+say_vals("Both are blind to the artifacts (at most {:.2f} and {:.2f})", up2(max(det2[k]["margin"]["auroc"] for k in ART)),
+         up2(max(FL[k]["auroc_1-p0"] for k in ART)))
+# part of a series displaced
+B = lambda m, f: FB[f"m{m}_f{f:.2f}"]
+half = lambda c: [B(m, .5)["psnr_all"][c] for m in (1, 2, 3)]
+say_vals("one offset per series reaches {:.2f} / {:.2f} / {:.2f} dB for blocks displaced by 1 / 2 / 3 slices, no better than "
+         "a25 without correction ({:.2f} / {:.2f} / {:.2f} dB)", *half("whole"), *half("a25"))
+say_vals("reaches {:.2f} / {:.2f} / {:.2f} dB. The errors", *half("potts"))
+N15 = vc["clean"]["acc_by_N"]
+say_vals("pooling 15 consecutive evaluated slices raises the accuracy of MI only from {:.0f}\\% to {:.0f}\\%",
+         100 * N15["1"], 100 * N15["15"])
+allb = [b["psnr_all"]["lsm_tb"] for k, b in FB.items() if k != "clean"]
+say_vals("stays at {:.2f}--{:.2f} dB whatever the size of the block", min(allb), max(allb))
+nine = [B(m, f) for m in (1, 2, 3) for f in (.1, .25, .5)]
+pot, gat9 = [b["lsm_tb-potts"] for b in nine], [b["lsm_tb-primary"] for b in nine]
+pt1, gt1 = [b["lsm_tb-potts_t1"] for b in nine], [b["lsm_tb-primary_t1"] for b in nine]
+rng = lambda d: (min(v[0] for v in d), max(v[0] for v in d))
+say_vals("it is {:.2f}--{:.2f} dB better than the smoothed path and {:.2f}--{:.2f} dB better than gated MI", *rng(pot), *rng(gat9))
+say_vals("the advantages shrink to {:.2f}--{:.2f} and {:.2f}--{:.2f} dB", *rng(pt1), *rng(gt1))
+chk_true("text: every interval of the nine cases excludes zero", all(v[1] > 0 for d in (pot, gat9, pt1, gt1) for v in d),
+         f"smallest lower bound {min(v[1] for d in (pot, gat9, pt1, gt1) for v in d):.3f}", SRC_F)
+bestmi = [min(a[0], b[0]) for a, b in zip(pot, gat9)]
+chk_true("abstract: best MI policy of each case is gated or smoothed MI",
+         all(max(b["psnr_all"][c] for c in ("slice", "primary", "whole", "potts")) == max(
+             b["psnr_all"]["primary"], b["psnr_all"]["potts"]) or b["psnr_all"]["slice"] - b["psnr_all"]["potts"] < 0
+             for b in nine), "", SRC_F)
+say_vals("the matcher is {:.2f}--{:.2f} dB better than the best mutual-information policy", min(bestmi), max(bestmi))
+say_vals("summed NMI minus {:.2f} per change of offset and {:.3f} per non-zero offset", FM["lam"], FM["mu"])
+say_vals("({:.2f} M parameters", LX["params"] / 1e6)
+chk_true("fig 1: the matcher picks +2 on the example", LX["misalign2"]["pick"] == 2, str(LX["misalign2"]["pick"]), SRC_LX)
+chk("figs 1 and 3: LSM + a25 on the example", "38.05", FT["example"]["misalign2"]["psnr_lsm_good"], SRC_F)
+ca = [DT[k]["blind"] - DT[k]["always"] for k in ["clean"] + ART]
+say_vals("but costs {:.1f}--{:.1f} dB on clean and artifact inputs", min(ca), max(ca))
+da = [clean_a25 - v for v in P3("a25")]
+say_vals("a25 stays {:.1f}--{:.1f} dB below its clean-input PSNR", min(da), max(da))
+# abstract
+say_vals("Knowing the source's reliability adds at most {:.1f} dB of peak signal-to-noise ratio under image artifacts but "
+         "{:.1f}--{:.1f} dB under misalignment", max(_CTX[k]["oracle_true"] - _CTX[k]["blind"] for k in _CTX if "/" in k),
+         *[_CTX[k]["oracle_true"] - _CTX[k]["blind"] for k in ("misalign1", "misalign3")])
+say("the oracle recovers 1.29 / 2.93 / 3.94 dB at 1 / 2 / 3 slices")
+for k, p_ in zip(MIS, ("1.29", "2.93", "3.94")):
+    chk(f"text: oracle-blind {k}", p_, _CTX[k]["oracle_true"] - _CTX[k]["blind"], _S_CTX)
+say("A per-pixel uncertainty calibrated on clean data covers 87--93\\% of nominal 90\\% intervals")
+E2c = E2["blind"]["clean"]
+say_vals("(blind network, clean: {:.2f}, {:.2f} and {:.2f} dB for PD, T2 and T1)", E2c["psnr_pd"], E2c["psnr_t2"], E2c["psnr_t1"])
 
 # ------------------------------------------------------------------- report
 NOT_IN_REPO = ""  # numbers with no source file in the repo (none left)
@@ -766,6 +772,6 @@ if __name__ == "__main__":
         print(f"{'ok  ' if ok else 'FAIL'} {where:58s} paper {paper:>7s}  file {vs:>9s}  {src}")
     print(f"\n{len(ROWS)} numbers checked, {nfail} mismatches.")
     if TIES:
-        print("Rounding ties with no full-precision source (pass either way): " + "; ".join(TIES))
+        print("Rounding ties (file value within 1e-6 of half a printed unit; checked by eye): " + "; ".join(TIES))
     print(NOT_IN_REPO or "Every checked number has a source file in the repo.")
     sys.exit(1 if nfail else 0)

@@ -576,6 +576,36 @@ and 0.002, inside the grid).
   hash-checked; the archives were hash-checked before extraction; the result files here are
   byte-identical to the pod's. The pod was terminated right after the backup.
 
+### 17d. The same with every slice of the volumes; numbers for the paper
+
+`scripts/full_mi.py` (run by `scripts/run_full_mi.sh`), results `results/v2/full_mi.{txt,json}`;
+`scripts/lsm_example.py`, result `results/v2/lsm_example.json`. 17a and 17b had only the
+stored test slices of each condition to pool. Here the per-slice NMI is computed again from
+`slices_v2.tar` for every slice of the evaluated part of each volume (90 per series, median)
+and every candidate, so a series is pooled whole. The recomputed values match the stored ones
+to 3.6e-07. The Potts weights are fitted again on val: 0.08 per change, 0.002 per non-zero
+offset. No network was run except the matcher on the example item (Fig. 1).
+
+- Both readings were fixed before the run and met: (a) one offset per series is right for >=
+  98% of the items (test 0.9986 clean, 0.9986 / 0.9986 / 0.9993 at 1 / 2 / 3 slices; 695 of
+  696 clean series); (b) LSM + tie-break beats Potts by >= 0.1 dB with the CI above 0 in at
+  least one of the nine scenes with a block of at most half the series (all nine).
+- Whole series displaced: series MI 32.59 dB at every whole offset; LSM + tie-break is 0.017 /
+  0.011 / 0.004 dB below it at 1 / 2 / 3 slices.
+- Block of at most half the series, test, LSM + tie-break minus the other policy:
+
+  | policy | all pairs | T1 displaced |
+  | --- | --- | --- |
+  | Potts (smoothed MI) | +0.204 to +0.582 | +0.084 to +0.151 |
+  | per-slice MI with the gate | +0.061 to +0.634 | +0.019 to +0.167 |
+  | the better of the two in each scene | +0.061 to +0.582 | +0.019 to +0.151 |
+
+  Every CI is above 0. The gated per-slice MI is the stronger baseline at 2 and 3 slices and
+  for small blocks at 1 slice, so the paper reports the margin over it as well, and the
+  abstract gives the margin over the better of the two.
+- Pod `ccmri-full-mi` (CPU, $0.08/h) ran about 10 min on 12-23, under $0.02; scripts fetched by
+  commit and hash-checked, results copied out and hash-checked, pod terminated after the backup.
+
 ## Archives on the RunPod network volume
 
 Volume `ccmri-v2-archive` (ID `ixarjvnfvk`, EU-RO-1, 30 GB), directory `/ccmri_v2/`, with
@@ -601,3 +631,4 @@ recommend the volume for long-term storage: keep a second copy.
 | `frac_v2.tar` | not checked | arm C (non-integer offsets in training): a25 best.pt (last step) and lsm.pt, train log, val eval JSON + per-item NPZ, summary, code, logs, MANIFEST | 6a4f68ca5201f856 |
 | `volume_mi_v2.tar` | small | volume-level MI baseline (17a): text, JSON, script, `qc_v2.json`, MANIFEST | 248b806c3aa08d78 |
 | `block_mi_v2.tar` | small | displaced blocks (17b): text, JSON, scripts, MANIFEST | f2d9d9f074c058f0 |
+| `full_mi_v2.tar` | 7.2 MB | whole-series MI and displaced blocks with every slice (17d): text, JSON, matcher scores of the example item, per-slice NMI, scripts, MANIFEST | in `SHA256SUMS` (not copied here) |

@@ -478,14 +478,187 @@ of partial volume remains, and a25 never saw that.
   interpolated neighbours cannot restore it) rather than a training-distribution mismatch.
   This is an interpretation, not tested here.
 - Pod `ccmri-frac` (RTX PRO 4500 Blackwell 32 GB, about 10 CPUs, 62 GB RAM, EU-RO-1, volume
-  attached, $0.73/h) ran from about 11:13 to 13:17 ET on 12-17, about 2.1 h and $1.5
- . The chain (`run_frac.sh`: train, val eval, summary,
+  attached, $0.73/h) ran from about 11:13 to 13:17 ET on 12-17, about 2.1 h and $1.5. The chain (`run_frac.sh`: train, val eval, summary,
   decision, final backup) needed no intervention. The result files were copied off through
   the JupyterLab contents API; the JSON numeric-leaf count and weighted sum were checked,
   and both files are byte-identical to the pod's. The pod was terminated right after.
 - Files: `scripts/finetune_e2e.py` (`--frac-prob`, `--frac-max`), `scripts/frac_summary.py`,
   `scripts/check_frac.py`, `results/v2/frac_val.{json,txt}`. The checkpoint, train log,
   per-item NPZ and logs are in `frac_v2.tar` on the volume.
+
+## 17. Is per-slice re-selection needed? Pooling MI over the series (12-23)
+
+A review of the paper (12-22) noted that no baseline uses the whole volume, while the
+data preparation itself aligns every subject with a 3D rigid registration. Two checks from
+the stored per-item results (no network run), each with a reading fixed before the run.
+
+### 17a. One displacement for the whole series
+
+`scripts/volume_mi.py`, results `results/v2/volume_mi.{txt,json}`. The stored per-slice NMI
+of `gate2_v2.tar` is averaged over the slices of a series (subject, anchor contrast, other
+contrast, signed shift: median 45 slices without and 22 with a shift) and one offset is
+picked for all of them.
+
+- Reading fixed before the run: if the pooled pick is right for >= 98% of the items in clean
+  and misalign1-3 (test), a displacement shared by the whole series is solved by pooling,
+  and the difficulty of the benchmark comes from deciding per slice. **Met**: 0.996 /
+  0.990 / 0.992 / 0.998, against 0.821 / 0.821 / 0.821 / 0.911 per slice.
+- Test PSNR (a25 network):
+
+  | condition | a25 | primary (paper) | LSM + tie-break | volume-level MI |
+  | --- | --- | --- | --- | --- |
+  | clean | 32.593 | 32.562 | 32.592 | 32.582 |
+  | misalign1 | 30.561 | 31.293 | 32.576 | 32.564 |
+  | misalign2 | 29.987 | 31.856 | 32.582 | 32.571 |
+  | misalign3 | 29.506 | 32.233 | 32.589 | 32.589 |
+  | mean of 15 | 31.204 | 31.650 | 31.886 | 31.865 |
+
+  Volume-level MI minus primary: +1.271 / +0.715 / +0.356 dB at 1 / 2 / 3 slices, and it is
+  not below primary by more than 0.03 dB in any condition (half-slice offset: -0.028).
+- Per-slice MI errors are shared by neighbouring slices: pooling 5 or 15 consecutive stored
+  slices gives only 0.849 or 0.875 on clean; the whole series is needed.
+- Only a displaced T1 can occur in IXI (PD and T2 share their geometry). On those items
+  primary - a25 is +0.433 / +1.226 / +1.793 dB, against +0.732 / +1.870 / +2.728 on all.
+- Wrong anchor under misalignment: primary is 2.67 / 4.19 / 4.51 dB below blind.
+- Detection of misalignment against clean: the MI margin is better than LOSO at 1 slice
+  (AUROC 0.935 vs 0.867; true positives 0.792 vs 0.404 at the threshold with 5% false
+  positives on clean val). It does not see the artifacts (AUROC 0.50-0.57), LOSO does
+  (up to 0.930).
+- Half-pixel hypothesis for the header offset (predicted |tx| about 0.47 mm at Guys and HH
+  and 0 at IOP; ty about 0; |tz| about 0.47 mm): medians tx -0.53 / -0.42 / -0.17, ty
+  +0.04 / +0.40 / +0.02, tz -0.28 / -0.62 / +1.90 mm. tx fits; ty at HH and tz do not. Not
+  confirmed; it stays out of the paper.
+
+### 17b. Only a block of the series displaced
+
+`scripts/block_mi.py`, results `results/v2/block_mi.{txt,json}`. A contiguous block (10-100%
+of the stored slices of a series) takes the results of misalign1-3, the rest those of clean.
+Added to the per-slice and whole-series picks: a Potts path (dynamic programming, one
+offset per slice with a price per change and per non-zero offset, both fitted on val: 0.02
+and 0.002, inside the grid).
+
+- Reading fixed before the run: learned per-slice matching has a use that pooling does not
+  cover if, on test, LSM + tie-break beats Potts by >= 0.1 dB with the CI above 0 for at
+  least one displacement at a block of half the series or less. **Met** in all 9 scenes:
+  +0.211 to +0.575 dB, lowest CI bound +0.178.
+- Test PSNR over all slices of the series:
+
+  | displaced | block | a25 | primary | whole series | Potts | LSM + tie-break |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | 1 slice | 25% | 32.093 | 32.244 | 32.037 | 32.175 | 32.588 |
+  | 1 slice | 50% | 31.590 | 31.940 | 31.586 | 32.012 | 32.587 |
+  | 2 slices | 50% | 31.309 | 32.251 | 30.981 | 32.170 | 32.588 |
+  | 3 slices | 50% | 31.076 | 32.416 | 30.857 | 32.298 | 32.590 |
+  | 1 slice | 100% | 30.561 | 31.293 | 32.559 | 32.019 | 32.576 |
+
+  LSM + tie-break stays at 32.58-32.59 dB in every scene; one offset for the series falls
+  below a25 when half of the series is displaced.
+- Limits: (1) the stored series hold about a quarter of the slices, so pooling has less to
+  work with than in a full volume; 17a suggests that denser neighbours add little, but this
+  was not run. (2) At the edge of a block the stored candidate slices assume that the
+  neighbours moved too. (3) A displaced block of sagittal slices is what a movement leaves
+  in a series acquired slice by slice in that plane. IXI's PD and T2 are axial, so this is a
+  simulation, not a situation of this dataset. (4) Synthetic, integer offsets, right anchor.
+
+### 17c. Reading for the paper
+
+- For the scenario the paper describes (a series displaced as a whole) a standard pooled MI
+  search is better than the proposed per-slice re-selection with its gate. The paper has to
+  report it as a baseline.
+- Per-slice matching is useful where one offset per series is wrong. There the learned
+  matcher is the method that works. The paper's MI re-selection with the gate is 0.07-0.16
+  dB better than the Potts path for blocks up to a quarter of the series, and worse for
+  blocks of three quarters or more.
+- LOSO remains the only one of the two scores that sees the artifacts; for misalignment the
+  MI margin is the better detector.
+- Pod `ccmri-volume-mi` (CPU, 2 vCPU, 8 GB, EU-RO-1, volume attached, $0.08/h) ran about 10
+  min on 12-23, under $0.02. Scripts were fetched from this repository by commit and
+  hash-checked; the archives were hash-checked before extraction; the result files here are
+  byte-identical to the pod's. The pod was terminated right after the backup.
+
+### 17d. The same with every slice of the volumes; numbers for the paper
+
+`scripts/full_mi.py` (run by `scripts/run_full_mi.sh`), results `results/v2/full_mi.{txt,json}`;
+`scripts/lsm_example.py`, result `results/v2/lsm_example.json`. 17a and 17b had only the
+stored test slices of each condition to pool. Here the per-slice NMI is computed again from
+`slices_v2.tar` for every slice of the evaluated part of each volume (90 per series, median)
+and every candidate, so a series is pooled whole. The recomputed values match the stored ones
+to 3.6e-07. The Potts weights are fitted again on val: 0.08 per change, 0.002 per non-zero
+offset. No network was run except the matcher on the example item (Fig. 1).
+
+- Both readings were fixed before the run and met: (a) one offset per series is right for >=
+  98% of the items (test 0.9986 clean, 0.9986 / 0.9986 / 0.9993 at 1 / 2 / 3 slices; 695 of
+  696 clean series); (b) LSM + tie-break beats Potts by >= 0.1 dB with the CI above 0 in at
+  least one of the nine scenes with a block of at most half the series (all nine).
+- Whole series displaced: series MI 32.59 dB at every whole offset; LSM + tie-break is 0.017 /
+  0.011 / 0.004 dB below it at 1 / 2 / 3 slices.
+- Block of at most half the series, test, LSM + tie-break minus the other policy:
+
+  | policy | all pairs | T1 displaced |
+  | --- | --- | --- |
+  | Potts (smoothed MI) | +0.204 to +0.582 | +0.084 to +0.151 |
+  | per-slice MI with the gate | +0.061 to +0.634 | +0.019 to +0.167 |
+  | the better of the two in each scene | +0.061 to +0.582 | +0.019 to +0.151 |
+
+  Every CI is above 0. The gated per-slice MI is the stronger baseline at 2 and 3 slices and
+  for small blocks at 1 slice, so the paper reports the margin over it as well, and the
+  abstract gives the margin over the better of the two.
+- Pod `ccmri-full-mi` (CPU, $0.08/h) ran about 10 min on 12-23, under $0.02; scripts fetched by
+  commit and hash-checked, results copied out and hash-checked, pod terminated after the backup.
+
+### 17e. Seeds of the slice matcher
+
+`scripts/run_lsm_seeds.sh` (training of matcher seeds 1 and 2 with the recipe of seed 0, then
+`scripts/eval_lsm_seeds.py` and `scripts/lsm_seeds_summary.py`), results
+`results/v2/lsm_seeds.{txt,json}`, `lsmseeds_test.json`, train logs in `results/v2/raw/lsm_seeds/`.
+Test split, matcher seeds 0-2 (l0-l2) with a25 seeds 0-1 (a0, a1), ties to offset 0. The PSNR of a25
+depends only on the picked offset, so a25 was run only for picks without a stored result.
+
+- Checks: l0_a0 reproduces `full_mi.json` to 0.0000 dB; stored result against the network at
+  most 0.014 dB per item, mean at most 0.0009 dB.
+- Matcher seeds 0-2 with a25 seed 0: gain over a25 +2.013 / +2.593 / +3.082 dB at 1 / 2 / 3
+  slices, -0.002 to -0.014 dB on clean and artifact inputs; SD of the PSNR at most 0.0039 dB
+  (severe motion). Pick accuracy 0.982-0.984 / 0.985-0.986 / 0.998 at 1 / 2 / 3 slices, 0.999 on clean
+  inputs, lowest 0.961 (seed 2, severe motion).
+- Mean of the 15 conditions: 31.886 / 31.886 / 31.883 (a25 seed 0), 31.898 / 31.899 / 31.894
+  (a25 seed 1); a25 alone 31.204 / 31.214, gated MI 31.650 / 31.662.
+- Blocks of at most half the series: LSM minus the better MI policy 0.055 to 0.582 dB over all
+  six pairs, 0.017 to 0.151 dB with T1 displaced, every CI above 0.
+- The readings were fixed before the run for l1_a0, l2_a0 and l1_a1 (see the docstring of
+  `lsm_seeds_summary.py`): (a) within 0.05 dB of clean at 1 / 2 / 3 slices, (b) at most 0.05 dB below
+  a25 elsewhere, (c) better than gated MI in all 15 conditions, (d) better than smoothed and gated
+  MI in the nine block scenes. All met. In the extra pair l2_a1, (c) fails in one condition:
+  offset 0.5, +0.008 dB, CI -0.002 to +0.018. The paper says so.
+- Pod `ccmri-lsm-seeds` (RTX PRO 4000, $0.57/h) ran about 2 h on 12-23, about $1.2: training
+  9.4 and 9.2 min, evaluation about 88 min. Code fetched by commit and hash-checked, archive and copied
+  results hash-checked, pod terminated after the backup.
+- Speed test on the same pod for the next step: AGI-Net (`configs/aginet_task2b_blind_seed0.yaml`)
+  trains at 0.48 s/step with 15 GB of GPU memory on the RTX PRO 4000.
+
+### 17f. A published network as baseline: AGI-Net
+
+AGI-Net (Song et al., TMI 2026) predicts offsets of its kernels within the slice, per channel group. The
+authors' repository holds the rolling operator only, without a licence, so `published.py` is written from the
+paper; channel widths are not given there and were set by its parameter counts (19.16 M here,
+19.15 M in the paper; n = 1 to 16 agree within 0.05 M). `scripts/run_aginet.sh`: blind Task 2b training with
+the data, recipe and seed of `nafnet32_task2b_blind_seed0`, then `scripts/eval_published.py` on test: both
+networks alone, and with the slice that the matcher (seed 0) picked as the other source's input, no
+retraining. Results `results/v2/published_test.{json,txt}`, validation curve `results/v2/raw/aginet/`.
+
+- One difference from the reference run: the best epoch was chosen on every 4th validation item to save
+  time. The last epoch was the best, as for the NAFNet-32.
+- Checks: the blind NAFNet-32 reproduces its stored PSNR within 0.046 dB per item in every condition.
+- Clean 32.531 (NAFNet-32 32.434). Loss at 1 / 2 / 3 slices 3.30 / 5.63 / 6.95 dB (NAFNet-32 3.26 / 5.57 /
+  6.87). With the matcher 32.516 / 32.521 / 32.525, 0.005 to 0.015 dB below its clean PSNR;
+  -0.001 to -0.007 dB on clean and artifact inputs. Mean of 15: 30.128 alone, 31.708 with the matcher
+  (NAFNet-32 30.122 and 31.687; a25 with the matcher 31.886).
+- Readings fixed before the run: (a) AGI-Net alone loses at least 2 dB at 1 / 2 / 3 slices, (b) with the matcher
+  it is within 0.3 dB of its clean PSNR. Both met.
+- What it says about a25: behind the matcher, the 2D networks lie only 0.06 to 0.16 dB below a25 at 1-3
+  slices. Most of the correction comes from the slice, not from the context network.
+- Pod `ccmri-aginet` (RTX PRO 4000, $0.58/h with disk, EU-RO-1), 20:34 ET 12-23 to 07:43 ET 12-24, about $6.4: check of one
+  condition 32 min, training 6.5 h, evaluation 3.8 h. Copied results hash-checked, backup checked, pod
+  terminated.
 
 ## Archives on the RunPod network volume
 
@@ -510,3 +683,8 @@ recommend the volume for long-term storage: keep a second copy.
 | `lsm_tb_v2.tar` | small | tie-break toward offset 0: result JSON and text, script, MANIFEST | 355df1f5387e6fd9 |
 | `e2e_v2.tar` | not checked | end-to-end fine-tune: a25 best.pt (last step) and lsm.pt of the joint and frozen arms, train logs, val/test eval JSON + per-item NPZ, summaries, code, logs, MANIFEST | abd24b380688e6db |
 | `frac_v2.tar` | not checked | arm C (non-integer offsets in training): a25 best.pt (last step) and lsm.pt, train log, val eval JSON + per-item NPZ, summary, code, logs, MANIFEST | 6a4f68ca5201f856 |
+| `volume_mi_v2.tar` | small | volume-level MI baseline (17a): text, JSON, script, `qc_v2.json`, MANIFEST | 248b806c3aa08d78 |
+| `block_mi_v2.tar` | small | displaced blocks (17b): text, JSON, scripts, MANIFEST | f2d9d9f074c058f0 |
+| `full_mi_v2.tar` | 7.2 MB | whole-series MI and displaced blocks with every slice (17d): text, JSON, matcher scores of the example item, per-slice NMI, scripts, MANIFEST | in `SHA256SUMS` (not copied here) |
+| `lsm_seeds_v2.tar` | not checked | matcher seeds 1 and 2 (17e): last.pt, train logs, per-item test results of all six pairs, summary, code, logs, MANIFEST | in `SHA256SUMS` (not copied here) |
+| `aginet_v2.tar` | not checked | blind AGI-Net (17f): best.pt, last.pt, train log, per-item test results of both networks alone and behind the matcher, code, logs, MANIFEST | 0e2186bef8cb6178 |

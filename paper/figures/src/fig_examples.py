@@ -1,16 +1,13 @@
-# Drawing code of fig_examples.pdf (Fig. 4), copied verbatim from the analysis notebook
-# cell(s) 83 of the Claude Science compute session that produced the PDF in
-# paper/figures/. It ran in that session's Python with its figure-style helpers
-# (apply_figure_style, panel_letter, focal_palette, render_check), which are not
-# part of this repo: the loader lines below find nothing elsewhere, and calls such
-# as focal_palette then fail. Inputs: results/v2/examples/examples.json and examples.npz (as for Fig. 1).
-# Output was written to paper_figures/fig_examples.pdf and copied to paper/figures/.
+# Drawing code of fig_examples.pdf (Fig. 4). It runs in the Claude Science compute session with that
+# plugin's figure-style helpers; elsewhere the loader below falls back to plain matplotlib.
+# Inputs: results/v2/examples/examples.json, results/v2/full_mi.json (stored LSM picks of the item) and
+# examples.npz (as for Fig. 1).
+# Output: paper_figures/fig_examples.pdf, copied to paper/figures/.
 
-# ---- notebook cell 83 ----
 # Methods:
-# 1. One test item (IXI055, sagittal slice 58 of 90, PD target from T1 and T2, T1 affected) chosen by a rule fixed before any image was viewed: closest to the median gain of the confidence-gated hybrid over the 2D blind network in misalign2, rician/sev and motion/sev, among central-third slices (scripts/dump_examples.py); two of the three conditions are shown.
-# 2. The seed-0 2D blind, 2D oracle (true r), a25 and hybrid networks were re-run on CPU for this item; the gate decision and the PSNRs printed are those stored from the reported evaluation (recomputed PSNRs differ by at most 0.02 dB).
-# 3. Hybrid with confidence gate: MI re-selection fed to a25 if LOSO > 0.222 and MI margin >= 0.0043, else a25; anchor code names the unaffected T2.
+# 1. One test item (IXI055, sagittal slice 58 of 90, PD target from T1 and T2, T1 affected) chosen by a rule fixed before any image was viewed: closest to the median gain of the confidence-gated hybrid over the 2D blind network in misalign2, rician/sev and motion/sev, among central-third slices (scripts/dump_examples.py); the first of the three conditions is shown.
+# 2. The seed-0 2D blind, 2D oracle (true r), a25 and hybrid networks were re-run on CPU for this item; the PSNRs printed are those stored from the reported evaluation (recomputed PSNRs differ by at most 0.02 dB).
+# 3. LSM + a25: the learned matcher picks offset +2 (stored test run), as gated MI does, so a25 reads the same input and gives the same output as in the stored gated-MI image; anchor code names the unaffected T2.
 # 4. Error maps: |output - target| in z-score units inside the metric mask; LOSO map: |f(x_T1,0) - f(0,x_T2)| of the blind network, same mask.
 # 5. Images flipped vertically for display (superior up).
 import glob as _glob, os, pathlib
@@ -31,11 +28,15 @@ from matplotlib.cm import ScalarMappable
 apply_figure_style(sizes=(8, 7, 7))
 D = np.load("paper_figures/examples/examples.npz")
 M = json.load(open("paper_figures/examples/examples.json"))
-LAM, DEL = M["lam"], M["delta"]
+LSM = json.load(open("/home/claude/cross-contrast-mri/results/v2/full_mi.json"))["test"]["example"]
+for k in ("misalign2",):       # same a25 input as the stored images, same PSNR
+    off = int(LSM[k]["off_good"])
+    assert off == (int(M["conditions"][k]["mi_pick"]) if M["conditions"][k]["gate_reselects"] else 0)
+    assert abs(LSM[k]["psnr_lsm_good"] - M["conditions"][k]["psnr_stored"]["conf"]) < 0.005
 mask = np.flipud(D["mask"] > 0)
 f = np.flipud
-conds = [("misalign2", "misalign2", "T1 misaligned\nby 2 slices"), ("rician_sev", "rician/sev", "Severe Rician\nnoise on T1")]
-cols = ["T1 input (affected)", "2D blind", "2D oracle (true $r$)", "a25", "Hybrid + conf. gate", "PD target"]
+conds = [("misalign2", "misalign2", "T1 misaligned\nby 2 slices")]
+cols = ["T1 input (affected)", "2D blind", "2D oracle (true $r$)", "a25", "LSM + a25", "PD target"]
 outk = ["blind", "oracle", "a25", "conf"]
 pk = {"blind": "blind", "oracle": "or_true", "a25": "a25_good", "conf": "conf"}
 EV, LV = 0.5, 1.0
@@ -70,7 +71,7 @@ for bi, (ck, mk, label) in enumerate(conds):
     ax = fig.add_subplot(gs[r1, 0])
     show(ax, np.where(mask, f(D[f"{ck}|loso_map"]) / 127.5, 0), cmap="viridis", vmin=0, vmax=LV)
     lo = cm["loso_stored"]
-    tag(ax, f"LOSO {lo:.3f} {'>' if lo > LAM else '<'} $\\lambda$", "tl")
+    tag(ax, f"LOSO {lo:.3f}", "tl")
     for j, a in enumerate(outk):
         ax = fig.add_subplot(gs[r0, j + 1]); show(ax, f(D[f"{ck}|{a}"]), cmap="gray", vmin=0, vmax=255)
         if bi == 0: ax.set_title(cols[j + 1], fontsize=7, pad=3)
@@ -78,12 +79,8 @@ for bi, (ck, mk, label) in enumerate(conds):
         ax = fig.add_subplot(gs[r1, j + 1])
         show(ax, np.where(mask, f(D[f"{ck}|err_{a}"]) / 127.5, 0), cmap="magma", vmin=0, vmax=EV)
         if a == "conf":
-            if cm["gate_reselects"]:
-                s = f"re-selected ({cm['mi_pick']:+d})"
-            elif cm["loso_stored"] > LAM:
-                s = "kept a25\n(MI pick = centre)"
-            else:
-                s = "kept a25\n(no alarm)"
+            off = int(LSM[mk]["off_good"])
+            s = f"pick {off:+d}" if off else "pick 0: as a25"
             tag(ax, s, "tl")
     ax = fig.add_subplot(gs[r0, 5]); show(ax, f(D["y"]), cmap="gray", vmin=0, vmax=255)
     if bi == 0: ax.set_title(cols[5], fontsize=7, pad=3)
@@ -91,9 +88,6 @@ for bi, (ck, mk, label) in enumerate(conds):
     if bi == 0:
         cbar(ax, [0.12, 0.60, 0.76, 0.09], "magma", EV, "|output $-$ target|")
         cbar(ax, [0.12, 0.12, 0.76, 0.09], "viridis", LV, "LOSO map")
-    else:
-        ax.text(0.5, 0.5, f"z-score units\n\ngate: re-select iff\nLOSO > $\\lambda$ = {LAM:.3f}\nand MI margin\n"
-                f"$\\geq \\delta$ = {DEL:.4f}", transform=ax.transAxes, ha="center", va="center", fontsize=7)
 fig.savefig("paper_figures/fig_examples.pdf")
 fig.savefig(os.environ["CS_WORKDIR"] + "/.cache/fig_examples.png", dpi=200)
 rc = render_check(fig, final_width_in=7.16, min_pt=7)

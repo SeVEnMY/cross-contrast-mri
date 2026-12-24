@@ -39,7 +39,7 @@ names = ["Learned scale b", "LOSO", "Flip TTA"]
 colors = {"Learned scale b": "#1b4f9c", "LOSO": "#c8731a", "Flip TTA": "#6f8f6a"}
 marks = {"Learned scale b": "o", "LOSO": "s", "Flip TTA": "^"}
 off = {"Learned scale b": 0.2, "LOSO": 0.0, "Flip TTA": -0.2}
-fig, axes = plt.subplots(1, 2, figsize=(6.85, 3.2), sharey=True, gridspec_kw=dict(wspace=0.12))
+fig, axes = plt.subplots(1, 2, figsize=(6.85, 2.75), sharey=True, gridspec_kw=dict(wspace=0.12))
 y = np.arange(len(conds))[::-1].astype(float)
 for n, i in (("Learned scale b", 0), ("LOSO", 1), ("Flip TTA", 2)):
     axes[0].scatter([auc[c][i] for c in conds], y + off[n], marker=marks[n], s=20, color=colors[n], label=n, zorder=3)
@@ -53,10 +53,10 @@ axes[1].text(0.897, y.max() + 0.75, "nominal 0.90", fontsize=7, color="0.4", va=
 axes[0].set_yticks(y); axes[0].set_yticklabels(labs)
 axes[0].set_xlim(0.45, 1.02); axes[1].set_xlim(0.72, 0.96)
 axes[0].set_xlabel("AUROC, clean vs condition"); axes[1].set_xlabel("Coverage of nominal 90% interval")
-axes[0].set_title("LOSO detects best"); axes[1].set_title("TTA under-covers misaligned inputs")
+axes[0].set_title("LOSO detects best of the three"); axes[1].set_title("TTA under-covers misaligned inputs")
 panel_letter(axes[0], "a", dx=-0.62); panel_letter(axes[1], "b", dx=-0.06)
 h, l = axes[0].get_legend_handles_labels()
-fig.subplots_adjust(bottom=0.23)
+fig.subplots_adjust(bottom=0.26)
 fig.legend(h, l, loc="lower center", ncol=3, bbox_to_anchor=(0.55, 0.0), handletextpad=0.3, columnspacing=1.5)
 # Methods:
 # 1. One blind 2D network with a Laplace scale head; three image scores from it on the test split (116 subjects): the mean learned scale b, LOSO (disagreement of its two single-source predictions) and flip TTA.

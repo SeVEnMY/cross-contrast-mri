@@ -1,62 +1,19 @@
 ok   tab:grid Clean blind                                       paper   32.43  file   32.4340  results/v2/diag_ctx_test.txt
 ok   tab:grid Clean oracle                                      paper   32.50  file   32.5030  results/v2/diag_ctx_test.txt
-ok   tab:grid Clean oracle-blind                                paper   +0.07  file    0.0690  results/v2/diag_ctx_test.txt
 ok   tab:grid Misalign, 1 slice blind                           paper   29.18  file   29.1780  results/v2/diag_ctx_test.txt
 ok   tab:grid Misalign, 1 slice oracle                          paper   30.47  file   30.4680  results/v2/diag_ctx_test.txt
-ok   tab:grid Misalign, 1 slice oracle-blind                    paper   +1.29  file    1.2900  results/v2/diag_ctx_test.txt
-ok   tab:grid Misalign, 1 slice oracle-blind (val)              paper   +1.27  file    1.2720  results/v2/diag_ctx_val.txt
 ok   tab:grid Misalign, 2 slices blind                          paper   26.87  file   26.8652  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
 ok   tab:grid Misalign, 2 slices oracle                         paper   29.80  file   29.7960  results/v2/diag_ctx_test.txt
-ok   tab:grid Misalign, 2 slices oracle-blind                   paper   +2.93  file    2.9310  results/v2/diag_ctx_test.txt
-ok   tab:grid Misalign, 2 slices oracle-blind (val)             paper   +2.89  file    2.8910  results/v2/diag_ctx_val.txt
 ok   tab:grid Misalign, 3 slices blind                          paper   25.56  file   25.5620  results/v2/diag_ctx_test.txt
 ok   tab:grid Misalign, 3 slices oracle                         paper   29.50  file   29.5020  results/v2/diag_ctx_test.txt
-ok   tab:grid Misalign, 3 slices oracle-blind                   paper   +3.94  file    3.9400  results/v2/diag_ctx_test.txt
-ok   tab:grid Misalign, 3 slices oracle-blind (val)             paper   +3.89  file    3.8940  results/v2/diag_ctx_val.txt
 ok   tab:grid Rician blind                                      paper   31.31  file   31.3149  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
 ok   tab:grid Rician oracle                                     paper   31.36  file   31.3552  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
-ok   tab:grid Rician oracle-blind                               paper   +0.04  file    0.0400  results/v2/diag_ctx_test.txt
 ok   tab:grid Motion blind                                      paper   30.28  file   30.2840  results/v2/diag_ctx_test.txt
 ok   tab:grid Motion oracle                                     paper   30.68  file   30.6800  results/v2/diag_ctx_test.txt
-ok   tab:grid Motion oracle-blind                               paper   +0.40  file    0.3960  results/v2/diag_ctx_test.txt
 ok   tab:grid Bias field blind                                  paper   31.71  file   31.7100  results/v2/diag_ctx_test.txt
 ok   tab:grid Bias field oracle                                 paper   31.95  file   31.9480  results/v2/diag_ctx_test.txt
-ok   tab:grid Bias field oracle-blind                           paper   +0.24  file    0.2380  results/v2/diag_ctx_test.txt
 ok   tab:grid Ghosting blind                                    paper   31.60  file   31.6000  results/v2/diag_ctx_test.txt
 ok   tab:grid Ghosting oracle                                   paper   31.59  file   31.5854  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
-ok   tab:grid Ghosting oracle-blind                             paper   -0.01  file   -0.0150  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
-ok   tab:gating Clean blind                                     paper   32.43  file   32.4340  results/v2/diag_ctx_test.txt
-ok   tab:gating Clean always                                    paper   32.31  file   32.3145  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
-ok   tab:gating Clean gate                                      paper   32.42  file   32.4200  results/v2/diag_ctx_test.txt
-ok   tab:gating Clean gate-always                               paper   +0.11  file    0.1058  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
-ok   tab:gating Misalign 1 blind                                paper   29.18  file   29.1780  results/v2/diag_ctx_test.txt
-ok   tab:gating Misalign 1 always                               paper   30.34  file   30.3420  results/v2/diag_ctx_test.txt
-ok   tab:gating Misalign 1 gate                                 paper   29.87  file   29.8670  results/v2/diag_ctx_test.txt
-ok   tab:gating Misalign 1 gate-always                          paper   -0.48  file   -0.4750  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
-ok   tab:gating Misalign 2 blind                                paper   26.87  file   26.8652  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
-ok   tab:gating Misalign 2 always                               paper   29.80  file   29.7960  results/v2/diag_ctx_test.txt
-ok   tab:gating Misalign 2 gate                                 paper   29.61  file   29.6120  results/v2/diag_ctx_test.txt
-ok   tab:gating Misalign 2 gate-always                          paper   -0.18  file   -0.1840  results/v2/diag_ctx_test.txt
-ok   tab:gating Misalign 3 blind                                paper   25.56  file   25.5620  results/v2/diag_ctx_test.txt
-ok   tab:gating Misalign 3 always                               paper   29.34  file   29.3430  results/v2/diag_ctx_test.txt
-ok   tab:gating Misalign 3 gate                                 paper   29.32  file   29.3248  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
-ok   tab:gating Misalign 3 gate-always                          paper   -0.02  file   -0.0180  results/v2/diag_ctx_test.txt
-ok   tab:gating Rician blind                                    paper   31.31  file   31.3149  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
-ok   tab:gating Rician always                                   paper   30.36  file   30.3560  results/v2/diag_ctx_test.txt
-ok   tab:gating Rician gate                                     paper   30.61  file   30.6130  results/v2/diag_ctx_test.txt
-ok   tab:gating Rician gate-always                              paper   +0.26  file    0.2570  results/v2/diag_ctx_test.txt
-ok   tab:gating Motion blind                                    paper   30.28  file   30.2840  results/v2/diag_ctx_test.txt
-ok   tab:gating Motion always                                   paper   30.00  file   29.9970  results/v2/diag_ctx_test.txt
-ok   tab:gating Motion gate                                     paper   30.18  file   30.1820  results/v2/diag_ctx_test.txt
-ok   tab:gating Motion gate-always                              paper   +0.18  file    0.1848  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
-ok   tab:gating Bias field blind                                paper   31.71  file   31.7100  results/v2/diag_ctx_test.txt
-ok   tab:gating Bias field always                               paper   31.34  file   31.3440  results/v2/diag_ctx_test.txt
-ok   tab:gating Bias field gate                                 paper   31.63  file   31.6320  results/v2/diag_ctx_test.txt
-ok   tab:gating Bias field gate-always                          paper   +0.29  file    0.2880  results/v2/diag_ctx_test.txt
-ok   tab:gating Ghosting blind                                  paper   31.60  file   31.6000  results/v2/diag_ctx_test.txt
-ok   tab:gating Ghosting always                                 paper   31.39  file   31.3855  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
-ok   tab:gating Ghosting gate                                   paper   31.53  file   31.5340  results/v2/diag_ctx_test.txt
-ok   tab:gating Ghosting gate-always                            paper   +0.15  file    0.1490  results/v2/diag_ctx_test.txt
 ok   tab:calib Clean b cov90                                    paper    .923  file    0.9230  results/v2/v2_s0_test_tables.txt (calib_all_s0, TEST)
 ok   tab:calib Clean b NLL                                      paper    -.46  file   -0.4630  results/v2/v2_s0_test_tables.txt (calib_all_s0, TEST)
 ok   tab:calib Clean b half-width                               paper     .33  file    0.3290  results/v2/v2_s0_test_tables.txt (calib_all_s0, TEST)
@@ -144,178 +101,6 @@ ok   text/abstract: b coverage max under corruption             paper   0.932  f
 ok   text: TTA coverage misalign1                               paper   0.831  file    0.8310  results/v2/v2_s0_test_tables.txt (calib_all_s0, TEST)
 ok   text: TTA coverage misalign2                               paper   0.778  file    0.7780  results/v2/v2_s0_test_tables.txt (calib_all_s0, TEST)
 ok   text: TTA coverage misalign3                               paper   0.744  file    0.7440  results/v2/v2_s0_test_tables.txt (calib_all_s0, TEST)
-ok   tab:final Clean blind                                      paper   32.43  file   32.4340  results/v2/hybrid_test.txt
-ok   tab:final Clean oracle                                     paper   32.50  file   32.5030  results/v2/hybrid_test.txt
-ok   tab:final Clean gated MI                                   paper   32.36  file   32.3570  results/v2/hybrid_test.txt
-ok   tab:final Clean a25                                        paper   32.59  file   32.5930  results/v2/hybrid_gate2.txt
-ok   tab:final Clean ungated                                    paper   31.98  file   31.9847  results/v2/hybrid_gate2.json
-ok   tab:final Clean LOSO gate                                  paper   32.54  file   32.5370  results/v2/hybrid_gate2.txt
-ok   tab:final Clean conf gate                                  paper   32.56  file   32.5620  results/v2/hybrid_gate2.txt
-ok   tab:final Clean -a25                                       paper   -0.03  file   -0.0300  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Clean -oracle                                    paper   +0.06  file    0.0600  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Clean -a25 significance mark                     paper    true  file CI [-0.04,-0.02]  results/v2/hybrid_gate2.txt
-ok   tab:final Clean -oracle significance mark                  paper    true  file CI [+0.03,+0.09]  results/v2/hybrid_gate2.txt
-ok   tab:final Misalign 1 slice blind                           paper   29.18  file   29.1780  results/v2/hybrid_test.txt
-ok   tab:final Misalign 1 slice oracle                          paper   30.47  file   30.4680  results/v2/hybrid_test.txt
-ok   tab:final Misalign 1 slice gated MI                        paper   30.42  file   30.4249  results/v2/hybrid_gate2.json (primary - [primary-gate_mi])
-ok   tab:final Misalign 1 slice a25                             paper   30.56  file   30.5610  results/v2/hybrid_gate2.txt
-ok   tab:final Misalign 1 slice ungated                         paper   31.99  file   31.9948  results/v2/hybrid_gate2.json
-ok   tab:final Misalign 1 slice LOSO gate                       paper   31.26  file   31.2649  results/v2/hybrid_gate2.json
-ok   tab:final Misalign 1 slice conf gate                       paper   31.29  file   31.2930  results/v2/hybrid_gate2.txt
-ok   tab:final Misalign 1 slice -a25                            paper   +0.73  file    0.7300  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Misalign 1 slice -oracle                         paper   +0.82  file    0.8200  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Misalign 1 slice -a25 significance mark          paper    true  file CI [+0.65,+0.82]  results/v2/hybrid_gate2.txt
-ok   tab:final Misalign 1 slice -oracle significance mark       paper    true  file CI [+0.74,+0.92]  results/v2/hybrid_gate2.txt
-ok   tab:final Misalign 2 slices blind                          paper   26.87  file   26.8652  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
-ok   tab:final Misalign 2 slices oracle                         paper   29.80  file   29.7960  results/v2/hybrid_test.txt
-ok   tab:final Misalign 2 slices gated MI                       paper   31.15  file   31.1490  results/v2/hybrid_test.txt
-ok   tab:final Misalign 2 slices a25                            paper   29.99  file   29.9870  results/v2/hybrid_gate2.txt
-ok   tab:final Misalign 2 slices ungated                        paper   32.00  file   32.0040  results/v2/hybrid_gate2.txt
-ok   tab:final Misalign 2 slices LOSO gate                      paper   31.78  file   31.7820  results/v2/hybrid_gate2.txt
-ok   tab:final Misalign 2 slices conf gate                      paper   31.86  file   31.8560  results/v2/hybrid_gate2.txt
-ok   tab:final Misalign 2 slices -a25                           paper   +1.87  file    1.8700  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Misalign 2 slices -oracle                        paper   +2.06  file    2.0600  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Misalign 2 slices -a25 significance mark         paper    true  file CI [+1.76,+1.98]  results/v2/hybrid_gate2.txt
-ok   tab:final Misalign 2 slices -oracle significance mark      paper    true  file CI [+1.95,+2.17]  results/v2/hybrid_gate2.txt
-ok   tab:final Misalign 3 slices blind                          paper   25.56  file   25.5620  results/v2/hybrid_test.txt
-ok   tab:final Misalign 3 slices oracle                         paper   29.50  file   29.5020  results/v2/hybrid_test.txt
-ok   tab:final Misalign 3 slices gated MI                       paper   31.95  file   31.9520  results/v2/hybrid_test.txt
-ok   tab:final Misalign 3 slices a25                            paper   29.51  file   29.5060  results/v2/hybrid_gate2.txt
-ok   tab:final Misalign 3 slices ungated                        paper   32.30  file   32.2960  results/v2/hybrid_gate2.txt
-ok   tab:final Misalign 3 slices LOSO gate                      paper   32.27  file   32.2720  results/v2/hybrid_gate2.txt
-ok   tab:final Misalign 3 slices conf gate                      paper   32.23  file   32.2330  results/v2/hybrid_gate2.txt
-ok   tab:final Misalign 3 slices -a25                           paper   +2.73  file    2.7300  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Misalign 3 slices -oracle                        paper   +2.73  file    2.7300  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Misalign 3 slices -a25 significance mark         paper    true  file CI [+2.63,+2.82]  results/v2/hybrid_gate2.txt
-ok   tab:final Misalign 3 slices -oracle significance mark      paper    true  file CI [+2.64,+2.82]  results/v2/hybrid_gate2.txt
-ok   tab:final Offset 0.5 slice blind                           paper   31.14  file   31.1447  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
-ok   tab:final Offset 0.5 slice oracle                          paper   31.30  file   31.2990  results/v2/hybrid_test.txt
-ok   tab:final Offset 0.5 slice gated MI                        paper   31.12  file   31.1246  results/v2/hybrid_gate2.json (primary - [primary-gate_mi])
-ok   tab:final Offset 0.5 slice a25                             paper   31.31  file   31.3060  results/v2/hybrid_gate2.txt
-ok   tab:final Offset 0.5 slice ungated                         paper   31.26  file   31.2560  results/v2/hybrid_gate2.txt
-ok   tab:final Offset 0.5 slice LOSO gate                       paper   31.30  file   31.2960  results/v2/hybrid_gate2.txt
-ok   tab:final Offset 0.5 slice conf gate                       paper   31.30  file   31.3040  results/v2/hybrid_gate2.txt
-ok   tab:final Offset 0.5 slice -a25                            paper   -0.00  file   -0.0000  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Offset 0.5 slice -oracle                         paper   +0.00  file    0.0000  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Offset 0.5 slice -a25 significance mark          paper    true  file CI [-0.01,+0.00]  results/v2/hybrid_gate2.txt
-ok   tab:final Offset 0.5 slice -oracle significance mark       paper    true  file CI [-0.02,+0.03]  results/v2/hybrid_gate2.txt
-ok   tab:final Offset 1.5 slices blind                          paper   28.19  file   28.1890  results/v2/hybrid_test.txt
-ok   tab:final Offset 1.5 slices oracle                         paper   30.15  file   30.1540  results/v2/hybrid_test.txt
-ok   tab:final Offset 1.5 slices gated MI                       paper   30.41  file   30.4147  results/v2/hybrid_gate2.json (primary - [primary-gate_mi])
-ok   tab:final Offset 1.5 slices a25                            paper   30.28  file   30.2760  results/v2/hybrid_gate2.txt
-ok   tab:final Offset 1.5 slices ungated                        paper   31.26  file   31.2580  results/v2/hybrid_gate2.txt
-ok   tab:final Offset 1.5 slices LOSO gate                      paper   30.98  file   30.9820  results/v2/hybrid_gate2.txt
-ok   tab:final Offset 1.5 slices conf gate                      paper   30.99  file   30.9890  results/v2/hybrid_gate2.txt
-ok   tab:final Offset 1.5 slices -a25                           paper   +0.71  file    0.7100  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Offset 1.5 slices -oracle                        paper   +0.83  file    0.8300  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Offset 1.5 slices -a25 significance mark         paper    true  file CI [+0.67,+0.75]  results/v2/hybrid_gate2.txt
-ok   tab:final Offset 1.5 slices -oracle significance mark      paper    true  file CI [+0.79,+0.88]  results/v2/hybrid_gate2.txt
-ok   tab:final Offset 2.5 slices blind                          paper   26.42  file   26.4170  results/v2/hybrid_test.txt
-ok   tab:final Offset 2.5 slices oracle                         paper   29.70  file   29.7010  results/v2/hybrid_test.txt
-ok   tab:final Offset 2.5 slices gated MI                       paper   30.93  file   30.9290  results/v2/hybrid_test.txt
-ok   tab:final Offset 2.5 slices a25                            paper   29.82  file   29.8230  results/v2/hybrid_gate2.txt
-ok   tab:final Offset 2.5 slices ungated                        paper   31.28  file   31.2840  results/v2/hybrid_gate2.txt
-ok   tab:final Offset 2.5 slices LOSO gate                      paper   31.21  file   31.2090  results/v2/hybrid_gate2.txt
-ok   tab:final Offset 2.5 slices conf gate                      paper   31.20  file   31.2040  results/v2/hybrid_gate2.txt
-ok   tab:final Offset 2.5 slices -a25                           paper   +1.38  file    1.3800  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Offset 2.5 slices -oracle                        paper   +1.50  file    1.5000  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Offset 2.5 slices -a25 significance mark         paper    true  file CI [+1.34,+1.42]  results/v2/hybrid_gate2.txt
-ok   tab:final Offset 2.5 slices -oracle significance mark      paper    true  file CI [+1.46,+1.55]  results/v2/hybrid_gate2.txt
-ok   tab:final Rician, severe blind                             paper   31.31  file   31.3149  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
-ok   tab:final Rician, severe oracle                            paper   31.36  file   31.3552  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
-ok   tab:final Rician, severe gated MI                          paper   30.33  file   30.3300  results/v2/hybrid_test.txt
-ok   tab:final Rician, severe a25                               paper   31.55  file   31.5510  results/v2/hybrid_gate2.txt
-ok   tab:final Rician, severe ungated                           paper   30.46  file   30.4560  results/v2/hybrid_gate2.txt
-ok   tab:final Rician, severe LOSO gate                         paper   30.64  file   30.6430  results/v2/hybrid_gate2.txt
-ok   tab:final Rician, severe conf gate                         paper   31.45  file   31.4470  results/v2/hybrid_gate2.txt
-ok   tab:final Rician, severe -a25                              paper   -0.10  file   -0.1000  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Rician, severe -oracle                           paper   +0.09  file    0.0900  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Rician, severe -a25 significance mark            paper    true  file CI [-0.13,-0.08]  results/v2/hybrid_gate2.txt
-ok   tab:final Rician, severe -oracle significance mark         paper    true  file CI [+0.06,+0.12]  results/v2/hybrid_gate2.txt
-ok   tab:final Motion, severe blind                             paper   30.28  file   30.2840  results/v2/hybrid_test.txt
-ok   tab:final Motion, severe oracle                            paper   30.68  file   30.6800  results/v2/hybrid_test.txt
-ok   tab:final Motion, severe gated MI                          paper   30.01  file   30.0080  results/v2/hybrid_test.txt
-ok   tab:final Motion, severe a25                               paper   30.72  file   30.7220  results/v2/hybrid_gate2.txt
-ok   tab:final Motion, severe ungated                           paper   30.13  file   30.1290  results/v2/hybrid_gate2.txt
-ok   tab:final Motion, severe LOSO gate                         paper   30.52  file   30.5210  results/v2/hybrid_gate2.txt
-ok   tab:final Motion, severe conf gate                         paper   30.61  file   30.6100  results/v2/hybrid_gate2.txt
-ok   tab:final Motion, severe -a25                              paper   -0.11  file   -0.1100  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Motion, severe -oracle                           paper   -0.07  file   -0.0700  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Motion, severe -a25 significance mark            paper    true  file CI [-0.13,-0.09]  results/v2/hybrid_gate2.txt
-ok   tab:final Motion, severe -oracle significance mark         paper    true  file CI [-0.10,-0.04]  results/v2/hybrid_gate2.txt
-ok   tab:final Bias, severe blind                               paper   31.71  file   31.7100  results/v2/hybrid_test.txt
-ok   tab:final Bias, severe oracle                              paper   31.95  file   31.9480  results/v2/hybrid_test.txt
-ok   tab:final Bias, severe gated MI                            paper   31.55  file   31.5520  results/v2/hybrid_test.txt
-ok   tab:final Bias, severe a25                                 paper   31.87  file   31.8730  results/v2/hybrid_gate2.txt
-ok   tab:final Bias, severe ungated                             paper   31.31  file   31.3090  results/v2/hybrid_gate2.txt
-ok   tab:final Bias, severe LOSO gate                           paper   31.76  file   31.7600  results/v2/hybrid_gate2.txt
-ok   tab:final Bias, severe conf gate                           paper   31.82  file   31.8170  results/v2/hybrid_gate2.txt
-ok   tab:final Bias, severe -a25                                paper   -0.06  file   -0.0600  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Bias, severe -oracle                             paper   -0.13  file   -0.1300  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Bias, severe -a25 significance mark              paper    true  file CI [-0.07,-0.04]  results/v2/hybrid_gate2.txt
-ok   tab:final Bias, severe -oracle significance mark           paper    true  file CI [-0.17,-0.10]  results/v2/hybrid_gate2.txt
-ok   tab:final Ghosting, severe blind                           paper   31.60  file   31.6000  results/v2/hybrid_test.txt
-ok   tab:final Ghosting, severe oracle                          paper   31.59  file   31.5854  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
-ok   tab:final Ghosting, severe gated MI                        paper   31.41  file   31.4130  results/v2/hybrid_test.txt
-ok   tab:final Ghosting, severe a25                             paper   31.88  file   31.8760  results/v2/hybrid_gate2.txt
-ok   tab:final Ghosting, severe ungated                         paper   31.09  file   31.0940  results/v2/hybrid_gate2.txt
-ok   tab:final Ghosting, severe LOSO gate                       paper   31.71  file   31.7130  results/v2/hybrid_gate2.txt
-ok   tab:final Ghosting, severe conf gate                       paper   31.75  file   31.7460  results/v2/hybrid_gate2.txt
-ok   tab:final Ghosting, severe -a25                            paper   -0.13  file   -0.1300  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Ghosting, severe -oracle                         paper   +0.16  file    0.1600  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Ghosting, severe -a25 significance mark          paper    true  file CI [-0.16,-0.11]  results/v2/hybrid_gate2.txt
-ok   tab:final Ghosting, severe -oracle significance mark       paper    true  file CI [+0.13,+0.19]  results/v2/hybrid_gate2.txt
-ok   tab:final Rician, moderate blind                           paper   31.74  file   31.7390  results/v2/hybrid_test.txt
-ok   tab:final Rician, moderate oracle                          paper   31.78  file   31.7840  results/v2/hybrid_test.txt
-ok   tab:final Rician, moderate gated MI                        paper   31.29  file   31.2870  results/v2/hybrid_test.txt
-ok   tab:final Rician, moderate a25                             paper   31.96  file   31.9600  results/v2/hybrid_gate2.txt
-ok   tab:final Rician, moderate ungated                         paper   31.02  file   31.0200  results/v2/hybrid_gate2.txt
-ok   tab:final Rician, moderate LOSO gate                       paper   31.57  file   31.5710  results/v2/hybrid_gate2.txt
-ok   tab:final Rician, moderate conf gate                       paper   31.84  file   31.8390  results/v2/hybrid_gate2.txt
-ok   tab:final Rician, moderate -a25                            paper   -0.12  file   -0.1200  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Rician, moderate -oracle                         paper   +0.06  file    0.0600  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Rician, moderate -a25 significance mark          paper    true  file CI [-0.15,-0.09]  results/v2/hybrid_gate2.txt
-ok   tab:final Rician, moderate -oracle significance mark       paper    true  file CI [+0.02,+0.09]  results/v2/hybrid_gate2.txt
-ok   tab:final Motion, moderate blind                           paper   31.34  file   31.3380  results/v2/hybrid_test.txt
-ok   tab:final Motion, moderate oracle                          paper   31.45  file   31.4460  results/v2/hybrid_test.txt
-ok   tab:final Motion, moderate gated MI                        paper   31.22  file   31.2190  results/v2/hybrid_test.txt
-ok   tab:final Motion, moderate a25                             paper   31.60  file   31.5951  results/v2/hybrid_gate2.json
-ok   tab:final Motion, moderate ungated                         paper   30.99  file   30.9900  results/v2/hybrid_gate2.txt
-ok   tab:final Motion, moderate LOSO gate                       paper   31.51  file   31.5110  results/v2/hybrid_gate2.txt
-ok   tab:final Motion, moderate conf gate                       paper   31.54  file   31.5430  results/v2/hybrid_gate2.txt
-ok   tab:final Motion, moderate -a25                            paper   -0.05  file   -0.0500  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Motion, moderate -oracle                         paper   +0.10  file    0.1000  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Motion, moderate -a25 significance mark          paper    true  file CI [-0.07,-0.04]  results/v2/hybrid_gate2.txt
-ok   tab:final Motion, moderate -oracle significance mark       paper    true  file CI [+0.07,+0.12]  results/v2/hybrid_gate2.txt
-ok   tab:final Bias, moderate blind                             paper   32.05  file   32.0470  results/v2/hybrid_test.txt
-ok   tab:final Bias, moderate oracle                            paper   32.17  file   32.1740  results/v2/hybrid_test.txt
-ok   tab:final Bias, moderate gated MI                          paper   31.94  file   31.9390  results/v2/hybrid_test.txt
-ok   tab:final Bias, moderate a25                               paper   32.21  file   32.2140  results/v2/hybrid_gate2.txt
-ok   tab:final Bias, moderate ungated                           paper   31.63  file   31.6340  results/v2/hybrid_gate2.txt
-ok   tab:final Bias, moderate LOSO gate                         paper   32.14  file   32.1360  results/v2/hybrid_gate2.txt
-ok   tab:final Bias, moderate conf gate                         paper   32.17  file   32.1700  results/v2/hybrid_gate2.txt
-ok   tab:final Bias, moderate -a25                              paper   -0.04  file   -0.0400  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Bias, moderate -oracle                           paper   -0.00  file   -0.0000  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Bias, moderate -a25 significance mark            paper    true  file CI [-0.06,-0.03]  results/v2/hybrid_gate2.txt
-ok   tab:final Bias, moderate -oracle significance mark         paper    true  file CI [-0.03,+0.03]  results/v2/hybrid_gate2.txt
-ok   tab:final Ghosting, moderate blind                         paper   32.00  file   32.0010  results/v2/hybrid_test.txt
-ok   tab:final Ghosting, moderate oracle                        paper   32.01  file   32.0110  results/v2/hybrid_test.txt
-ok   tab:final Ghosting, moderate gated MI                      paper   31.88  file   31.8800  results/v2/hybrid_test.txt
-ok   tab:final Ghosting, moderate a25                           paper   32.22  file   32.2190  results/v2/hybrid_gate2.txt
-ok   tab:final Ghosting, moderate ungated                       paper   31.47  file   31.4700  results/v2/hybrid_gate2.txt
-ok   tab:final Ghosting, moderate LOSO gate                     paper   32.12  file   32.1210  results/v2/hybrid_gate2.txt
-ok   tab:final Ghosting, moderate conf gate                     paper   32.15  file   32.1452  results/v2/hybrid_gate2.json
-ok   tab:final Ghosting, moderate -a25                          paper   -0.07  file   -0.0700  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Ghosting, moderate -oracle                       paper   +0.13  file    0.1300  results/v2/hybrid_gate2.txt (bootstrap block)
-ok   tab:final Ghosting, moderate -a25 significance mark        paper    true  file CI [-0.09,-0.05]  results/v2/hybrid_gate2.txt
-ok   tab:final Ghosting, moderate -oracle significance mark     paper    true  file CI [+0.10,+0.16]  results/v2/hybrid_gate2.txt
-ok   tab:final mean blind                                       paper   30.12  file   30.1216  results/v2/hybrid_test.txt
-ok   tab:final mean oracle                                      paper   31.09  file   31.0937  results/v2/hybrid_test.txt
-ok   tab:final mean gatedMI                                     paper   31.20  file   31.1987  results/v2/hybrid_test.txt
-ok   tab:final mean a25                                         paper   31.20  file   31.2040  results/v2/hybrid_gate2.txt
-ok   tab:final mean ungated                                     paper   31.35  file   31.3454  results/v2/hybrid_gate2.json
-ok   tab:final mean LOSO gate                                   paper   31.55  file   31.5546  results/v2/hybrid_gate2.json
-ok   tab:final mean conf gate                                   paper   31.65  file   31.6500  results/v2/hybrid_gate2.txt
 ok   tab:census Guys, header-aligned t1->pd v1 median           paper   +0.39  file    0.3900  results/data_qc/t1_offset_census_v1_unbiased.txt
 ok   tab:census Guys, header-aligned t1->pd v1 |d|>1            paper    0.02  file    0.0200  results/data_qc/t1_offset_census_v1_unbiased.txt
 ok   tab:census Guys, header-aligned t1->pd v2 median           paper   -0.01  file   -0.0100  results/data_qc/t1_offset_census_v2.txt
@@ -356,14 +141,9 @@ ok   text: Task 1 U-Net head_fov                                paper  32.925  f
 ok   text: Task 1 U-Net SD                                      paper   0.001  file    0.0010  results/v2/task1_v2_summary.txt
 ok   text: Task 1 NAFNet head_fov                               paper  32.649  file   32.6490  results/v2/task1_v2_summary.txt
 ok   text: Task 1 NAFNet SD                                     paper   0.017  file    0.0170  results/v2/task1_v2_summary.txt
-ok   text: Task 1 U-Net head                                    paper   32.12  file   32.1210  results/v2/task1_v2_summary.txt
-ok   text: Task 1 NAFNet head                                   paper   31.83  file   31.8300  results/v2/task1_v2_summary.txt
 ok   text: Task 1 Restormer head_fov                            paper   33.36  file   33.3600  results/v2/v2_restormer_task1.txt
-ok   text: Task 1 Restormer head                                paper   32.47  file   32.4730  results/v2/v2_restormer_task1.txt
-ok   text: oracle-blind motion/mod                              paper    0.11  file    0.1090  results/v2/diag_ctx_test.txt
-ok   text: oracle-blind bias/mod                                paper    0.13  file    0.1270  results/v2/diag_ctx_test.txt
-ok   text: oracle-blind rician/mod                              paper    0.04  file    0.0447  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
-ok   text: oracle-blind ghosting/mod                            paper    0.01  file    0.0100  results/v2/diag_ctx_test.txt
+ok   text: oracle-blind at moderate severity, max (bias)        paper    0.13  file    0.1270  results/v2/diag_ctx_test.txt
+ok   text: bias has the largest gain at moderate severity       paper    true  file            results/v2/diag_ctx_test.txt
 ok   text: blind loss vs clean, misalign1                       paper     3.3  file    3.2560  results/v2/diag_ctx_test.txt
 ok   text: blind loss vs clean, misalign3                       paper     6.9  file    6.8720  results/v2/diag_ctx_test.txt
 ok   text: LOSO AUROC misalign1                                 paper   0.866  file    0.8660  results/v2/v2_s0_test_tables.txt (unc_test_s0)
@@ -416,18 +196,6 @@ ok   text: control-blind misalign2                              paper    0.01  f
 ok   text: control-blind misalign3                              paper    0.01  file    0.0100  results/v2/v2_s0_test_tables.txt (anchor_test)
 ok   text: aft-blind off misalignment, min                      paper    0.03  file    0.0300  results/v2/v2_s0_test_tables.txt (anchor_test)
 ok   text: aft-blind off misalignment, max                      paper    0.14  file    0.1400  results/v2/v2_s0_test_tables.txt (anchor_test)
-ok   text: MI + blind misalign1                                 paper   31.55  file   31.5480  results/v2/diag_ctx_test.txt
-ok   text: MI + blind misalign2                                 paper   31.56  file   31.5580  results/v2/diag_ctx_test.txt
-ok   text: MI + blind misalign3                                 paper   31.99  file   31.9940  results/v2/diag_ctx_test.txt
-ok   text: MI above oracle, min                                 paper     1.1  file    1.0800  results/v2/diag_ctx_test.txt
-ok   text: MI above oracle, max                                 paper     2.5  file    2.4920  results/v2/diag_ctx_test.txt
-ok   text: MI hit rate                                          paper      82  file   82.1000  results/v2/diag_ctx_test.txt
-ok   text: MI hit rate at 3 slices                              paper      91  file   91.1000  results/v2/diag_ctx_test.txt
-ok   text: MI hit rate, T1 anchor / PD re-selected              paper      57  file   57.1000  results/v2/diag_ctx_test.txt
-ok   text: MI cost on clean                                     paper     0.9  file    0.8990  results/v2/diag_ctx_test.txt
-ok   text: MI cost under artifacts, min                         paper     0.8  file    0.8300  results/v2/diag_ctx_test.txt
-ok   text: MI cost under artifacts, max                         paper     1.2  file    1.1800  results/v2/diag_ctx_test.txt
-ok   text: gated MI beats a25 only at 2, 3, 1.5, 2.5 slices     paper    true  file misalign2,misalign3,misalign_f15,misalign_f25  results/v2/diag_ctx_test.txt
 ok   text: a25 > 2D oracle significantly (count)                paper      12  file   12.0000  results/v2/diag_ctx_test.txt
 ok   text: a25-oracle misalign1                                 paper    0.09  file    0.0900  results/v2/diag_ctx_test.txt
 ok   text: a25-oracle misalign2                                 paper    0.19  file    0.1900  results/v2/diag_ctx_test.txt
@@ -444,52 +212,11 @@ ok   text: b25-blind max                                        paper    0.21  f
 ok   text: a25-b25 misalign1                                    paper    1.27  file    1.2700  results/v2/diag_ctx_test.txt
 ok   text: a25-b25 misalign2                                    paper    3.00  file    3.0000  results/v2/diag_ctx_test.txt
 ok   text: a25-b25 misalign3                                    paper    3.83  file    3.8300  results/v2/diag_ctx_test.txt
-ok   text: a25-b25 misalign_f15                                 paper    2.01  file    2.0100  results/v2/diag_ctx_test.txt
-ok   text: a25-b25 misalign_f25                                 paper    3.33  file    3.3300  results/v2/diag_ctx_test.txt
-ok   text: ungated hybrid m1                                    paper   31.99  file   31.9948  results/v2/hybrid_gate2.json
-ok   text: ungated hybrid m2                                    paper   32.00  file   32.0040  results/v2/hybrid_test.txt
-ok   text: ungated hybrid m3                                    paper   32.30  file   32.2960  results/v2/hybrid_test.txt
-ok   text: ungated hybrid cost on clean                         paper   -0.61  file   -0.6100  results/v2/hybrid_test.txt
-ok   text: ungated hybrid cost under artifacts, least           paper   -0.56  file   -0.5600  results/v2/hybrid_test.txt
-ok   text: ungated hybrid cost under artifacts, most            paper   -1.10  file   -1.1000  results/v2/hybrid_test.txt
-ok   text: MI wrong on aligned items (%)                        paper      18  file   17.9000  results/v2/hybrid_test.txt
-ok   text: ungated hybrid > MI+blind in all 15                  paper    true  file            results/v2/hybrid_test.txt
-ok   text: ungated hybrid - MI+blind min                        paper    0.18  file    0.1800  results/v2/hybrid_test.txt
-ok   text: ungated hybrid - MI+blind max                        paper    0.69  file    0.6900  results/v2/hybrid_test.txt
-ok   text: MI hit under artifacts, min (%)                      paper      71  file   71.1000  results/v2/hybrid_test.txt
-ok   text: MI hit under artifacts, max (%)                      paper      74  file   74.3000  results/v2/hybrid_test.txt
-ok   text: conf gate - a25 m1                                   paper    0.73  file    0.7300  results/v2/hybrid_gate2.txt
-ok   text: conf gate - a25 m2                                   paper    1.87  file    1.8700  results/v2/hybrid_gate2.txt
-ok   text: conf gate - a25 m3                                   paper    2.73  file    2.7300  results/v2/hybrid_gate2.txt
-ok   text: conf gate - a25 f15                                  paper    0.71  file    0.7100  results/v2/hybrid_gate2.txt
-ok   text: conf gate - a25 f25                                  paper    1.38  file    1.3800  results/v2/hybrid_gate2.txt
-ok   text: conf gate - a25 ghosting/sev                         paper   -0.13  file   -0.1300  results/v2/hybrid_gate2.txt
-ok   text: conf gate worst off misalignment is severe ghosting  paper    true  file ghosting/sev  results/v2/hybrid_gate2.txt
-ok   text: LOSO-gated hybrid worst vs a25 (severe Rician)       paper   -0.91  file   -0.9080  results/v2/hybrid_gate2.txt
-ok   text: re-selection rate m1 (%)                             paper      54  file   54.0000  results/v2/hybrid_gate2.txt
-ok   text: re-selection rate m2 (%)                             paper      92  file   92.4000  results/v2/hybrid_gate2.txt
-ok   text: re-selection rate m3 (%)                             paper      97  file   96.9000  results/v2/hybrid_gate2.txt
-ok   text: re-selection rate clean (%)                          paper     0.9  file    0.9000  results/v2/hybrid_gate2.txt
-ok   text: re-selection rate under artifacts, min (%)           paper     1.4  file    1.4000  results/v2/hybrid_gate2.txt
-ok   text: re-selection rate under artifacts, max (%)           paper     8.1  file    8.1000  results/v2/hybrid_gate2.txt
-ok   text: conf gate - oracle m1                                paper    0.82  file    0.8200  results/v2/hybrid_gate2.txt
-ok   text: conf gate - oracle m2                                paper    2.06  file    2.0600  results/v2/hybrid_gate2.txt
-ok   text: conf gate - oracle m3                                paper    2.73  file    2.7300  results/v2/hybrid_gate2.txt
-ok   text: conf gate - oracle elsewhere, min                    paper   -0.13  file   -0.1300  results/v2/hybrid_gate2.txt
-ok   text: conf gate - oracle elsewhere, max                    paper    0.16  file    0.1600  results/v2/hybrid_gate2.txt
-ok   text: conf gate > gated MI in all 15                       paper    true  file            results/v2/hybrid_gate2.txt
-ok   text: conf gate - gated MI min                             paper    0.18  file    0.1800  results/v2/hybrid_gate2.txt
-ok   text: conf gate - gated MI max                             paper    1.12  file    1.1200  results/v2/hybrid_gate2.txt
-ok   text: margin-only gate mean                                paper   31.64  file   31.6390  results/v2/hybrid_gate2.txt
-ok   text: LOSO-only gate mean                                  paper   31.56  file   31.5610  results/v2/hybrid_gate2.txt
-ok   text: safe variant within 0.05 dB of primary               paper    0.05  file    0.0490  results/v2/hybrid_gate2.txt
-ok   text: lambda                                               paper   0.222  file    0.2219  results/v2/hybrid_gate2.txt
-ok   text: delta                                                paper  0.0043  file    0.0043  results/v2/hybrid_gate2.json (selected.primary)
-ok   text: example misalign2 conf (stored)                      paper   38.05  file   38.0482  results/v2/examples/examples.json
-ok   text: example misalign2 blind (stored)                     paper   34.45  file   34.4520  results/v2/examples/examples.json
-ok   text: example misalign2 or_true (stored)                   paper   36.82  file   36.8207  results/v2/examples/examples.json
-ok   text: example misalign2 a25_good (stored)                  paper   37.08  file   37.0757  results/v2/examples/examples.json
-ok   caption: example |CPU - stored| PSNR max                   paper    0.02  file    0.0185  results/v2/examples/examples.json
+ok   figs 1 and 3: example misalign2 conf (stored)              paper   38.05  file   38.0482  results/v2/examples/examples.json
+ok   figs 1 and 3: example misalign2 blind (stored)             paper   34.45  file   34.4520  results/v2/examples/examples.json
+ok   figs 1 and 3: example misalign2 or_true (stored)           paper   36.82  file   36.8207  results/v2/examples/examples.json
+ok   figs 1 and 3: example misalign2 a25_good (stored)          paper   37.08  file   37.0757  results/v2/examples/examples.json
+ok   figs: |CPU - stored| PSNR of the example images <= 0.02    paper    true  file            results/v2/examples/examples.json
 ok   text: seeds oracle-blind misalign1 mean                    paper    1.28  file    1.2794  results/v2/v2_s0_test_tables.txt + gating_test_seed{1,2}.json
 ok   text: seeds oracle-blind misalign1 SD <= 0.02              paper    true  file     0.012  results/v2/v2_s0_test_tables.txt + gating_test_seed{1,2}.json
 ok   text: seeds oracle-blind misalign2 mean                    paper    2.91  file    2.9140  results/v2/v2_s0_test_tables.txt + gating_test_seed{1,2}.json
@@ -498,44 +225,33 @@ ok   text: seeds oracle-blind misalign3 mean                    paper    3.92  f
 ok   text: seeds oracle-blind misalign3 SD <= 0.02              paper    true  file     0.018  results/v2/v2_s0_test_tables.txt + gating_test_seed{1,2}.json
 ok   text: seeds oracle-blind motion/sev mean                   paper    0.41  file    0.4093  results/v2/v2_s0_test_tables.txt + gating_test_seed{1,2}.json
 ok   text: seeds oracle-blind motion/sev SD                     paper    0.03  file    0.0262  results/v2/v2_s0_test_tables.txt + gating_test_seed{1,2}.json
-ok   text: seeds oracle-blind bias/sev mean                     paper    0.24  file    0.2378  results/v2/v2_s0_test_tables.txt + gating_test_seed{1,2}.json
-ok   text: seeds oracle-blind bias/sev SD                       paper    0.02  file    0.0235  results/v2/v2_s0_test_tables.txt + gating_test_seed{1,2}.json
-ok   text: seeds oracle-blind rician/sev mean                   paper    0.05  file    0.0461  results/v2/v2_s0_test_tables.txt + gating_test_seed{1,2}.json
-ok   text: seeds oracle-blind rician/sev SD                     paper    0.03  file    0.0346  results/v2/v2_s0_test_tables.txt + gating_test_seed{1,2}.json
-ok   text: seeds oracle-blind ghosting/sev mean                 paper   -0.01  file   -0.0114  results/v2/v2_s0_test_tables.txt + gating_test_seed{1,2}.json
 ok   text: blind PSNR SD over seeds, max                        paper    0.04  file    0.0431  results/v2/v2_s0_test_tables.txt + gating_test_seed{1,2}.json
 ok   text: tau over seeds, min                                  paper   0.253  file    0.2534  results/v2/v2_s0_test_tables.txt + gating_test_seed{1,2}.json
 ok   text: tau over seeds, max                                  paper   0.257  file    0.2571  results/v2/v2_s0_test_tables.txt + gating_test_seed{1,2}.json
 ok   text: guess accuracy over seeds, min                       paper    0.50  file    0.5040  results/v2/v2_s0_test_tables.txt + gating_test_seed{1,2}.json
 ok   text: guess accuracy over seeds, max                       paper    0.51  file    0.5086  results/v2/v2_s0_test_tables.txt + gating_test_seed{1,2}.json
-ok   text: seed-1 lambda                                        paper  0.2265  file    0.2265  results/v2/hybrid_gate2_seed1.txt
-ok   text: seed-1 delta                                         paper 0.00425  file    0.0043  results/v2/hybrid_gate2_seed1.txt
-ok   text: seed-1 conf gate - a25 m1                            paper    0.69  file    0.6900  results/v2/hybrid_gate2_seed1.txt
-ok   text: seed-1 conf gate - a25 m2                            paper    1.86  file    1.8600  results/v2/hybrid_gate2_seed1.txt
-ok   text: seed-1 conf gate - a25 m3                            paper    2.74  file    2.7400  results/v2/hybrid_gate2_seed1.txt
-ok   text: seed-1 conf gate - a25 f15                           paper    0.71  file    0.7100  results/v2/hybrid_gate2_seed1.txt
-ok   text: seed-1 conf gate - a25 f25                           paper    1.40  file    1.4000  results/v2/hybrid_gate2_seed1.txt
-ok   text: seed-1 conf gate - a25 ghosting/sev                  paper   -0.13  file   -0.1300  results/v2/hybrid_gate2_seed1.txt
-ok   text: seed-1 conf gate - oracle m1                         paper    0.82  file    0.8200  results/v2/hybrid_gate2_seed1.txt
-ok   text: seed-1 conf gate - oracle m2                         paper    2.07  file    2.0700  results/v2/hybrid_gate2_seed1.txt
-ok   text: seed-1 conf gate - oracle m3                         paper    2.75  file    2.7500  results/v2/hybrid_gate2_seed1.txt
-ok   text: seed-1 conf gate mean                                paper   31.66  file   31.6620  results/v2/hybrid_gate2_seed1.txt
-ok   text: seed-1 a25 mean                                      paper   31.21  file   31.2140  results/v2/hybrid_gate2_seed1.txt
-ok   text: seed-1 with seed-0 thresholds, mean                  paper   31.66  file   31.6620  results/v2/hybrid_gate2_seed1.txt
-ok   text: seed-1 fixed vs refitted, max |diff|                 paper    0.03  file    0.0300  results/v2/hybrid_gate2_seed1.txt
+ok   text: six pairs of seeds, 15 conditions each               paper    true  file         6  results/v2/lsm_seeds.json
+ok   phrase: Over matcher seeds 0--2 the gain over a25 is $+2   paper    true  file     found  paper/main.tex
+ok   text: gain over a25, mean of matcher seeds, misalign1      paper    2.01  file    2.0131  results/v2/lsm_seeds.json
+ok   text: gain over a25, mean of matcher seeds, misalign2      paper    2.59  file    2.5929  results/v2/lsm_seeds.json
+ok   text: gain over a25, mean of matcher seeds, misalign3      paper    3.08  file    3.0818  results/v2/lsm_seeds.json
+ok   phrase: with an SD of the PSNR of at most 0.004 dB in ev   paper    true  file     found  paper/main.tex
+ok   text: SD over matcher seeds <= 0.004 dB everywhere         paper    true  file    0.0039  results/v2/lsm_seeds.json
+ok   phrase: changes these gains by at most 0.02 dB and the m   paper    true  file     found  paper/main.tex
+ok   text: a25 seed changes the gains by <= 0.02 dB             paper    true  file    0.0123  results/v2/lsm_seeds.json
+ok   text: a25 seed changes the mean of gated MI                paper    0.01  file    0.0116  results/v2/lsm_seeds.json
+ok   text: gated MI with a25 seed 1 agrees with hybrid_gate2_seed1.txt paper    true  file   31.6621  results/v2/hybrid_gate2_seed1.txt
+ok   phrase: In all six pairs of seeds the matcher beats the    paper    true  file     found  paper/main.tex
+ok   text: margin over the better MI policy >= 0.055 dB, CI above 0, all pairs paper    true  file    0.0551  results/v2/lsm_seeds.json
+ok   phrase: It beats gated MI in every condition in five pai   paper    true  file     found  paper/main.tex
+ok   text: one pair and one condition where the CI includes 0   paper    true  file [('l2_a1', 'misalign_f05')]  results/v2/lsm_seeds.json
+ok   text: that margin                                          paper   0.008  file    0.0079  results/v2/lsm_seeds.json
+ok   phrase: the Restormer networks were trained with one see   paper    true  file     found  paper/main.tex
 ok   text: Restormer blind clean                                paper   33.18  file   33.1800  results/v2/v2_restormer_gating.txt (test)
 ok   text: Restormer oracle clean                               paper   33.27  file   33.2710  results/v2/v2_restormer_gating.txt (test)
 ok   text: Restormer oracle gain misalign1                      paper    1.55  file    1.5530  results/v2/v2_restormer_gating.txt (test)
-ok   text: Restormer blind misalign1                            paper   29.59  file   29.5855  results/v2/raw/pod3_v2/runs/gating_test_restormer.json
 ok   text: Restormer oracle gain misalign2                      paper    3.43  file    3.4270  results/v2/v2_restormer_gating.txt (test)
-ok   text: Restormer blind misalign2                            paper   27.13  file   27.1260  results/v2/v2_restormer_gating.txt (test)
 ok   text: Restormer oracle gain misalign3                      paper    4.55  file    4.5540  results/v2/v2_restormer_gating.txt (test)
-ok   text: Restormer blind misalign3                            paper   25.75  file   25.7520  results/v2/v2_restormer_gating.txt (test)
-ok   text: Restormer tau                                        paper   0.246  file    0.2464  results/v2/v2_restormer_gating.txt (test)
-ok   text: Restormer alarm rate cond 0                          paper     7.3  file    7.3000  results/v2/v2_restormer_gating.txt (test)
-ok   text: Restormer alarm rate cond 1                          paper      49  file   49.3000  results/v2/v2_restormer_gating.txt (test)
-ok   text: Restormer alarm rate cond 2                          paper      94  file   93.9000  results/v2/v2_restormer_gating.txt (test)
-ok   text: Restormer alarm rate cond 3                          paper    99.8  file   99.8000  results/v2/v2_restormer_gating.txt (test)
 ok   text: Restormer gate recovers misalign1 (%)                paper      57  file   56.6000  results/v2/v2_restormer_gating.txt (test)
 ok   text: Restormer gate recovers misalign2 (%)                paper      95  file   95.4908  results/v2/raw/pod3_v2/runs/gating_test_restormer.json
 ok   text: Restormer gate recovers misalign3 (%)                paper      96  file   96.3000  results/v2/v2_restormer_gating.txt (test)
@@ -558,17 +274,52 @@ ok   tab:corruptions Motion s=0.67                              paper   0.205  f
 ok   tab:corruptions Motion s=1.00                              paper   0.307  file    0.3070  results/v2/corruption_rmse_val58.txt
 ok   tab:corruptions caption: 58 validation subjects            paper    true  file 870 slices = 58 x 3 contrasts x 5  results/v2/corruption_rmse_val58.txt
 ok   tab:grid Clean inferred                                    paper   32.43  file   32.4320  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Clean blind ssim_avg                              paper    .857  file    0.8568  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Clean oracle ssim_avg                             paper    .858  file    0.8582  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Clean blind lpips_avg                             paper    .064  file    0.0640  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Clean oracle lpips_avg                            paper    .064  file    0.0636  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
 ok   tab:grid Dropped source inferred                           paper   28.84  file   28.8359  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Dropped source blind ssim_avg                     paper    .775  file    0.7753  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Dropped source oracle ssim_avg                    paper    .778  file    0.7783  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Dropped source blind lpips_avg                    paper    .102  file    0.1021  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Dropped source oracle lpips_avg                   paper    .099  file    0.0991  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
 ok   tab:grid Dropped source blind                              paper   28.85  file   28.8514  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
 ok   tab:grid Dropped source oracle                             paper   28.93  file   28.9318  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
-ok   tab:grid Dropped source oracle-blind                       paper   +0.08  file    0.0804  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
 ok   tab:grid Misalign, 1 slice inferred                        paper   29.17  file   29.1708  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Misalign, 1 slice blind ssim_avg                  paper    .772  file    0.7718  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Misalign, 1 slice oracle ssim_avg                 paper    .813  file    0.8133  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Misalign, 1 slice blind lpips_avg                 paper    .075  file    0.0754  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Misalign, 1 slice oracle lpips_avg                paper    .076  file    0.0762  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
 ok   tab:grid Misalign, 2 slices inferred                       paper   26.86  file   26.8632  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Misalign, 2 slices blind ssim_avg                 paper    .682  file    0.6815  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Misalign, 2 slices oracle ssim_avg                paper    .795  file    0.7951  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Misalign, 2 slices blind lpips_avg                paper    .091  file    0.0908  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Misalign, 2 slices oracle lpips_avg               paper    .083  file    0.0830  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
 ok   tab:grid Misalign, 3 slices inferred                       paper   25.55  file   25.5535  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Misalign, 3 slices blind ssim_avg                 paper    .625  file    0.6251  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Misalign, 3 slices oracle ssim_avg                paper    .787  file    0.7875  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Misalign, 3 slices blind lpips_avg                paper    .102  file    0.1021  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Misalign, 3 slices oracle lpips_avg               paper    .085  file    0.0849  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
 ok   tab:grid Rician inferred                                   paper   31.34  file   31.3406  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Rician blind ssim_avg                             paper    .830  file    0.8302  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Rician oracle ssim_avg                            paper    .833  file    0.8330  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Rician blind lpips_avg                            paper    .068  file    0.0681  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Rician oracle lpips_avg                           paper    .069  file    0.0694  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
 ok   tab:grid Motion inferred                                   paper   30.38  file   30.3838  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Motion blind ssim_avg                             paper    .803  file    0.8028  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Motion oracle ssim_avg                            paper    .818  file    0.8185  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Motion blind lpips_avg                            paper    .084  file    0.0838  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Motion oracle lpips_avg                           paper    .080  file    0.0801  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
 ok   tab:grid Bias field inferred                               paper   31.69  file   31.6873  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Bias field blind ssim_avg                         paper    .845  file    0.8452  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Bias field oracle ssim_avg                        paper    .847  file    0.8469  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Bias field blind lpips_avg                        paper    .065  file    0.0647  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Bias field oracle lpips_avg                       paper    .066  file    0.0664  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
 ok   tab:grid Ghosting inferred                                 paper   31.60  file   31.6027  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Ghosting blind ssim_avg                           paper    .838  file    0.8379  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Ghosting oracle ssim_avg                          paper    .838  file    0.8381  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Ghosting blind lpips_avg                          paper    .068  file    0.0678  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
+ok   tab:grid Ghosting oracle lpips_avg                         paper    .069  file    0.0685  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
 ok   text: inferred - blind, max |diff|                         paper    0.10  file    0.0997  results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
 ok   text: inferred - blind < 0.01 under misalignment           paper    true  file            results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
 ok   text: inferred - blind largest under severe motion         paper    true  file            results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json
@@ -602,28 +353,289 @@ ok   text: wrong-source flag, misalign 3 (val)                  paper   21.56  f
 ok   text: right-source flag, misalign 3 (val)                  paper   29.22  file   29.2164  results/v2/raw/pod2_v2/runs/designation_val.json
 ok   text: registration residual, n subjects (val)              paper      20  file   20.0000  results/v2/raw/pod2_v2/runs/nafnet32_regresft_blind_seed0/eval_regres_ft.json
 ok   text: registration residual through-plane s1               paper   32.51  file   32.5098  results/v2/raw/pod2_v2/runs/nafnet32_regresft_blind_seed0/eval_regres_ft.json
-ok   text: registration residual through-plane s2               paper   31.87  file   31.8705  results/v2/raw/pod2_v2/runs/nafnet32_regresft_blind_seed0/eval_regres_ft.json
-ok   text: registration residual through-plane s3               paper   31.28  file   31.2800  results/v2/raw/pod2_v2/runs/nafnet32_regresft_blind_seed0/eval_regres_ft.json
 ok   text: registration residual through-plane s5               paper   30.45  file   30.4475  results/v2/raw/pod2_v2/runs/nafnet32_regresft_blind_seed0/eval_regres_ft.json
-ok   text: registration residual in-plane s1                    paper   32.59  file   32.5948  results/v2/raw/pod2_v2/runs/nafnet32_regresft_blind_seed0/eval_regres_ft.json
-ok   text: registration residual in-plane s2                    paper   32.29  file   32.2902  results/v2/raw/pod2_v2/runs/nafnet32_regresft_blind_seed0/eval_regres_ft.json
-ok   text: registration residual in-plane s3                    paper   31.85  file   31.8539  results/v2/raw/pod2_v2/runs/nafnet32_regresft_blind_seed0/eval_regres_ft.json
-ok   text: seed-1 vs seed-0 a25 best val PSNR, |diff|           paper   0.002  file    0.0019  results/v2/raw/{pod2_v2,seed1hyb}/runs/nafnet32_ctx3_anchor_seed*/train.log
 ok   text: a25 v1 and v2 both trained 20 epochs                 paper    true  file 20 epochs  results/v1_archive/train_ctx3_anchor_epochs.log vs raw/pod2_v2/runs/nafnet32_ctx3_anchor_seed0/train.log
 ok   text: v2 gain in clean val PSNR, min over targets          paper     2.2  file    2.2324  results/v1_archive/train_ctx3_anchor_epochs.log vs raw/pod2_v2/runs/nafnet32_ctx3_anchor_seed0/train.log
 ok   text: v2 gain in clean val PSNR, max over targets          paper     2.6  file    2.6278  results/v1_archive/train_ctx3_anchor_epochs.log vs raw/pod2_v2/runs/nafnet32_ctx3_anchor_seed0/train.log
-ok   text: v1 gating recovers misalign1 (val, %)                paper      19  file   19.3422  results/v1_archive/gating_val.json
-ok   text: v2 gating recovers misalign1 (val, %)                paper      52  file   51.5878  results/v2/raw/pod2_v2/runs/gating_val.json
-ok   text: v1 gating recovers misalign2 (val, %)                paper      63  file   62.6683  results/v1_archive/gating_val.json
-ok   text: v2 gating recovers misalign2 (val, %)                paper      93  file   92.5258  results/v2/raw/pod2_v2/runs/gating_val.json
-ok   text: v1 gating recovers misalign3 (val, %)                paper      73  file   73.1097  results/v1_archive/gating_val.json
-ok   text: v2 gating recovers misalign3 (val, %)                paper      96  file   95.9388  results/v2/raw/pod2_v2/runs/gating_val.json
 ok   text: told network fine-tuned likewise from the oracle network paper    true  file same steps, 20 val subjects  results/v2/raw/{pod2_v2,regresmeta_v2}/runs/nafnet32_regresft_*_seed0/eval_regres_ft.json
-ok   tab:identharm Registration residual gain from r (max)      paper    0.30  file    0.2955  results/v2/raw/{pod2_v2,regresmeta_v2}/runs/nafnet32_regresft_*_seed0/eval_regres_ft.json
 ok   text: told - blind, through-plane 5 voxels                 paper    0.30  file    0.2955  results/v2/raw/{pod2_v2,regresmeta_v2}/runs/nafnet32_regresft_*_seed0/eval_regres_ft.json
 ok   text: told - blind elsewhere, min                          paper    0.04  file    0.0395  results/v2/raw/{pod2_v2,regresmeta_v2}/runs/nafnet32_regresft_*_seed0/eval_regres_ft.json
 ok   text: told - blind elsewhere, max                          paper    0.14  file    0.1359  results/v2/raw/{pod2_v2,regresmeta_v2}/runs/nafnet32_regresft_*_seed0/eval_regres_ft.json
 ok   text: told - blind clean-input offset                      paper    0.09  file    0.0865  results/v2/raw/{pod2_v2,regresmeta_v2}/runs/nafnet32_regresft_*_seed0/eval_regres_ft.json
+ok   tab:final Clean blind                                      paper   32.43  file   32.4341  results/v2/full_mi.json
+ok   tab:final Clean oracle                                     paper   32.50  file   32.5033  results/v2/full_mi.json
+ok   tab:final Clean AGI-Net                                    paper   32.53  file   32.5305  results/v2/published_test.json
+ok   tab:final Clean AGI-Net LSM                                paper   32.53  file   32.5283  results/v2/published_test.json
+ok   tab:final Clean a25                                        paper   32.59  file   32.5931  results/v2/full_mi.json
+ok   tab:final Clean MI slice                                   paper   31.98  file   31.9847  results/v2/volume_mi.json
+ok   tab:final Clean MI slice gated                             paper   32.56  file   32.5621  results/v2/full_mi.json
+ok   tab:final Clean MI series                                  paper   32.59  file   32.5929  results/v2/full_mi.json
+ok   tab:final Clean LSM                                        paper   32.59  file   32.5915  results/v2/full_mi.json
+ok   tab:final Clean LSM-a25                                    paper  -0.002  file   -0.0016  results/v2/full_mi.json
+ok   tab:final Clean LSM-a25 significance mark                  paper    true  file CI [-0.003,-0.001]  results/v2/full_mi.json
+ok   tab:final Clean LSM-MI series                              paper  -0.001  file   -0.0013  results/v2/full_mi.json
+ok   tab:final Clean LSM-MI series significance mark            paper    true  file CI [-0.002,-0.001]  results/v2/full_mi.json
+ok   tab:final Misalign 1 slice blind                           paper   29.18  file   29.1781  results/v2/full_mi.json
+ok   tab:final Misalign 1 slice oracle                          paper   30.47  file   30.4684  results/v2/full_mi.json
+ok   tab:final Misalign 1 slice AGI-Net                         paper   29.23  file   29.2345  results/v2/published_test.json
+ok   tab:final Misalign 1 slice AGI-Net LSM                     paper   32.52  file   32.5160  results/v2/published_test.json
+ok   tab:final Misalign 1 slice a25                             paper   30.56  file   30.5607  results/v2/full_mi.json
+ok   tab:final Misalign 1 slice MI slice                        paper   31.99  file   31.9948  results/v2/volume_mi.json
+ok   tab:final Misalign 1 slice MI slice gated                  paper   31.29  file   31.2925  results/v2/full_mi.json
+ok   tab:final Misalign 1 slice MI series                       paper   32.59  file   32.5924  results/v2/full_mi.json
+ok   tab:final Misalign 1 slice LSM                             paper   32.58  file   32.5756  results/v2/full_mi.json
+ok   tab:final Misalign 1 slice LSM-a25                         paper   +2.01  file    2.0149  results/v2/full_mi.json
+ok   tab:final Misalign 1 slice LSM-a25 significance mark       paper    true  file CI [+1.951,+2.077]  results/v2/full_mi.json
+ok   tab:final Misalign 1 slice LSM-MI series                   paper  -0.017  file   -0.0169  results/v2/full_mi.json
+ok   tab:final Misalign 1 slice LSM-MI series significance mark paper    true  file CI [-0.023,-0.012]  results/v2/full_mi.json
+ok   tab:final Misalign 2 slices blind                          paper   26.87  file   26.8652  results/v2/full_mi.json
+ok   tab:final Misalign 2 slices oracle                         paper   29.80  file   29.7957  results/v2/full_mi.json
+ok   tab:final Misalign 2 slices AGI-Net                        paper   26.90  file   26.9012  results/v2/published_test.json
+ok   tab:final Misalign 2 slices AGI-Net LSM                    paper   32.52  file   32.5206  results/v2/published_test.json
+ok   tab:final Misalign 2 slices a25                            paper   29.99  file   29.9866  results/v2/full_mi.json
+ok   tab:final Misalign 2 slices MI slice                       paper   32.00  file   32.0036  results/v2/volume_mi.json
+ok   tab:final Misalign 2 slices MI slice gated                 paper   31.86  file   31.8563  results/v2/full_mi.json
+ok   tab:final Misalign 2 slices MI series                      paper   32.59  file   32.5923  results/v2/full_mi.json
+ok   tab:final Misalign 2 slices LSM                            paper   32.58  file   32.5817  results/v2/full_mi.json
+ok   tab:final Misalign 2 slices LSM-a25                        paper   +2.60  file    2.5951  results/v2/full_mi.json
+ok   tab:final Misalign 2 slices LSM-a25 significance mark      paper    true  file CI [+2.519,+2.669]  results/v2/full_mi.json
+ok   tab:final Misalign 2 slices LSM-MI series                  paper  -0.011  file   -0.0106  results/v2/full_mi.json
+ok   tab:final Misalign 2 slices LSM-MI series significance mark paper    true  file CI [-0.015,-0.007]  results/v2/full_mi.json
+ok   tab:final Misalign 3 slices blind                          paper   25.56  file   25.5621  results/v2/full_mi.json
+ok   tab:final Misalign 3 slices oracle                         paper   29.50  file   29.5020  results/v2/full_mi.json
+ok   tab:final Misalign 3 slices AGI-Net                        paper   25.58  file   25.5838  results/v2/published_test.json
+ok   tab:final Misalign 3 slices AGI-Net LSM                    paper   32.53  file   32.5254  results/v2/published_test.json
+ok   tab:final Misalign 3 slices a25                            paper   29.51  file   29.5056  results/v2/full_mi.json
+ok   tab:final Misalign 3 slices MI slice                       paper   32.30  file   32.2962  results/v2/volume_mi.json
+ok   tab:final Misalign 3 slices MI slice gated                 paper   32.23  file   32.2332  results/v2/full_mi.json
+ok   tab:final Misalign 3 slices MI series                      paper   32.59  file   32.5923  results/v2/full_mi.json
+ok   tab:final Misalign 3 slices LSM                            paper   32.59  file   32.5888  results/v2/full_mi.json
+ok   tab:final Misalign 3 slices LSM-a25                        paper   +3.08  file    3.0832  results/v2/full_mi.json
+ok   tab:final Misalign 3 slices LSM-a25 significance mark      paper    true  file CI [+3.000,+3.166]  results/v2/full_mi.json
+ok   tab:final Misalign 3 slices LSM-MI series                  paper  -0.004  file   -0.0035  results/v2/full_mi.json
+ok   tab:final Misalign 3 slices LSM-MI series significance mark paper    true  file CI [-0.006,-0.002]  results/v2/full_mi.json
+ok   tab:final Offset 0.5 slice blind                           paper   31.14  file   31.1447  results/v2/full_mi.json
+ok   tab:final Offset 0.5 slice oracle                          paper   31.30  file   31.2988  results/v2/full_mi.json
+ok   tab:final Offset 0.5 slice AGI-Net                         paper   31.19  file   31.1915  results/v2/published_test.json
+ok   tab:final Offset 0.5 slice AGI-Net LSM                     paper   31.24  file   31.2423  results/v2/published_test.json
+ok   tab:final Offset 0.5 slice a25                             paper   31.31  file   31.3065  results/v2/full_mi.json
+ok   tab:final Offset 0.5 slice MI slice                        paper   31.26  file   31.2562  results/v2/volume_mi.json
+ok   tab:final Offset 0.5 slice MI slice gated                  paper   31.30  file   31.3036  results/v2/full_mi.json
+ok   tab:final Offset 0.5 slice MI series                       paper   31.28  file   31.2805  results/v2/full_mi.json
+ok   tab:final Offset 0.5 slice LSM                             paper   31.32  file   31.3235  results/v2/full_mi.json
+ok   tab:final Offset 0.5 slice: no difference to the series MI given paper    true  file       ---  paper
+ok   tab:final Offset 0.5 slice: share with the slice-wise PSNR standing in is 25-49 % paper    true  file     0.246  results/v2/full_mi.json
+ok   tab:final Offset 0.5 slice LSM-a25                         paper  +0.017  file    0.0170  results/v2/full_mi.json
+ok   tab:final Offset 0.5 slice LSM-a25 significance mark       paper    true  file CI [+0.010,+0.024]  results/v2/full_mi.json
+ok   tab:final Offset 1.5 slices blind                          paper   28.19  file   28.1890  results/v2/full_mi.json
+ok   tab:final Offset 1.5 slices oracle                         paper   30.15  file   30.1538  results/v2/full_mi.json
+ok   tab:final Offset 1.5 slices AGI-Net                        paper   28.22  file   28.2215  results/v2/published_test.json
+ok   tab:final Offset 1.5 slices AGI-Net LSM                    paper   31.25  file   31.2490  results/v2/published_test.json
+ok   tab:final Offset 1.5 slices a25                            paper   30.28  file   30.2757  results/v2/full_mi.json
+ok   tab:final Offset 1.5 slices MI slice                       paper   31.26  file   31.2582  results/v2/volume_mi.json
+ok   tab:final Offset 1.5 slices MI slice gated                 paper   30.99  file   30.9886  results/v2/full_mi.json
+ok   tab:final Offset 1.5 slices MI series                      paper   31.26  file   31.2582  results/v2/full_mi.json
+ok   tab:final Offset 1.5 slices LSM                            paper   31.33  file   31.3278  results/v2/full_mi.json
+ok   tab:final Offset 1.5 slices: no difference to the series MI given paper    true  file       ---  paper
+ok   tab:final Offset 1.5 slices: share with the slice-wise PSNR standing in is 25-49 % paper    true  file     0.486  results/v2/full_mi.json
+ok   tab:final Offset 1.5 slices LSM-a25                        paper   +1.05  file    1.0521  results/v2/full_mi.json
+ok   tab:final Offset 1.5 slices LSM-a25 significance mark      paper    true  file CI [+1.022,+1.084]  results/v2/full_mi.json
+ok   tab:final Offset 2.5 slices blind                          paper   26.42  file   26.4168  results/v2/full_mi.json
+ok   tab:final Offset 2.5 slices oracle                         paper   29.70  file   29.7006  results/v2/full_mi.json
+ok   tab:final Offset 2.5 slices AGI-Net                        paper   26.43  file   26.4336  results/v2/published_test.json
+ok   tab:final Offset 2.5 slices AGI-Net LSM                    paper   31.25  file   31.2496  results/v2/published_test.json
+ok   tab:final Offset 2.5 slices a25                            paper   29.82  file   29.8233  results/v2/full_mi.json
+ok   tab:final Offset 2.5 slices MI slice                       paper   31.28  file   31.2844  results/v2/volume_mi.json
+ok   tab:final Offset 2.5 slices MI slice gated                 paper   31.20  file   31.2036  results/v2/full_mi.json
+ok   tab:final Offset 2.5 slices MI series                      paper   31.28  file   31.2844  results/v2/full_mi.json
+ok   tab:final Offset 2.5 slices LSM                            paper   31.33  file   31.3314  results/v2/full_mi.json
+ok   tab:final Offset 2.5 slices: no difference to the series MI given paper    true  file       ---  paper
+ok   tab:final Offset 2.5 slices: share with the slice-wise PSNR standing in is 25-49 % paper    true  file     0.474  results/v2/full_mi.json
+ok   tab:final Offset 2.5 slices LSM-a25                        paper   +1.51  file    1.5081  results/v2/full_mi.json
+ok   tab:final Offset 2.5 slices LSM-a25 significance mark      paper    true  file CI [+1.470,+1.548]  results/v2/full_mi.json
+ok   tab:final Rician, severe blind                             paper   31.31  file   31.3149  results/v2/full_mi.json
+ok   tab:final Rician, severe oracle                            paper   31.36  file   31.3552  results/v2/full_mi.json
+ok   tab:final Rician, severe AGI-Net                           paper   31.40  file   31.3968  results/v2/published_test.json
+ok   tab:final Rician, severe AGI-Net LSM                       paper   31.39  file   31.3934  results/v2/published_test.json
+ok   tab:final Rician, severe a25                               paper   31.55  file   31.5515  results/v2/full_mi.json
+ok   tab:final Rician, severe MI slice                          paper   30.46  file   30.4558  results/v2/volume_mi.json
+ok   tab:final Rician, severe MI slice gated                    paper   31.45  file   31.4466  results/v2/full_mi.json
+ok   tab:final Rician, severe MI series                         paper   31.51  file   31.5134  results/v2/volume_mi.json
+ok   tab:final Rician, severe LSM                               paper   31.55  file   31.5473  results/v2/full_mi.json
+ok   tab:final Rician, severe LSM-a25                           paper  -0.004  file   -0.0041  results/v2/full_mi.json
+ok   tab:final Rician, severe LSM-a25 significance mark         paper    true  file CI [-0.007,-0.002]  results/v2/full_mi.json
+ok   tab:final Rician, severe LSM-MI series                     paper  +0.034  file    0.0339  results/v2/full_mi.json
+ok   tab:final Rician, severe LSM-MI series significance mark   paper    true  file CI [+0.010,+0.065]  results/v2/full_mi.json
+ok   tab:final Motion, severe blind                             paper   30.28  file   30.2840  results/v2/full_mi.json
+ok   tab:final Motion, severe oracle                            paper   30.68  file   30.6803  results/v2/full_mi.json
+ok   tab:final Motion, severe AGI-Net                           paper   30.13  file   30.1292  results/v2/published_test.json
+ok   tab:final Motion, severe AGI-Net LSM                       paper   30.12  file   30.1224  results/v2/published_test.json
+ok   tab:final Motion, severe a25                               paper   30.72  file   30.7223  results/v2/full_mi.json
+ok   tab:final Motion, severe MI slice                          paper   30.13  file   30.1291  results/v2/volume_mi.json
+ok   tab:final Motion, severe MI slice gated                    paper   30.61  file   30.6101  results/v2/full_mi.json
+ok   tab:final Motion, severe MI series                         paper   30.71  file   30.7094  results/v2/volume_mi.json
+ok   tab:final Motion, severe LSM                               paper   30.71  file   30.7146  results/v2/full_mi.json
+ok   tab:final Motion, severe LSM-a25                           paper  -0.008  file   -0.0077  results/v2/full_mi.json
+ok   tab:final Motion, severe LSM-a25 significance mark         paper    true  file CI [-0.010,-0.006]  results/v2/full_mi.json
+ok   tab:final Motion, severe LSM-MI series                     paper  +0.005  file    0.0053  results/v2/full_mi.json
+ok   tab:final Motion, severe LSM-MI series significance mark   paper    true  file CI [-0.005,+0.020]  results/v2/full_mi.json
+ok   tab:final Bias, severe blind                               paper   31.71  file   31.7104  results/v2/full_mi.json
+ok   tab:final Bias, severe oracle                              paper   31.95  file   31.9479  results/v2/full_mi.json
+ok   tab:final Bias, severe AGI-Net                             paper   31.49  file   31.4926  results/v2/published_test.json
+ok   tab:final Bias, severe AGI-Net LSM                         paper   31.49  file   31.4906  results/v2/published_test.json
+ok   tab:final Bias, severe a25                                 paper   31.87  file   31.8734  results/v2/full_mi.json
+ok   tab:final Bias, severe MI slice                            paper   31.31  file   31.3090  results/v2/volume_mi.json
+ok   tab:final Bias, severe MI slice gated                      paper   31.82  file   31.8169  results/v2/full_mi.json
+ok   tab:final Bias, severe MI series                           paper   31.86  file   31.8644  results/v2/volume_mi.json
+ok   tab:final Bias, severe LSM                                 paper   31.87  file   31.8718  results/v2/full_mi.json
+ok   tab:final Bias, severe LSM-a25                             paper  -0.002  file   -0.0015  results/v2/full_mi.json
+ok   tab:final Bias, severe LSM-a25 significance mark           paper    true  file CI [-0.002,-0.001]  results/v2/full_mi.json
+ok   tab:final Bias, severe LSM-MI series                       paper  +0.007  file    0.0074  results/v2/full_mi.json
+ok   tab:final Bias, severe LSM-MI series significance mark     paper    true  file CI [-0.002,+0.024]  results/v2/full_mi.json
+ok   tab:final Ghosting, severe blind                           paper   31.60  file   31.6004  results/v2/full_mi.json
+ok   tab:final Ghosting, severe oracle                          paper   31.59  file   31.5854  results/v2/full_mi.json
+ok   tab:final Ghosting, severe AGI-Net                         paper   31.60  file   31.5998  results/v2/published_test.json
+ok   tab:final Ghosting, severe AGI-Net LSM                     paper   31.59  file   31.5942  results/v2/published_test.json
+ok   tab:final Ghosting, severe a25                             paper   31.88  file   31.8765  results/v2/full_mi.json
+ok   tab:final Ghosting, severe MI slice                        paper   31.09  file   31.0939  results/v2/volume_mi.json
+ok   tab:final Ghosting, severe MI slice gated                  paper   31.75  file   31.7461  results/v2/full_mi.json
+ok   tab:final Ghosting, severe MI series                       paper   31.86  file   31.8556  results/v2/volume_mi.json
+ok   tab:final Ghosting, severe LSM                             paper   31.86  file   31.8633  results/v2/full_mi.json
+ok   tab:final Ghosting, severe LSM-a25                         paper  -0.013  file   -0.0132  results/v2/full_mi.json
+ok   tab:final Ghosting, severe LSM-a25 significance mark       paper    true  file CI [-0.016,-0.010]  results/v2/full_mi.json
+ok   tab:final Ghosting, severe LSM-MI series                   paper  +0.008  file    0.0077  results/v2/full_mi.json
+ok   tab:final Ghosting, severe LSM-MI series significance mark paper    true  file CI [-0.007,+0.029]  results/v2/full_mi.json
+ok   tab:final Rician, moderate blind                           paper   31.74  file   31.7389  results/v2/full_mi.json
+ok   tab:final Rician, moderate oracle                          paper   31.78  file   31.7836  results/v2/full_mi.json
+ok   tab:final Rician, moderate AGI-Net                         paper   31.82  file   31.8202  results/v2/published_test.json
+ok   tab:final Rician, moderate AGI-Net LSM                     paper   31.82  file   31.8181  results/v2/published_test.json
+ok   tab:final Rician, moderate a25                             paper   31.96  file   31.9595  results/v2/full_mi.json
+ok   tab:final Rician, moderate MI slice                        paper   31.02  file   31.0205  results/v2/volume_mi.json
+ok   tab:final Rician, moderate MI slice gated                  paper   31.84  file   31.8389  results/v2/full_mi.json
+ok   tab:final Rician, moderate MI series                       paper   31.93  file   31.9311  results/v2/volume_mi.json
+ok   tab:final Rician, moderate LSM                             paper   31.96  file   31.9569  results/v2/full_mi.json
+ok   tab:final Rician, moderate LSM-a25                         paper  -0.003  file   -0.0026  results/v2/full_mi.json
+ok   tab:final Rician, moderate LSM-a25 significance mark       paper    true  file CI [-0.004,-0.001]  results/v2/full_mi.json
+ok   tab:final Rician, moderate LSM-MI series                   paper  +0.026  file    0.0257  results/v2/full_mi.json
+ok   tab:final Rician, moderate LSM-MI series significance mark paper    true  file CI [+0.004,+0.054]  results/v2/full_mi.json
+ok   tab:final Motion, moderate blind                           paper   31.34  file   31.3379  results/v2/full_mi.json
+ok   tab:final Motion, moderate oracle                          paper   31.45  file   31.4465  results/v2/full_mi.json
+ok   tab:final Motion, moderate AGI-Net                         paper   31.32  file   31.3242  results/v2/published_test.json
+ok   tab:final Motion, moderate AGI-Net LSM                     paper   31.32  file   31.3228  results/v2/published_test.json
+ok   tab:final Motion, moderate a25                             paper   31.60  file   31.5951  results/v2/full_mi.json
+ok   tab:final Motion, moderate MI slice                        paper   30.99  file   30.9902  results/v2/volume_mi.json
+ok   tab:final Motion, moderate MI slice gated                  paper   31.54  file   31.5428  results/v2/full_mi.json
+ok   tab:final Motion, moderate MI series                       paper   31.58  file   31.5795  results/v2/volume_mi.json
+ok   tab:final Motion, moderate LSM                             paper   31.59  file   31.5933  results/v2/full_mi.json
+ok   tab:final Motion, moderate LSM-a25                         paper  -0.002  file   -0.0018  results/v2/full_mi.json
+ok   tab:final Motion, moderate LSM-a25 significance mark       paper    true  file CI [-0.003,-0.001]  results/v2/full_mi.json
+ok   tab:final Motion, moderate LSM-MI series                   paper  +0.014  file    0.0139  results/v2/full_mi.json
+ok   tab:final Motion, moderate LSM-MI series significance mark paper    true  file CI [+0.002,+0.031]  results/v2/full_mi.json
+ok   tab:final Bias, moderate blind                             paper   32.05  file   32.0474  results/v2/full_mi.json
+ok   tab:final Bias, moderate oracle                            paper   32.17  file   32.1744  results/v2/full_mi.json
+ok   tab:final Bias, moderate AGI-Net                           paper   31.99  file   31.9861  results/v2/published_test.json
+ok   tab:final Bias, moderate AGI-Net LSM                       paper   31.98  file   31.9841  results/v2/published_test.json
+ok   tab:final Bias, moderate a25                               paper   32.21  file   32.2144  results/v2/full_mi.json
+ok   tab:final Bias, moderate MI slice                          paper   31.63  file   31.6339  results/v2/volume_mi.json
+ok   tab:final Bias, moderate MI slice gated                    paper   32.17  file   32.1704  results/v2/full_mi.json
+ok   tab:final Bias, moderate MI series                         paper   32.20  file   32.2040  results/v2/volume_mi.json
+ok   tab:final Bias, moderate LSM                               paper   32.21  file   32.2130  results/v2/full_mi.json
+ok   tab:final Bias, moderate LSM-a25                           paper  -0.001  file   -0.0014  results/v2/full_mi.json
+ok   tab:final Bias, moderate LSM-a25 significance mark         paper    true  file CI [-0.002,-0.001]  results/v2/full_mi.json
+ok   tab:final Bias, moderate LSM-MI series                     paper  +0.009  file    0.0090  results/v2/full_mi.json
+ok   tab:final Bias, moderate LSM-MI series significance mark   paper    true  file CI [-0.001,+0.027]  results/v2/full_mi.json
+ok   tab:final Ghosting, moderate blind                         paper   32.00  file   32.0010  results/v2/full_mi.json
+ok   tab:final Ghosting, moderate oracle                        paper   32.01  file   32.0114  results/v2/full_mi.json
+ok   tab:final Ghosting, moderate AGI-Net                       paper   32.07  file   32.0710  results/v2/published_test.json
+ok   tab:final Ghosting, moderate AGI-Net LSM                   paper   32.07  file   32.0687  results/v2/published_test.json
+ok   tab:final Ghosting, moderate a25                           paper   32.22  file   32.2186  results/v2/full_mi.json
+ok   tab:final Ghosting, moderate MI slice                      paper   31.47  file   31.4703  results/v2/volume_mi.json
+ok   tab:final Ghosting, moderate MI slice gated                paper   32.15  file   32.1452  results/v2/full_mi.json
+ok   tab:final Ghosting, moderate MI series                     paper   32.20  file   32.2005  results/v2/volume_mi.json
+ok   tab:final Ghosting, moderate LSM                           paper   32.21  file   32.2147  results/v2/full_mi.json
+ok   tab:final Ghosting, moderate LSM-a25                       paper  -0.004  file   -0.0039  results/v2/full_mi.json
+ok   tab:final Ghosting, moderate LSM-a25 significance mark     paper    true  file CI [-0.006,-0.002]  results/v2/full_mi.json
+ok   tab:final Ghosting, moderate LSM-MI series                 paper  +0.014  file    0.0142  results/v2/full_mi.json
+ok   tab:final Ghosting, moderate LSM-MI series significance mark paper    true  file CI [-0.000,+0.035]  results/v2/full_mi.json
+ok   tab:final mean blind                                       paper   30.12  file   30.1217  results/v2/full_mi.json + results/v2/volume_mi.json
+ok   tab:final mean oracle                                      paper   31.09  file   31.0938  results/v2/full_mi.json + results/v2/volume_mi.json
+ok   tab:final mean AGI-Net                                     paper   30.13  file   30.1278  results/v2/full_mi.json + results/v2/volume_mi.json
+ok   tab:final mean AGI-Net LSM                                 paper   31.71  file   31.7084  results/v2/full_mi.json + results/v2/volume_mi.json
+ok   tab:final mean a25                                         paper   31.20  file   31.2042  results/v2/full_mi.json + results/v2/volume_mi.json
+ok   tab:final mean MI slice                                    paper   31.35  file   31.3454  results/v2/full_mi.json + results/v2/volume_mi.json
+ok   tab:final mean MI slice gated                              paper   31.65  file   31.6505  results/v2/full_mi.json + results/v2/volume_mi.json
+ok   tab:final mean MI series                                   paper   31.87  file   31.8701  results/v2/full_mi.json + results/v2/volume_mi.json
+ok   tab:final mean LSM                                         paper   31.89  file   31.8863  results/v2/full_mi.json + results/v2/volume_mi.json
+ok   text: loss of aginet under misalign1                       paper    3.30  file    3.2961  results/v2/published_test.json
+ok   text: loss of aginet under misalign2                       paper    5.63  file    5.6294  results/v2/published_test.json
+ok   text: loss of aginet under misalign3                       paper    6.95  file    6.9468  results/v2/published_test.json
+ok   text: loss of nafnet32 under misalign1                     paper    3.26  file    3.2560  results/v2/published_test.json
+ok   text: loss of nafnet32 under misalign2                     paper    5.57  file    5.5689  results/v2/published_test.json
+ok   text: loss of nafnet32 under misalign3                     paper    6.87  file    6.8720  results/v2/published_test.json
+ok   phrase: 3.30 / 5.63 / 6.95 dB at 1 / 2 / 3 slices, again   paper    true  file     found  paper/main.tex
+ok   text: AGI-Net minus blind network, clean                   paper    0.10  file    0.0965  results/v2/published_test.json
+ok   phrase: It is 0.10 dB better on clean inputs               paper    true  file     found  paper/main.tex
+ok   phrase: both networks come within 0.015 dB of their clea   paper    true  file     found  paper/main.tex
+ok   text: with the matcher within 0.015 dB of clean            paper    true  file    0.0146  results/v2/published_test.json
+ok   text: loss under the artifacts <= 0.008 dB                 paper    true  file   -0.0079  results/v2/published_test.json
+ok   phrase: the context and anchor code of a25 add 0.06--0.1   paper    true  file     found  paper/main.tex
+ok   text: a25 over the 2D networks behind the matcher, min     paper    0.06  file    0.0596  results/v2/published_test.json
+ok   text: a25 over the 2D networks behind the matcher, max     paper    0.16  file    0.1597  results/v2/published_test.json
+ok   phrase: a published network built for it loses 3.3--6.9    paper    true  file     found  paper/main.tex
+ok   abstract: loss of the published network, min               paper     3.3  file    3.2961  results/v2/published_test.json
+ok   abstract: loss of the published network, max               paper     6.9  file    6.9468  results/v2/published_test.json
+ok   the blind network's stored PSNR is reproduced (item, max)  paper    true  file     0.046  results/v2/published_test.json
+ok   phrase: One published method was retrained, AGI-Net        paper    true  file     found  paper/main.tex
+ok   phrase: It picks the right slice for 98.4\% / 98.5\% / 9   paper    true  file     found  paper/main.tex
+ok   phrase: a25 then reaches 32.58 / 32.58 / 32.59 dB, again   paper    true  file     found  paper/main.tex
+ok   phrase: a gain of 2.01 / 2.60 / 3.08 dB over a25 alone     paper    true  file     found  paper/main.tex
+ok   text: largest loss of the matcher is severe ghosting       paper    true  file ghosting/sev  results/v2/full_mi.json
+ok   phrase: it loses at most 0.013 dB in the other condition   paper    true  file     found  paper/main.tex
+ok   phrase: At offsets of 1.5 and 2.5 slices the gain is 1.0   paper    true  file     found  paper/main.tex
+ok   text: every policy stays at least 1.2 dB below clean inputs at fractional offsets paper    true  file     1.262  results/v2/full_mi.json
+ok   phrase: every policy stays at least 1.2 dB below clean i   paper    true  file     found  paper/main.tex
+ok   text/abstract: within 0.02 dB of aligned inputs at whole offsets paper    true  file    0.0176  results/v2/full_mi.json
+ok   phrase: NMI picks the right slice for only 82\% / 82\% /   paper    true  file     found  paper/main.tex
+ok   phrase: when T1 is the anchor and PD the re-selected sou   paper    true  file     found  paper/main.tex
+ok   phrase: wrong picks cost 0.61 dB on clean inputs and 0.5   paper    true  file     found  paper/main.tex
+ok   phrase: The gate limits this cost to 0.13 dB, but re-sel   paper    true  file     found  paper/main.tex
+ok   text: matcher better than gated MI in all 15 conditions    paper    true  file 15 conditions  results/v2/full_mi.json
+ok   phrase: The matcher is better than gated MI in all 15 co   paper    true  file     found  paper/main.tex
+ok   text: gate threshold on LOSO                               paper   0.222  file    0.2219  results/v2/hybrid_gate2.json
+ok   text: gate threshold on the MI margin                      paper  0.0043  file    0.0043  results/v2/hybrid_gate2.json
+ok   phrase: One offset per series is right for 695 of 696 cl   paper    true  file     found  paper/main.tex
+ok   text: 99.9 % of the items at each offset                   paper    true  file 0.9986 / 0.9986 / 0.9993  results/v2/full_mi.json
+ok   text: series MI equals clean inputs at 1-3 slices          paper    true  file 32.592 / 32.592 / 32.592  results/v2/full_mi.json
+ok   phrase: The matcher is 0.004--0.017 dB below               paper    true  file     found  paper/main.tex
+ok   phrase: the matcher gains 0.78 / 1.42 / 1.90 dB over a25   paper    true  file     found  paper/main.tex
+ok   phrase: PSNR is 3.1 / 4.3 / 4.6 dB below the blind netwo   paper    true  file     found  paper/main.tex
+ok   phrase: (33.8\% of the misaligned items displace T1        paper    true  file     found  paper/main.tex
+ok   phrase: the margin of the MI pick has an AUROC of 0.935    paper    true  file     found  paper/main.tex
+ok   text: matcher AUROC exceeds 0.998 at 1-3 slices            paper    true  file 0.9995 / 0.9997 / 0.9997  results/v2/full_mi.json
+ok   phrase: Both are blind to the artifacts (at most 0.57 an   paper    true  file     found  paper/main.tex
+ok   phrase: one offset per series reaches 31.59 / 30.91 / 30   paper    true  file     found  paper/main.tex
+ok   phrase: reaches 32.00 / 32.18 / 32.29 dB. The errors       paper    true  file     found  paper/main.tex
+ok   phrase: pooling 15 consecutive evaluated slices raises t   paper    true  file     found  paper/main.tex
+ok   phrase: stays at 32.58--32.59 dB whatever the size of th   paper    true  file     found  paper/main.tex
+ok   phrase: it is 0.20--0.58 dB better than the smoothed pat   paper    true  file     found  paper/main.tex
+ok   phrase: the advantages shrink to 0.08--0.15 and 0.02--0.   paper    true  file     found  paper/main.tex
+ok   text: every interval of the nine cases excludes zero       paper    true  file smallest lower bound 0.013  results/v2/full_mi.json
+ok   abstract: best MI policy of each case is gated or smoothed MI paper    true  file            results/v2/full_mi.json
+ok   phrase: the matcher is 0.06--0.58 dB better than the bes   paper    true  file     found  paper/main.tex
+ok   phrase: summed NMI minus 0.08 per change of offset and 0   paper    true  file     found  paper/main.tex
+ok   phrase: (0.76 M parameters                                 paper    true  file     found  paper/main.tex
+ok   fig 1: the matcher picks +2 on the example                 paper    true  file         2  results/v2/lsm_example.json
+ok   figs 1 and 3: LSM + a25 on the example                     paper   38.05  file   38.0497  results/v2/full_mi.json
+ok   phrase: but costs 0.1--1.0 dB on clean and artifact inpu   paper    true  file     found  paper/main.tex
+ok   phrase: a25 stays 2.0--3.1 dB below its clean-input PSNR   paper    true  file     found  paper/main.tex
+ok   phrase: Knowing the source's reliability adds at most 0.   paper    true  file     found  paper/main.tex
+ok   phrase: the oracle recovers 1.29 / 2.93 / 3.94 dB at 1 /   paper    true  file     found  paper/main.tex
+ok   text: oracle-blind misalign1                               paper    1.29  file    1.2903  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
+ok   text: oracle-blind misalign2                               paper    2.93  file    2.9305  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
+ok   text: oracle-blind misalign3                               paper    3.94  file    3.9399  results/v2/raw/pod2_v2/runs/ctx_test_seed0.json
+ok   phrase: A per-pixel uncertainty calibrated on clean data   paper    true  file     found  paper/main.tex
+ok   phrase: (blind network, clean: 36.29, 33.47 and 27.54 dB   paper    true  file     found  paper/main.tex
 
-626 numbers checked, 0 mismatches.
+637 numbers checked, 0 mismatches.
+Rounding ties (file value within 1e-6 of half a printed unit; checked by eye): tab:grid Motion oracle ssim_avg; text: gate threshold on the MI margin
 Every checked number has a source file in the repo.

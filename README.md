@@ -10,19 +10,15 @@ steps:
 - **Quantify:** a per-pixel Laplace scale, calibrated on clean data, gives calibrated error.
 - **Resolve:** a misaligned source cannot be identified from the input; one anchor bit from
   the protocol (which source lies on the target grid) is needed and suffices.
-- **Correct:** given the anchor, mutual-information slice re-selection under a confidence
-  gate, fed to a 2.5D anchor network.
+- **Correct:** given the anchor, a small learned slice matcher picks the right slice of the
+  displaced source and a 2.5D anchor network reads the window around it. Where a whole series
+  is displaced, mutual information pooled over the series does the same.
 
 ## Status
 
-The paper in `paper/` (IEEE TMI format, 10 pages) is the version submitted to IEEE
-Transactions on Medical Imaging. *This work has been submitted to the IEEE for possible
-publication. Copyright may be transferred without notice, after which this version may no
-longer be accessible.*
+The paper in `paper/` (IEEE TMI format, 10 pages) is a draft. It has not been submitted.
 
-All experiments reported in the paper use data v2. A follow-up pilot that is not part of
-the paper (a learned slice matcher, `slice_match.py`, in place of mutual-information
-re-selection) is recorded in `docs/EXPERIMENT_LOG.md` §16–16e.
+All experiments reported in the paper use data v2.
 
 ## Where things are
 
@@ -37,6 +33,7 @@ re-selection) is recorded in `docs/EXPERIMENT_LOG.md` §16–16e.
 - `prep_slices_v2.py` — data v2 preprocessing (rigid PD->T1, same transform for T2)
 - `corruptions.py`, `data.py`, `context.py`, `models.py`, `reliability.py` — corruption
   models, datasets and metric mask, 2.5D context, networks
+- `published.py` — AGI-Net (Song et al., TMI 2026), written from the paper, as a published baseline
 - `train*.py`, `finetune_*.py`, `eval_*.py`, `calib_analysis.py` — training and evaluation
 - `scripts/` — run chains (`run_v2.sh`, `run_seeds12.sh`, `run_seed1_hyb.sh`, ...), hybrid
   gate (`mi_margin.py`, `fit_reselect_gate.py`), census, figures data, checks

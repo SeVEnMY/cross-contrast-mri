@@ -42,7 +42,20 @@ the paper's methods and results were read against the sentence that cites it.
 | field2007 | publisher PDF (JRSS-B via EBSCO, NYU access) | yes: the cluster bootstrap (resampling whole clusters) gives consistent variance estimates as the number of clusters grows, under both the random-effect and the transformation model; their simulations show it underestimates with 5 or 15 clusters, far fewer than our 58 / 116 subjects |
 | oliveira2026ohana | publisher PDF (IEEE Xplore, CBMS 2026, NYU access) | yes, both sentences: synthetic motion / aliasing / susceptibility / noise artifacts and a four-contrast correction network (MC2-Net extension) in a federated setting |
 
+## Added on 2026-12-23 (revision of the correction part)
+
+| Key | Version read | Citing claim holds? |
+|---|---|---|
+| joyce2017 | CORE copy of the paper, through a fetch tool's account of the full text, not the text itself | yes: one source volume rotated and shifted about all axes; the spatial transformer acts within each 2D slice |
+| song2026agi | full text (read before this pass) | yes: in-plane offsets, random shifts of up to 3 pixels on IXI |
+| ma2026mscnet | preprint, most pages | yes: restores a degraded prostate sequence with help from the other contrasts |
+| simonovsky2016 | full text | yes: CNN similarity trained on aligned and misaligned T1-T2 patches of IXI, better than mutual information in deformable registration |
+| chartsias2021 | arXiv version 5, most pages | yes: learned weights for candidate slice pairs, trained with the segmentation |
+| kim1999 | CORE copy of the published paper, through a fetch tool's account of the full text | yes: every EPI slice of the series is registered on its own into the anatomical volume (rigid, 6 parameters), with mutual information as the criterion |
+| zhang2018lpips | arXiv 1801.03924v2, all pages except part of the related work and the dataset section | yes: defines LPIPS, with AlexNet as one of the backbones |
+
 ## Still not read in full (dagger kept, 2)
+
 
 studholme1999 (Pattern Recognition 32(1)) and efron1993 (book). No lawful free
 full text was found, and the 2026-12-17 batch of NYU PDFs did not include them.

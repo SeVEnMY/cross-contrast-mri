@@ -1,0 +1,323 @@
+# Pooled MI with every slice (scripts/full_mi.py). acc: share of items with the right slice; diffs: mean [95% subject-cluster bootstrap CI].
+
+## val: 58 subjects, 90 slices each (median); largest difference to the stored scores 3.58e-07
+## val: whole series displaced, one offset from all slices (volf)
+  clean         acc 1.0000 (series 1.0000, T1 displaced 1.0000)  blind 32.365 oracle 32.426 a25 32.530 primary 32.510 lsm_tb 32.528 volf 32.530  lsm_tb-volf -0.002 [-0.004,-0.000]  approx 0.000
+  misalign1     acc 1.0000 (series 1.0000, T1 displaced 1.0000)  blind 29.085 oracle 30.357 a25 30.460 primary 31.200 lsm_tb 32.515 volf 32.530  lsm_tb-volf -0.014 [-0.024,-0.008]  approx 0.000
+  misalign2     acc 1.0000 (series 1.0000, T1 displaced 1.0000)  blind 26.780 oracle 29.671 a25 29.867 primary 31.761 lsm_tb 32.520 volf 32.530  lsm_tb-volf -0.010 [-0.016,-0.005]  approx 0.000
+  misalign3     acc 1.0000 (series 1.0000, T1 displaced 1.0000)  blind 25.477 oracle 29.371 a25 29.374 primary 32.157 lsm_tb 32.526 volf 32.530  lsm_tb-volf -0.003 [-0.007,-0.001]  approx 0.000
+  misalign_f05  acc 1.0000 (series -, T1 displaced 1.0000)  blind 31.053 oracle 31.201 a25 31.227 primary 31.224 lsm_tb 31.243 volf 31.202  lsm_tb-volf +0.042 [+0.026,+0.058]  approx 0.247
+  misalign_f15  acc 1.0000 (series -, T1 displaced 1.0000)  blind 28.088 oracle 30.028 a25 30.156 primary 30.898 lsm_tb 31.247 volf 31.179  lsm_tb-volf +0.068 [+0.040,+0.096]  approx 0.488
+  misalign_f25  acc 1.0000 (series -, T1 displaced 1.0000)  blind 26.325 oracle 29.571 a25 29.695 primary 31.132 lsm_tb 31.250 volf 31.206  lsm_tb-volf +0.044 [+0.024,+0.064]  approx 0.476
+## val: LSM + tie-break
+  clean         acc 0.999 nonzero 0.001 auroc   -    pairs T1<-T2 1.000 T1<-PD 0.998 T2<-T1 1.000 T2<-PD 1.000 PD<-T1 0.999 PD<-T2 1.000
+  misalign1     acc 0.985 nonzero 0.997 auroc 0.999  pairs T1<-T2 0.982 T1<-PD 0.985 T2<-T1 0.986 T2<-PD 0.990 PD<-T1 0.979 PD<-T2 0.987
+  misalign2     acc 0.986 nonzero 1.000 auroc 1.000  pairs T1<-T2 0.984 T1<-PD 0.986 T2<-T1 0.988 T2<-PD 0.990 PD<-T1 0.983 PD<-T2 0.987
+  misalign3     acc 0.999 nonzero 1.000 auroc 1.000  pairs T1<-T2 0.998 T1<-PD 0.997 T2<-T1 0.998 T2<-PD 1.000 PD<-T1 0.998 PD<-T2 1.000
+  rician/sev    acc 0.993 nonzero 0.007 auroc 0.502  pairs T1<-T2 0.996 T1<-PD 0.989 T2<-T1 0.990 T2<-PD 0.995 PD<-T1 0.991 PD<-T2 1.000
+  motion/sev    acc 0.974 nonzero 0.026 auroc 0.521  pairs T1<-T2 0.958 T1<-PD 0.973 T2<-T1 0.970 T2<-PD 0.989 PD<-T1 0.967 PD<-T2 0.989
+  bias/sev      acc 0.999 nonzero 0.001 auroc 0.500  pairs T1<-T2 0.999 T1<-PD 0.998 T2<-T1 1.000 T2<-PD 1.000 PD<-T1 1.000 PD<-T2 1.000
+  ghosting/sev  acc 0.972 nonzero 0.028 auroc 0.520  pairs T1<-T2 0.978 T1<-PD 0.963 T2<-T1 0.951 T2<-PD 0.994 PD<-T1 0.954 PD<-T2 0.994
+  rician/mod    acc 0.997 nonzero 0.003 auroc 0.500  pairs T1<-T2 0.997 T1<-PD 0.996 T2<-T1 0.995 T2<-PD 0.999 PD<-T1 0.995 PD<-T2 0.999
+  motion/mod    acc 0.996 nonzero 0.004 auroc 0.501  pairs T1<-T2 0.995 T1<-PD 0.995 T2<-T1 0.997 T2<-PD 0.999 PD<-T1 0.994 PD<-T2 0.998
+  bias/mod      acc 1.000 nonzero 0.000 auroc 0.500  pairs T1<-T2 1.000 T1<-PD 0.999 T2<-T1 1.000 T2<-PD 1.000 PD<-T1 0.999 PD<-T2 1.000
+  ghosting/mod  acc 0.992 nonzero 0.008 auroc 0.503  pairs T1<-T2 0.993 T1<-PD 0.989 T2<-T1 0.988 T2<-PD 0.998 PD<-T1 0.989 PD<-T2 0.996
+  misalign_f05  acc 0.991 nonzero 0.324 auroc 0.838  pairs T1<-T2 0.990 T1<-PD 0.992 T2<-T1 0.991 T2<-PD 0.991 PD<-T1 0.993 PD<-T2 0.988
+  misalign_f15  acc 0.989 nonzero 1.000 auroc 1.000  pairs T1<-T2 0.989 T1<-PD 0.991 T2<-T1 0.990 T2<-PD 0.990 PD<-T1 0.987 PD<-T2 0.987
+  misalign_f25  acc 1.000 nonzero 1.000 auroc 1.000  pairs T1<-T2 1.000 T1<-PD 1.000 T2<-T1 1.000 T2<-PD 1.000 PD<-T1 1.000 PD<-T2 1.000
+## val: T1 displaced
+  misalign1     acc 0.983 blind 33.33 oracle 34.06 a25 34.31 primary 34.74 lsm_tb 35.10 volf 35.11  lsm_tb-blind +1.763 [+1.629,+1.902]  lsm_tb-oracle +1.034 [+0.953,+1.111]  lsm_tb-a25 +0.789 [+0.730,+0.845]  lsm_tb-primary +0.356 [+0.305,+0.406]  lsm_tb-volf -0.007 [-0.009,-0.005]
+  misalign2     acc 0.985 blind 31.23 oracle 33.45 a25 33.67 primary 34.90 lsm_tb 35.10 volf 35.11  lsm_tb-blind +3.868 [+3.598,+4.126]  lsm_tb-oracle +1.649 [+1.549,+1.741]  lsm_tb-a25 +1.428 [+1.347,+1.505]  lsm_tb-primary +0.197 [+0.153,+0.243]  lsm_tb-volf -0.004 [-0.006,-0.003]
+  misalign3     acc 0.998 blind 29.72 oracle 33.06 a25 33.18 primary 34.99 lsm_tb 35.11 volf 35.11  lsm_tb-blind +5.390 [+5.047,+5.709]  lsm_tb-oracle +2.045 [+1.935,+2.146]  lsm_tb-a25 +1.930 [+1.832,+2.021]  lsm_tb-primary +0.119 [+0.087,+0.153]  lsm_tb-volf -0.000 [-0.001,+0.000]
+  misalign_f05  acc 0.992 blind 34.50 oracle 34.65 a25 34.81 primary 34.82 lsm_tb 34.85 volf 34.83  lsm_tb-blind +0.345 [+0.313,+0.377]  lsm_tb-oracle +0.197 [+0.167,+0.228]  lsm_tb-a25 +0.040 [+0.031,+0.049]  lsm_tb-primary +0.027 [+0.018,+0.036]  lsm_tb-volf +0.020 [+0.007,+0.032]
+  misalign_f15  acc 0.989 blind 32.51 oracle 33.81 a25 34.02 primary 34.71 lsm_tb 34.85 volf 34.83  lsm_tb-blind +2.342 [+2.173,+2.507]  lsm_tb-oracle +1.041 [+0.972,+1.105]  lsm_tb-a25 +0.831 [+0.780,+0.875]  lsm_tb-primary +0.135 [+0.095,+0.177]  lsm_tb-volf +0.015 [-0.007,+0.037]
+  misalign_f25  acc 1.000 blind 30.70 oracle 33.32 a25 33.48 primary 34.82 lsm_tb 34.85 volf 34.85  lsm_tb-blind +4.155 [+3.876,+4.416]  lsm_tb-oracle +1.533 [+1.451,+1.608]  lsm_tb-a25 +1.370 [+1.303,+1.430]  lsm_tb-primary +0.036 [+0.011,+0.062]  lsm_tb-volf +0.001 [-0.014,+0.016]
+## val: wrong anchor
+  misalign1     blind 29.09 a25 26.82 lsm_tb 25.97  lsm_tb-blind -3.114 [-3.240,-2.997]
+  misalign2     blind 26.78 a25 22.95 lsm_tb 22.54  lsm_tb-blind -4.241 [-4.358,-4.138]
+  misalign3     blind 25.48 a25 21.38 lsm_tb 20.96  lsm_tb-blind -4.514 [-4.613,-4.428]
+  misalign_f05  blind 31.05 a25 30.83 lsm_tb 29.83  lsm_tb-blind -1.220 [-1.290,-1.150]
+  misalign_f15  blind 28.09 a25 24.75 lsm_tb 24.26  lsm_tb-blind -3.827 [-3.954,-3.709]
+  misalign_f25  blind 26.33 a25 22.24 lsm_tb 21.83  lsm_tb-blind -4.490 [-4.602,-4.393]
+## val: by target
+  clean         T1 blind 27.35 oracle 27.35 a25 27.33 primary 27.33 lsm_tb 27.33 volf 27.33  T2 blind 33.50 oracle 33.59 a25 33.78 primary 33.73 lsm_tb 33.78 volf 33.78  PD blind 36.25 oracle 36.34 a25 36.47 primary 36.47 lsm_tb 36.47 volf 36.47
+  misalign1     T1 blind 26.14 oracle 26.82 a25 26.89 primary 27.23 lsm_tb 27.33 volf 27.33  T2 blind 28.89 oracle 30.61 a25 30.76 primary 31.78 lsm_tb 33.76 volf 33.78  PD blind 32.23 oracle 33.64 a25 33.73 primary 34.59 lsm_tb 36.45 volf 36.47
+  misalign2     T1 blind 24.80 oracle 26.69 a25 26.61 primary 27.33 lsm_tb 27.33 volf 27.33  T2 blind 25.90 oracle 29.66 a25 29.98 primary 32.34 lsm_tb 33.77 volf 33.78  PD blind 29.64 oracle 32.66 a25 33.01 primary 35.61 lsm_tb 36.46 volf 36.47
+  misalign3     T1 blind 23.87 oracle 26.63 a25 26.39 primary 27.33 lsm_tb 27.33 volf 27.33  T2 blind 24.38 oracle 29.25 a25 29.33 primary 33.04 lsm_tb 33.78 volf 33.78  PD blind 28.18 oracle 32.24 a25 32.41 primary 36.10 lsm_tb 36.47 volf 36.47
+  rician/sev    T1 blind 27.06 oracle 27.06 a25 27.06 primary 27.06 lsm_tb 27.06  T2 blind 31.70 oracle 31.81 a25 32.09 primary 31.85 lsm_tb 32.08  PD blind 34.94 oracle 34.94 a25 35.29 primary 35.27 lsm_tb 35.29
+  motion/sev    T1 blind 26.73 oracle 26.98 a25 26.83 primary 26.83 lsm_tb 26.83  T2 blind 30.36 oracle 30.94 a25 31.07 primary 30.79 lsm_tb 31.06  PD blind 33.49 oracle 33.83 a25 34.01 primary 33.99 lsm_tb 34.00
+  bias/sev      T1 blind 27.14 oracle 27.09 a25 27.14 primary 27.14 lsm_tb 27.14  T2 blind 32.78 oracle 32.90 a25 33.00 primary 32.87 lsm_tb 32.99  PD blind 35.00 oracle 35.61 a25 35.28 primary 35.27 lsm_tb 35.28
+  ghosting/sev  T1 blind 27.19 oracle 27.09 a25 27.21 primary 27.21 lsm_tb 27.21  T2 blind 32.21 oracle 32.25 a25 32.65 primary 32.40 lsm_tb 32.63  PD blind 35.16 oracle 35.17 a25 35.54 primary 35.45 lsm_tb 35.53
+  rician/mod    T1 blind 27.19 oracle 27.19 a25 27.20 primary 27.20 lsm_tb 27.20  T2 blind 32.33 oracle 32.42 a25 32.69 primary 32.41 lsm_tb 32.68  PD blind 35.46 oracle 35.50 a25 35.78 primary 35.76 lsm_tb 35.78
+  motion/mod    T1 blind 27.13 oracle 27.15 a25 27.17 primary 27.17 lsm_tb 27.17  T2 blind 31.94 oracle 32.09 a25 32.32 primary 32.21 lsm_tb 32.32  PD blind 34.71 oracle 34.83 a25 35.08 primary 35.07 lsm_tb 35.07
+  bias/mod      T1 blind 27.24 oracle 27.19 a25 27.24 primary 27.24 lsm_tb 27.24  T2 blind 33.06 oracle 33.19 a25 33.32 primary 33.23 lsm_tb 33.31  PD blind 35.62 oracle 35.89 a25 35.88 primary 35.87 lsm_tb 35.88
+  ghosting/mod  T1 blind 27.28 oracle 27.20 a25 27.29 primary 27.29 lsm_tb 27.29  T2 blind 32.81 oracle 32.85 a25 33.16 primary 33.01 lsm_tb 33.15  PD blind 35.68 oracle 35.73 a25 35.99 primary 35.96 lsm_tb 35.99
+  misalign_f05  T1 blind 26.97 oracle 27.07 a25 27.07 primary 27.07 lsm_tb 27.07 volf 27.08  T2 blind 31.63 oracle 31.79 a25 31.84 primary 31.81 lsm_tb 31.87 volf 31.76  PD blind 34.56 oracle 34.74 a25 34.77 primary 34.79 lsm_tb 34.79 volf 34.77
+  misalign_f15  T1 blind 25.58 oracle 26.79 a25 26.79 primary 27.07 lsm_tb 27.08 volf 27.08  T2 blind 27.60 oracle 30.14 a25 30.33 primary 31.40 lsm_tb 31.87 volf 31.70  PD blind 31.08 oracle 33.16 a25 33.35 primary 34.22 lsm_tb 34.79 volf 34.76
+  misalign_f25  T1 blind 24.46 oracle 26.69 a25 26.55 primary 27.08 lsm_tb 27.08 volf 27.08  T2 blind 25.40 oracle 29.51 a25 29.73 primary 31.64 lsm_tb 31.88 volf 31.75  PD blind 29.11 oracle 32.51 a25 32.81 primary 34.68 lsm_tb 34.80 volf 34.79
+## potts fitted on val: lam 0.08 mu 0.002
+## val: block displaced, PSNR, all slices
+  scene       blind     a25   slice primary   whole   potts  lsm_tb
+  clean      32.365  32.530  31.864  32.510  32.530  32.501  32.528
+  m1_f0.10   32.052  32.323  31.864  32.381  32.323  32.313  32.528
+  m1_f0.25   31.607  32.024  31.864  32.184  32.016  32.096  32.526
+  m1_f0.50   30.896  31.533  31.864  31.911  31.516  31.947  32.525
+  m1_f0.75   30.095  31.012  31.864  31.539  31.933  31.822  32.523
+  m1_f1.00   29.085  30.460  31.871  31.200  32.530  31.919  32.515
+  m2_f0.10   31.802  32.258  31.866  32.436  32.253  32.314  32.527
+  m2_f0.25   31.058  31.883  31.867  32.337  31.791  32.221  32.527
+  m2_f0.50   29.754  31.206  31.868  32.197  30.891  32.134  32.526
+  m2_f0.75   28.413  30.566  31.869  32.004  31.525  32.221  32.525
+  m2_f1.00   26.780  29.867  31.885  31.761  32.530  32.301  32.520
+  m3_f0.10   31.674  32.203  31.893  32.469  32.203  32.321  32.528
+  m3_f0.25   30.781  31.783  31.928  32.425  31.745  32.273  32.528
+  m3_f0.50   29.137  30.963  31.969  32.334  30.779  32.252  32.527
+  m3_f0.75   27.511  30.228  32.056  32.257  31.546  32.307  32.527
+  m3_f1.00   25.477  29.374  32.226  32.157  32.530  32.455  32.526
+## val: block displaced, PSNR, displaced slices
+  scene       blind     a25   slice primary   whole   potts  lsm_tb
+  m1_f0.10   29.173  30.402  31.865  31.146  30.402  30.702  32.464
+  m1_f0.25   29.155  30.332  31.839  31.053  30.350  31.088  32.372
+  m1_f0.50   29.129  30.251  31.822  31.045  30.768  31.461  32.247
+  m1_f0.75   29.170  30.326  31.824  31.042  32.239  31.641  32.328
+  m1_f1.00   29.085  30.460  31.871  31.200  32.530  31.919  32.515
+  m2_f0.10   26.870  29.875  31.895  31.769  29.874  30.911  32.498
+  m2_f0.25   26.905  29.752  31.822  31.658  29.787  31.412  32.366
+  m2_f0.50   26.913  29.644  31.831  31.648  30.047  31.835  32.275
+  m2_f0.75   26.985  29.775  31.863  31.692  31.929  32.155  32.363
+  m2_f1.00   26.780  29.867  31.885  31.761  32.530  32.301  32.520
+  m3_f0.10   25.571  29.354  32.242  32.156  29.354  31.098  32.589
+  m3_f0.25   25.681  29.274  32.074  31.974  29.288  31.694  32.326
+  m3_f0.50   25.674  29.152  32.013  31.908  29.560  32.064  32.263
+  m3_f0.75   25.703  29.266  32.075  31.987  32.148  32.256  32.329
+  m3_f1.00   25.477  29.374  32.226  32.157  32.530  32.455  32.526
+## val: block displaced, PSNR, the other slices
+  scene       blind     a25   slice primary   whole   potts  lsm_tb
+  clean      32.365  32.530  31.864  32.510  32.530  32.501  32.528
+  m1_f0.10   32.372  32.537  31.864  32.518  32.537  32.492  32.535
+  m1_f0.25   32.410  32.578  31.872  32.555  32.562  32.427  32.577
+  m1_f0.50   32.644  32.802  31.906  32.769  32.257  32.429  32.801
+  m1_f0.75   32.944  33.122  31.988  33.069  30.991  32.380  33.122
+  m2_f0.10   32.369  32.532  31.862  32.513  32.527  32.475  32.531
+  m2_f0.25   32.417  32.581  31.881  32.559  32.446  32.486  32.580
+  m2_f0.50   32.616  32.779  31.905  32.751  31.741  32.435  32.778
+  m2_f0.75   32.859  33.028  31.887  32.974  30.267  32.427  33.026
+  m3_f0.10   32.360  32.523  31.854  32.504  32.523  32.459  32.522
+  m3_f0.25   32.431  32.595  31.880  32.571  32.541  32.461  32.593
+  m3_f0.50   32.638  32.794  31.924  32.765  32.013  32.443  32.793
+  m3_f0.75   32.942  33.121  31.998  33.068  29.738  32.459  33.121
+## val: block displaced, PSNR, T1 displaced, all slices
+  scene       blind     a25   slice primary   whole   potts  lsm_tb
+  clean      34.841  35.105  34.922  35.097  35.105  35.090  35.105
+  m1_f0.10   34.698  35.031  34.922  35.065  35.031  35.023  35.105
+  m1_f0.25   34.487  34.921  34.922  35.016  34.920  34.974  35.105
+  m1_f0.50   34.099  34.709  34.922  34.932  34.708  34.931  35.105
+  m1_f0.75   33.738  34.525  34.922  34.844  34.884  34.935  35.104
+  m1_f1.00   33.335  34.309  34.926  34.742  35.105  34.984  35.098
+  m2_f0.10   34.475  34.962  34.923  35.081  34.962  35.021  35.105
+  m2_f0.25   33.974  34.764  34.924  35.054  34.746  35.004  35.105
+  m2_f0.50   33.094  34.409  34.925  35.019  34.369  35.006  35.105
+  m2_f0.75   32.178  34.057  34.925  34.965  34.650  35.008  35.104
+  m2_f1.00   31.233  33.673  34.936  34.904  35.105  35.037  35.101
+  m3_f0.10   34.330  34.917  34.932  35.090  34.917  35.016  35.105
+  m3_f0.25   33.592  34.633  34.942  35.070  34.624  35.026  35.105
+  m3_f0.50   32.355  34.158  34.948  35.044  34.114  35.020  35.105
+  m3_f0.75   31.115  33.711  34.966  35.024  34.552  35.039  35.105
+  m3_f1.00   29.715  33.175  35.009  34.986  35.105  35.073  35.105
+## val: block displaced, right picks, displaced / other slices
+  clean     slice   -  /0.817  whole   -  /1.000  potts   -  /0.991
+  m1_f0.10  slice 0.846/0.813  whole 0.000/1.000  potts 0.386/0.986
+  m1_f0.25  slice 0.850/0.806  whole 0.005/0.995  potts 0.580/0.957
+  m1_f0.50  slice 0.877/0.757  whole 0.245/0.755  potts 0.735/0.893
+  m1_f0.75  slice 0.856/0.694  whole 0.973/0.027  potts 0.786/0.783
+  m1_f1.00  slice 0.817/  -    whole 1.000/  -    potts 0.833/  -  
+  m2_f0.10  slice 0.833/0.815  whole 0.000/0.999  potts 0.597/0.983
+  m2_f0.25  slice 0.842/0.808  whole 0.000/0.961  potts 0.748/0.971
+  m2_f0.50  slice 0.870/0.763  whole 0.079/0.593  potts 0.895/0.908
+  m2_f0.75  slice 0.855/0.700  whole 0.872/0.003  potts 0.943/0.844
+  m2_f1.00  slice 0.817/  -    whole 1.000/  -    potts 0.939/  -  
+  m3_f0.10  slice 0.909/0.816  whole 0.000/1.000  potts 0.668/0.982
+  m3_f0.25  slice 0.929/0.805  whole 0.000/0.984  potts 0.864/0.962
+  m3_f0.50  slice 0.931/0.763  whole 0.097/0.735  potts 0.953/0.906
+  m3_f0.75  slice 0.929/0.699  whole 0.954/0.003  potts 0.983/0.831
+  m3_f1.00  slice 0.912/  -    whole 1.000/  -    potts 0.976/  -  
+## val: block displaced, differences
+  clean     lsm_tb-potts +0.028 [+0.007,+0.055]  lsm_tb-potts_t1 +0.015 [+0.004,+0.029]  lsm_tb-whole -0.001 [-0.003,-0.000]  lsm_tb-primary +0.018 [+0.006,+0.032]  potts-a25 -0.029 [-0.056,-0.009]
+  m1_f0.10  lsm_tb-potts +0.215 [+0.194,+0.239]  lsm_tb-potts_t1 +0.082 [+0.068,+0.097]  lsm_tb-whole +0.204 [+0.192,+0.218]  lsm_tb-primary +0.147 [+0.125,+0.170]  potts-a25 -0.010 [-0.031,+0.006]
+  m1_f0.25  lsm_tb-potts +0.430 [+0.382,+0.478]  lsm_tb-potts_t1 +0.131 [+0.110,+0.153]  lsm_tb-whole +0.510 [+0.481,+0.542]  lsm_tb-primary +0.342 [+0.302,+0.381]  potts-a25 +0.073 [+0.029,+0.119]
+  m1_f0.50  lsm_tb-potts +0.578 [+0.490,+0.656]  lsm_tb-potts_t1 +0.174 [+0.136,+0.209]  lsm_tb-whole +1.009 [+0.963,+1.050]  lsm_tb-primary +0.614 [+0.542,+0.679]  potts-a25 +0.415 [+0.335,+0.505]
+  m1_f0.75  lsm_tb-potts +0.700 [+0.601,+0.798]  lsm_tb-potts_t1 +0.169 [+0.134,+0.204]  lsm_tb-whole +0.590 [+0.557,+0.626]  lsm_tb-primary +0.984 [+0.886,+1.077]  potts-a25 +0.811 [+0.703,+0.924]
+  m1_f1.00  lsm_tb-potts +0.597 [+0.465,+0.733]  lsm_tb-potts_t1 +0.114 [+0.069,+0.162]  lsm_tb-whole -0.014 [-0.024,-0.008]  lsm_tb-primary +1.315 [+1.197,+1.429]  potts-a25 +1.459 [+1.299,+1.615]
+  m2_f0.10  lsm_tb-potts +0.213 [+0.181,+0.251]  lsm_tb-potts_t1 +0.083 [+0.060,+0.111]  lsm_tb-whole +0.274 [+0.255,+0.294]  lsm_tb-primary +0.091 [+0.068,+0.116]  potts-a25 +0.056 [+0.022,+0.086]
+  m2_f0.25  lsm_tb-potts +0.306 [+0.246,+0.362]  lsm_tb-potts_t1 +0.101 [+0.067,+0.139]  lsm_tb-whole +0.736 [+0.692,+0.784]  lsm_tb-primary +0.190 [+0.149,+0.230]  potts-a25 +0.338 [+0.279,+0.403]
+  m2_f0.50  lsm_tb-potts +0.392 [+0.288,+0.503]  lsm_tb-potts_t1 +0.098 [+0.062,+0.138]  lsm_tb-whole +1.635 [+1.551,+1.723]  lsm_tb-primary +0.329 [+0.264,+0.391]  potts-a25 +0.928 [+0.811,+1.044]
+  m2_f0.75  lsm_tb-potts +0.303 [+0.229,+0.381]  lsm_tb-potts_t1 +0.096 [+0.064,+0.131]  lsm_tb-whole +1.000 [+0.908,+1.107]  lsm_tb-primary +0.520 [+0.426,+0.613]  potts-a25 +1.655 [+1.533,+1.772]
+  m2_f1.00  lsm_tb-potts +0.219 [+0.130,+0.316]  lsm_tb-potts_t1 +0.064 [+0.030,+0.101]  lsm_tb-whole -0.010 [-0.016,-0.005]  lsm_tb-primary +0.759 [+0.640,+0.875]  potts-a25 +2.434 [+2.321,+2.551]
+  m3_f0.10  lsm_tb-potts +0.207 [+0.174,+0.244]  lsm_tb-potts_t1 +0.090 [+0.068,+0.111]  lsm_tb-whole +0.325 [+0.303,+0.347]  lsm_tb-primary +0.059 [+0.041,+0.077]  potts-a25 +0.118 [+0.080,+0.155]
+  m3_f0.25  lsm_tb-potts +0.255 [+0.201,+0.305]  lsm_tb-potts_t1 +0.079 [+0.050,+0.112]  lsm_tb-whole +0.783 [+0.741,+0.822]  lsm_tb-primary +0.103 [+0.078,+0.131]  potts-a25 +0.491 [+0.431,+0.553]
+  m3_f0.50  lsm_tb-potts +0.275 [+0.202,+0.346]  lsm_tb-potts_t1 +0.084 [+0.053,+0.118]  lsm_tb-whole +1.747 [+1.664,+1.831]  lsm_tb-primary +0.193 [+0.147,+0.237]  potts-a25 +1.289 [+1.181,+1.391]
+  m3_f0.75  lsm_tb-potts +0.220 [+0.171,+0.274]  lsm_tb-potts_t1 +0.066 [+0.045,+0.091]  lsm_tb-whole +0.981 [+0.918,+1.050]  lsm_tb-primary +0.270 [+0.215,+0.325]  potts-a25 +2.078 [+1.968,+2.181]
+  m3_f1.00  lsm_tb-potts +0.072 [+0.042,+0.105]  lsm_tb-potts_t1 +0.032 [+0.016,+0.051]  lsm_tb-whole -0.003 [-0.007,-0.001]  lsm_tb-primary +0.369 [+0.305,+0.434]  potts-a25 +3.080 [+2.969,+3.188]
+
+## test: 116 subjects, 90 slices each (median); largest difference to the stored scores 3.58e-07
+## test: whole series displaced, one offset from all slices (volf)
+  clean         acc 0.9986 (series 0.9986, T1 displaced 0.9959)  blind 32.434 oracle 32.503 a25 32.593 primary 32.562 lsm_tb 32.592 volf 32.593  lsm_tb-volf -0.001 [-0.002,-0.001]  approx 0.001
+  misalign1     acc 0.9986 (series 0.9986, T1 displaced 0.9959)  blind 29.178 oracle 30.468 a25 30.561 primary 31.293 lsm_tb 32.576 volf 32.592  lsm_tb-volf -0.017 [-0.023,-0.012]  approx 0.001
+  misalign2     acc 0.9986 (series 0.9986, T1 displaced 0.9959)  blind 26.865 oracle 29.796 a25 29.987 primary 31.856 lsm_tb 32.582 volf 32.592  lsm_tb-volf -0.011 [-0.015,-0.007]  approx 0.001
+  misalign3     acc 0.9993 (series 0.9993, T1 displaced 0.9978)  blind 25.562 oracle 29.502 a25 29.506 primary 32.233 lsm_tb 32.589 volf 32.592  lsm_tb-volf -0.004 [-0.006,-0.002]  approx 0.001
+  misalign_f05  acc 1.0000 (series -, T1 displaced 1.0000)  blind 31.145 oracle 31.299 a25 31.306 primary 31.304 lsm_tb 31.323 volf 31.280  lsm_tb-volf +0.043 [+0.032,+0.054]  approx 0.246
+  misalign_f15  acc 1.0000 (series -, T1 displaced 1.0000)  blind 28.189 oracle 30.154 a25 30.276 primary 30.989 lsm_tb 31.328 volf 31.258  lsm_tb-volf +0.070 [+0.048,+0.091]  approx 0.486
+  misalign_f25  acc 1.0000 (series -, T1 displaced 1.0000)  blind 26.417 oracle 29.701 a25 29.823 primary 31.204 lsm_tb 31.331 volf 31.284  lsm_tb-volf +0.047 [+0.031,+0.062]  approx 0.474
+## test: LSM + tie-break
+  clean         acc 0.999 nonzero 0.001 auroc   -    pairs T1<-T2 0.999 T1<-PD 0.998 T2<-T1 1.000 T2<-PD 1.000 PD<-T1 1.000 PD<-T2 1.000
+  misalign1     acc 0.984 nonzero 0.996 auroc 0.999  pairs T1<-T2 0.981 T1<-PD 0.978 T2<-T1 0.984 T2<-PD 0.989 PD<-T1 0.981 PD<-T2 0.989
+  misalign2     acc 0.985 nonzero 1.000 auroc 1.000  pairs T1<-T2 0.983 T1<-PD 0.981 T2<-T1 0.986 T2<-PD 0.989 PD<-T1 0.986 PD<-T2 0.989
+  misalign3     acc 0.998 nonzero 1.000 auroc 1.000  pairs T1<-T2 0.998 T1<-PD 0.996 T2<-T1 0.999 T2<-PD 1.000 PD<-T1 0.998 PD<-T2 1.000
+  rician/sev    acc 0.993 nonzero 0.007 auroc 0.502  pairs T1<-T2 0.995 T1<-PD 0.987 T2<-T1 0.990 T2<-PD 0.996 PD<-T1 0.991 PD<-T2 0.998
+  motion/sev    acc 0.972 nonzero 0.028 auroc 0.524  pairs T1<-T2 0.958 T1<-PD 0.967 T2<-T1 0.965 T2<-PD 0.991 PD<-T1 0.958 PD<-T2 0.990
+  bias/sev      acc 0.999 nonzero 0.001 auroc 0.500  pairs T1<-T2 0.999 T1<-PD 0.998 T2<-T1 1.000 T2<-PD 1.000 PD<-T1 1.000 PD<-T2 1.000
+  ghosting/sev  acc 0.971 nonzero 0.029 auroc 0.522  pairs T1<-T2 0.976 T1<-PD 0.955 T2<-T1 0.947 T2<-PD 0.992 PD<-T1 0.959 PD<-T2 0.996
+  rician/mod    acc 0.995 nonzero 0.005 auroc 0.501  pairs T1<-T2 0.995 T1<-PD 0.993 T2<-T1 0.992 T2<-PD 0.998 PD<-T1 0.994 PD<-T2 1.000
+  motion/mod    acc 0.996 nonzero 0.004 auroc 0.501  pairs T1<-T2 0.994 T1<-PD 0.994 T2<-T1 0.994 T2<-PD 0.999 PD<-T1 0.995 PD<-T2 0.999
+  bias/mod      acc 0.999 nonzero 0.001 auroc 0.500  pairs T1<-T2 0.999 T1<-PD 0.998 T2<-T1 1.000 T2<-PD 1.000 PD<-T1 1.000 PD<-T2 1.000
+  ghosting/mod  acc 0.992 nonzero 0.008 auroc 0.504  pairs T1<-T2 0.992 T1<-PD 0.986 T2<-T1 0.988 T2<-PD 0.997 PD<-T1 0.987 PD<-T2 0.999
+  misalign_f05  acc 0.991 nonzero 0.315 auroc 0.834  pairs T1<-T2 0.991 T1<-PD 0.989 T2<-T1 0.992 T2<-PD 0.989 PD<-T1 0.996 PD<-T2 0.989
+  misalign_f15  acc 0.989 nonzero 1.000 auroc 1.000  pairs T1<-T2 0.988 T1<-PD 0.988 T2<-T1 0.989 T2<-PD 0.989 PD<-T1 0.992 PD<-T2 0.989
+  misalign_f25  acc 1.000 nonzero 1.000 auroc 1.000  pairs T1<-T2 1.000 T1<-PD 1.000 T2<-T1 1.000 T2<-PD 1.000 PD<-T1 0.999 PD<-T2 1.000
+## test: T1 displaced
+  misalign1     acc 0.982 blind 33.34 oracle 34.05 a25 34.32 primary 34.75 lsm_tb 35.10 volf 35.11  lsm_tb-blind +1.763 [+1.659,+1.869]  lsm_tb-oracle +1.049 [+0.994,+1.106]  lsm_tb-a25 +0.784 [+0.739,+0.829]  lsm_tb-primary +0.351 [+0.317,+0.384]  lsm_tb-volf -0.007 [-0.009,-0.005]
+  misalign2     acc 0.986 blind 31.24 oracle 33.44 a25 33.68 primary 34.91 lsm_tb 35.10 volf 35.11  lsm_tb-blind +3.864 [+3.662,+4.078]  lsm_tb-oracle +1.659 [+1.587,+1.730]  lsm_tb-a25 +1.419 [+1.354,+1.483]  lsm_tb-primary +0.193 [+0.162,+0.226]  lsm_tb-volf -0.003 [-0.004,-0.001]
+  misalign3     acc 0.999 blind 29.76 oracle 33.07 a25 33.20 primary 34.99 lsm_tb 35.11 volf 35.11  lsm_tb-blind +5.343 [+5.094,+5.606]  lsm_tb-oracle +2.033 [+1.958,+2.110]  lsm_tb-a25 +1.905 [+1.828,+1.981]  lsm_tb-primary +0.112 [+0.093,+0.130]  lsm_tb-volf +0.001 [-0.001,+0.003]
+  misalign_f05  acc 0.994 blind 34.52 oracle 34.65 a25 34.81 primary 34.83 lsm_tb 34.86 volf 34.83  lsm_tb-blind +0.341 [+0.317,+0.364]  lsm_tb-oracle +0.210 [+0.187,+0.233]  lsm_tb-a25 +0.046 [+0.040,+0.053]  lsm_tb-primary +0.028 [+0.020,+0.035]  lsm_tb-volf +0.024 [+0.016,+0.032]
+  misalign_f15  acc 0.990 blind 32.54 oracle 33.81 a25 34.03 primary 34.71 lsm_tb 34.86 volf 34.83  lsm_tb-blind +2.325 [+2.202,+2.456]  lsm_tb-oracle +1.055 [+1.012,+1.100]  lsm_tb-a25 +0.831 [+0.794,+0.868]  lsm_tb-primary +0.147 [+0.121,+0.174]  lsm_tb-volf +0.027 [+0.013,+0.041]
+  misalign_f25  acc 1.000 blind 30.73 oracle 33.32 a25 33.50 primary 34.82 lsm_tb 34.86 volf 34.85  lsm_tb-blind +4.135 [+3.934,+4.349]  lsm_tb-oracle +1.541 [+1.486,+1.596]  lsm_tb-a25 +1.363 [+1.311,+1.416]  lsm_tb-primary +0.044 [+0.028,+0.059]  lsm_tb-volf +0.015 [+0.005,+0.025]
+## test: wrong anchor
+  misalign1     blind 29.18 a25 26.91 lsm_tb 26.03  lsm_tb-blind -3.147 [-3.242,-3.052]
+  misalign2     blind 26.87 a25 22.99 lsm_tb 22.58  lsm_tb-blind -4.285 [-4.368,-4.200]
+  misalign3     blind 25.56 a25 21.40 lsm_tb 20.98  lsm_tb-blind -4.577 [-4.645,-4.507]
+  misalign_f05  blind 31.14 a25 30.90 lsm_tb 29.88  lsm_tb-blind -1.261 [-1.318,-1.205]
+  misalign_f15  blind 28.19 a25 24.81 lsm_tb 24.30  lsm_tb-blind -3.892 [-3.987,-3.798]
+  misalign_f25  blind 26.42 a25 22.27 lsm_tb 21.87  lsm_tb-blind -4.550 [-4.628,-4.471]
+## test: by target
+  clean         T1 blind 27.54 oracle 27.59 a25 27.52 primary 27.52 lsm_tb 27.52 volf 27.52  T2 blind 33.47 oracle 33.55 a25 33.75 primary 33.67 lsm_tb 33.74 volf 33.75  PD blind 36.29 oracle 36.37 a25 36.51 primary 36.50 lsm_tb 36.51 volf 36.51
+  misalign1     T1 blind 26.32 oracle 27.06 a25 27.09 primary 27.41 lsm_tb 27.52 volf 27.52  T2 blind 28.91 oracle 30.63 a25 30.78 primary 31.86 lsm_tb 33.72 volf 33.74  PD blind 32.30 oracle 33.72 a25 33.81 primary 34.61 lsm_tb 36.50 volf 36.51
+  misalign2     T1 blind 24.93 oracle 26.92 a25 26.80 primary 27.52 lsm_tb 27.52 volf 27.52  T2 blind 25.93 oracle 29.69 a25 30.02 primary 32.38 lsm_tb 33.73 volf 33.74  PD blind 29.73 oracle 32.77 a25 33.13 primary 35.67 lsm_tb 36.50 volf 36.51
+  misalign3     T1 blind 23.98 oracle 26.86 a25 26.59 primary 27.52 lsm_tb 27.52 volf 27.52  T2 blind 24.44 oracle 29.30 a25 29.39 primary 33.04 lsm_tb 33.74 volf 33.74  PD blind 28.27 oracle 32.35 a25 32.54 primary 36.14 lsm_tb 36.51 volf 36.51
+  rician/sev    T1 blind 27.26 oracle 27.29 a25 27.24 primary 27.24 lsm_tb 27.24  T2 blind 31.70 oracle 31.81 a25 32.07 primary 31.80 lsm_tb 32.07  PD blind 34.98 oracle 34.97 a25 35.35 primary 35.30 lsm_tb 35.34
+  motion/sev    T1 blind 26.92 oracle 27.21 a25 27.01 primary 27.01 lsm_tb 27.01  T2 blind 30.38 oracle 30.94 a25 31.09 primary 30.79 lsm_tb 31.08  PD blind 33.55 oracle 33.89 a25 34.07 primary 34.03 lsm_tb 34.06
+  bias/sev      T1 blind 27.32 oracle 27.32 a25 27.33 primary 27.33 lsm_tb 27.33  T2 blind 32.76 oracle 32.87 a25 32.97 primary 32.82 lsm_tb 32.97  PD blind 35.04 oracle 35.65 a25 35.32 primary 35.30 lsm_tb 35.32
+  ghosting/sev  T1 blind 27.39 oracle 27.33 a25 27.41 primary 27.41 lsm_tb 27.41  T2 blind 32.20 oracle 32.23 a25 32.62 primary 32.35 lsm_tb 32.60  PD blind 35.21 oracle 35.20 a25 35.60 primary 35.48 lsm_tb 35.58
+  rician/mod    T1 blind 27.39 oracle 27.42 a25 27.38 primary 27.38 lsm_tb 27.38  T2 blind 32.33 oracle 32.40 a25 32.66 primary 32.33 lsm_tb 32.66  PD blind 35.50 oracle 35.52 a25 35.83 primary 35.80 lsm_tb 35.83
+  motion/mod    T1 blind 27.31 oracle 27.39 a25 27.34 primary 27.34 lsm_tb 27.34  T2 blind 31.93 oracle 32.07 a25 32.30 primary 32.16 lsm_tb 32.30  PD blind 34.77 oracle 34.88 a25 35.14 primary 35.12 lsm_tb 35.14
+  bias/mod      T1 blind 27.43 oracle 27.43 a25 27.43 primary 27.43 lsm_tb 27.43  T2 blind 33.04 oracle 33.16 a25 33.29 primary 33.17 lsm_tb 33.28  PD blind 35.67 oracle 35.94 a25 35.93 primary 35.91 lsm_tb 35.92
+  ghosting/mod  T1 blind 27.48 oracle 27.45 a25 27.48 primary 27.48 lsm_tb 27.48  T2 blind 32.79 oracle 32.83 a25 33.13 primary 32.95 lsm_tb 33.12  PD blind 35.73 oracle 35.76 a25 36.05 primary 36.00 lsm_tb 36.04
+  misalign_f05  T1 blind 27.17 oracle 27.31 a25 27.26 primary 27.26 lsm_tb 27.25 volf 27.26  T2 blind 31.65 oracle 31.79 a25 31.84 primary 31.82 lsm_tb 31.87 volf 31.76  PD blind 34.62 oracle 34.79 a25 34.82 primary 34.83 lsm_tb 34.84 volf 34.82
+  misalign_f15  T1 blind 25.73 oracle 27.02 a25 26.99 primary 27.25 lsm_tb 27.26 volf 27.26  T2 blind 27.65 oracle 30.18 a25 30.38 primary 31.43 lsm_tb 31.87 volf 31.70  PD blind 31.18 oracle 33.26 a25 33.46 primary 34.28 lsm_tb 34.85 volf 34.82
+  misalign_f25  T1 blind 24.59 oracle 26.92 a25 26.75 primary 27.26 lsm_tb 27.26 volf 27.26  T2 blind 25.45 oracle 29.56 a25 29.79 primary 31.63 lsm_tb 31.88 volf 31.76  PD blind 29.21 oracle 32.62 a25 32.93 primary 34.71 lsm_tb 34.85 volf 34.83
+## test: block displaced, PSNR, all slices
+  scene       blind     a25   slice primary   whole   potts  lsm_tb
+  clean      32.434  32.593  31.976  32.562  32.593  32.541  32.591
+  m1_f0.10   32.108  32.385  31.976  32.430  32.384  32.341  32.590
+  m1_f0.25   31.717  32.119  31.977  32.251  32.110  32.182  32.589
+  m1_f0.50   30.933  31.587  31.977  31.952  31.593  32.005  32.587
+  m1_f0.75   30.168  31.093  31.976  31.608  32.027  31.922  32.584
+  m1_f1.00   29.178  30.561  31.983  31.293  32.593  31.992  32.576
+  m2_f0.10   31.875  32.325  31.977  32.493  32.317  32.355  32.591
+  m2_f0.25   31.176  31.976  31.977  32.402  31.914  32.251  32.590
+  m2_f0.50   29.837  31.298  31.979  32.255  30.909  32.175  32.588
+  m2_f0.75   28.500  30.671  31.981  32.080  31.657  32.217  32.587
+  m2_f1.00   26.865  29.987  31.995  31.856  32.593  32.290  32.582
+  m3_f0.10   31.748  32.282  31.999  32.530  32.282  32.386  32.590
+  m3_f0.25   30.850  31.856  32.028  32.473  31.817  32.294  32.591
+  m3_f0.50   29.247  31.072  32.068  32.406  30.896  32.287  32.590
+  m3_f0.75   27.546  30.319  32.134  32.314  31.641  32.344  32.589
+  m3_f1.00   25.562  29.506  32.305  32.233  32.593  32.487  32.589
+## test: block displaced, PSNR, displaced slices
+  scene       blind     a25   slice primary   whole   potts  lsm_tb
+  m1_f0.10   29.253  30.603  32.103  31.329  30.605  31.046  32.650
+  m1_f0.25   29.252  30.415  31.884  31.074  30.430  31.139  32.379
+  m1_f0.50   29.187  30.342  31.933  31.118  30.994  31.540  32.335
+  m1_f0.75   29.288  30.463  31.973  31.170  32.374  31.791  32.441
+  m1_f1.00   29.178  30.561  31.983  31.293  32.593  31.992  32.576
+  m2_f0.10   26.914  29.931  32.021  31.842  29.933  30.870  32.541
+  m2_f0.25   27.098  29.874  31.913  31.725  29.893  31.554  32.388
+  m2_f0.50   27.041  29.795  31.952  31.745  30.248  31.938  32.364
+  m2_f0.75   27.057  29.889  31.973  31.781  32.079  32.171  32.433
+  m2_f1.00   26.865  29.987  31.995  31.856  32.593  32.290  32.582
+  m3_f0.10   25.661  29.523  32.327  32.245  29.524  31.329  32.569
+  m3_f0.25   25.840  29.438  32.161  32.057  29.448  31.847  32.428
+  m3_f0.50   25.823  29.311  32.120  32.014  29.744  32.147  32.339
+  m3_f0.75   25.795  29.428  32.198  32.105  32.245  32.364  32.445
+  m3_f1.00   25.562  29.506  32.305  32.233  32.593  32.487  32.589
+## test: block displaced, PSNR, the other slices
+  scene       blind     a25   slice primary   whole   potts  lsm_tb
+  clean      32.434  32.593  31.976  32.562  32.593  32.541  32.591
+  m1_f0.10   32.428  32.584  31.962  32.554  32.583  32.486  32.583
+  m1_f0.25   32.498  32.658  32.006  32.623  32.642  32.513  32.656
+  m1_f0.50   32.693  32.841  32.021  32.793  32.197  32.473  32.840
+  m1_f0.75   32.862  33.024  31.986  32.949  30.966  32.321  33.022
+  m2_f0.10   32.441  32.598  31.972  32.567  32.589  32.524  32.597
+  m2_f0.25   32.498  32.657  31.997  32.622  32.569  32.477  32.655
+  m2_f0.50   32.662  32.815  32.006  32.770  31.576  32.415  32.814
+  m2_f0.75   32.905  33.057  32.004  32.991  30.372  32.359  33.055
+  m3_f0.10   32.437  32.595  31.962  32.562  32.594  32.505  32.593
+  m3_f0.25   32.486  32.646  31.985  32.609  32.591  32.440  32.644
+  m3_f0.50   32.688  32.843  32.016  32.800  32.055  32.427  32.842
+  m3_f0.75   32.870  33.029  31.940  32.951  29.803  32.284  33.027
+## test: block displaced, PSNR, T1 displaced, all slices
+  scene       blind     a25   slice primary   whole   potts  lsm_tb
+  clean      34.849  35.107  34.929  35.094  35.106  35.076  35.107
+  m1_f0.10   34.699  35.028  34.929  35.062  35.027  35.006  35.106
+  m1_f0.25   34.505  34.929  34.929  35.015  34.928  34.975  35.106
+  m1_f0.50   34.106  34.713  34.930  34.938  34.705  34.955  35.105
+  m1_f0.75   33.760  34.536  34.929  34.847  34.883  34.947  35.105
+  m1_f1.00   33.336  34.315  34.932  34.749  35.106  34.974  35.099
+  m2_f0.10   34.477  34.962  34.929  35.076  34.960  35.006  35.107
+  m2_f0.25   34.006  34.774  34.930  35.056  34.754  35.000  35.106
+  m2_f0.50   33.103  34.419  34.931  35.018  34.366  34.988  35.106
+  m2_f0.75   32.199  34.072  34.932  34.970  34.645  35.021  35.106
+  m2_f1.00   31.239  33.684  34.941  34.910  35.106  35.022  35.103
+  m3_f0.10   34.320  34.912  34.936  35.088  34.912  35.007  35.106
+  m3_f0.25   33.620  34.650  34.942  35.071  34.642  35.017  35.107
+  m3_f0.50   32.388  34.180  34.954  35.052  34.141  35.023  35.106
+  m3_f0.75   31.151  33.731  34.969  35.031  34.543  35.036  35.106
+  m3_f1.00   29.763  33.201  35.009  34.995  35.107  35.068  35.106
+## test: block displaced, right picks, displaced / other slices
+  clean     slice   -  /0.821  whole   -  /0.999  potts   -  /0.982
+  m1_f0.10  slice 0.837/0.819  whole 0.002/0.998  potts 0.419/0.970
+  m1_f0.25  slice 0.852/0.811  whole 0.005/0.995  potts 0.591/0.955
+  m1_f0.50  slice 0.874/0.767  whole 0.284/0.722  potts 0.740/0.892
+  m1_f0.75  slice 0.857/0.710  whole 0.972/0.029  potts 0.785/0.793
+  m1_f1.00  slice 0.821/  -    whole 0.999/  -    potts 0.827/  -  
+  m2_f0.10  slice 0.848/0.817  whole 0.000/0.996  potts 0.563/0.975
+  m2_f0.25  slice 0.860/0.808  whole 0.000/0.963  potts 0.764/0.951
+  m2_f0.50  slice 0.875/0.766  whole 0.087/0.547  potts 0.875/0.894
+  m2_f0.75  slice 0.858/0.706  whole 0.873/0.003  potts 0.927/0.825
+  m2_f1.00  slice 0.821/  -    whole 0.999/  -    potts 0.915/  -  
+  m3_f0.10  slice 0.921/0.817  whole 0.000/0.998  potts 0.701/0.972
+  m3_f0.25  slice 0.918/0.810  whole 0.000/0.981  potts 0.858/0.944
+  m3_f0.50  slice 0.933/0.766  whole 0.118/0.716  potts 0.945/0.894
+  m3_f0.75  slice 0.925/0.700  whole 0.931/0.005  potts 0.975/0.815
+  m3_f1.00  slice 0.911/  -    whole 0.999/  -    potts 0.968/  -  
+## test: block displaced, differences
+  clean     lsm_tb-potts +0.050 [+0.026,+0.078]  lsm_tb-potts_t1 +0.030 [+0.017,+0.044]  lsm_tb-whole -0.001 [-0.003,-0.001]  lsm_tb-primary +0.029 [+0.016,+0.044]  potts-a25 -0.052 [-0.079,-0.028]
+  m1_f0.10  lsm_tb-potts +0.249 [+0.220,+0.279]  lsm_tb-potts_t1 +0.100 [+0.086,+0.115]  lsm_tb-whole +0.206 [+0.196,+0.217]  lsm_tb-primary +0.159 [+0.140,+0.179]  potts-a25 -0.044 [-0.072,-0.019]
+  m1_f0.25  lsm_tb-potts +0.407 [+0.372,+0.444]  lsm_tb-potts_t1 +0.131 [+0.113,+0.149]  lsm_tb-whole +0.479 [+0.461,+0.497]  lsm_tb-primary +0.339 [+0.310,+0.366]  potts-a25 +0.064 [+0.029,+0.097]
+  m1_f0.50  lsm_tb-potts +0.582 [+0.519,+0.645]  lsm_tb-potts_t1 +0.151 [+0.125,+0.177]  lsm_tb-whole +0.994 [+0.958,+1.030]  lsm_tb-primary +0.634 [+0.585,+0.681]  potts-a25 +0.418 [+0.351,+0.486]
+  m1_f0.75  lsm_tb-potts +0.663 [+0.591,+0.734]  lsm_tb-potts_t1 +0.159 [+0.135,+0.183]  lsm_tb-whole +0.557 [+0.536,+0.578]  lsm_tb-primary +0.976 [+0.907,+1.042]  potts-a25 +0.829 [+0.740,+0.919]
+  m1_f1.00  lsm_tb-potts +0.584 [+0.474,+0.696]  lsm_tb-potts_t1 +0.125 [+0.089,+0.164]  lsm_tb-whole -0.017 [-0.023,-0.012]  lsm_tb-primary +1.283 [+1.196,+1.368]  potts-a25 +1.431 [+1.306,+1.555]
+  m2_f0.10  lsm_tb-potts +0.236 [+0.204,+0.271]  lsm_tb-potts_t1 +0.101 [+0.081,+0.121]  lsm_tb-whole +0.274 [+0.259,+0.290]  lsm_tb-primary +0.098 [+0.081,+0.117]  potts-a25 +0.029 [-0.003,+0.060]
+  m2_f0.25  lsm_tb-potts +0.339 [+0.281,+0.400]  lsm_tb-potts_t1 +0.107 [+0.081,+0.134]  lsm_tb-whole +0.676 [+0.647,+0.707]  lsm_tb-primary +0.188 [+0.157,+0.219]  potts-a25 +0.275 [+0.215,+0.336]
+  m2_f0.50  lsm_tb-potts +0.413 [+0.336,+0.490]  lsm_tb-potts_t1 +0.118 [+0.087,+0.151]  lsm_tb-whole +1.679 [+1.616,+1.741]  lsm_tb-primary +0.333 [+0.285,+0.384]  potts-a25 +0.877 [+0.789,+0.967]
+  m2_f0.75  lsm_tb-potts +0.370 [+0.300,+0.442]  lsm_tb-potts_t1 +0.085 [+0.062,+0.109]  lsm_tb-whole +0.930 [+0.875,+0.986]  lsm_tb-primary +0.507 [+0.436,+0.578]  potts-a25 +1.547 [+1.452,+1.639]
+  m2_f1.00  lsm_tb-potts +0.292 [+0.214,+0.373]  lsm_tb-potts_t1 +0.081 [+0.052,+0.112]  lsm_tb-whole -0.011 [-0.015,-0.007]  lsm_tb-primary +0.725 [+0.634,+0.816]  potts-a25 +2.303 [+2.203,+2.401]
+  m3_f0.10  lsm_tb-potts +0.204 [+0.170,+0.239]  lsm_tb-potts_t1 +0.099 [+0.077,+0.121]  lsm_tb-whole +0.308 [+0.294,+0.323]  lsm_tb-primary +0.061 [+0.045,+0.078]  potts-a25 +0.103 [+0.068,+0.139]
+  m3_f0.25  lsm_tb-potts +0.297 [+0.245,+0.349]  lsm_tb-potts_t1 +0.089 [+0.067,+0.113]  lsm_tb-whole +0.774 [+0.745,+0.804]  lsm_tb-primary +0.118 [+0.095,+0.142]  potts-a25 +0.438 [+0.379,+0.494]
+  m3_f0.50  lsm_tb-potts +0.303 [+0.246,+0.361]  lsm_tb-potts_t1 +0.084 [+0.062,+0.107]  lsm_tb-whole +1.694 [+1.635,+1.752]  lsm_tb-primary +0.184 [+0.148,+0.220]  potts-a25 +1.214 [+1.138,+1.295]
+  m3_f0.75  lsm_tb-potts +0.245 [+0.200,+0.292]  lsm_tb-potts_t1 +0.071 [+0.053,+0.089]  lsm_tb-whole +0.949 [+0.899,+0.997]  lsm_tb-primary +0.275 [+0.231,+0.322]  potts-a25 +2.025 [+1.945,+2.101]
+  m3_f1.00  lsm_tb-potts +0.102 [+0.075,+0.131]  lsm_tb-potts_t1 +0.038 [+0.025,+0.053]  lsm_tb-whole -0.004 [-0.006,-0.002]  lsm_tb-primary +0.356 [+0.306,+0.405]  potts-a25 +2.981 [+2.902,+3.062]
+## example item: {"item": 2570, "k_is_affected": true, "misalign2": {"off_good": 2.0, "pmax_good": 1.0, "pcen_good": 0.0, "psnr_lsm_good": 38.049747467041016, "shift": -2.0, "a25": 37.07569122314453, "hyb": 38.04815673828125, "blind": 34.45198059082031}, "rician/sev": {"off_good": 0.0, "pmax_good": 1.0, "pcen_good": 1.0, "psnr_lsm_good": 37.749778747558594, "shift": 0.0, "a25": 37.750118255615234, "hyb": 37.750118255615234, "blind": 37.522701263427734}, "motion/sev": {"off_good": 0.0, "pmax_good": 1.0, "pcen_good": 1.0, "psnr_lsm_good": 37.546630859375, "shift": 0.0, "a25": 37.54341125488281, "hyb": 37.54341125488281, "blind": 37.11063766479492}}
+
+CRITERIA (a) True clean 0.9986 misalign1 0.9986 misalign2 0.9986 misalign3 0.9993  (b) True m1_f0.10 m1_f0.25 m1_f0.50 m2_f0.10 m2_f0.25 m2_f0.50 m3_f0.10 m3_f0.25 m3_f0.50
+
+FULL_MI_OK

@@ -74,7 +74,8 @@ def main():
             o = L[key + "off_" + t].astype(np.int64)
             tie = L[key + "pmax_" + t].astype(float) - L[key + "pcen_" + t].astype(float) <= TIE
             off[t] = np.where((o != 0) & tie, 0, o)
-        out = {(m, v): [] for m in nets for v in ("alone",) + SIDES}
+        sides = SIDES[:1] if mis else SIDES         # misalignment is reported with the right anchor only
+        out = {(m, v): [] for m in nets for v in ("alone",) + sides}
         at = 0
         for x, y, target, mask, r, k, shift in DataLoader(ds, a.batch_size, num_workers=a.num_workers):
             b = len(k)
@@ -93,7 +94,7 @@ def main():
                     q = net(x2, target)[0].float()[:, 0]
                 base = psnr(q, ar)
                 out[m, "alone"].append(base.cpu())
-                for t, oth in (("good", k), ("bad", 1 - k)):
+                for t, oth in (("good", k), ("bad", 1 - k))[:len(sides)]:
                     o = torch.from_numpy(off[t][pos]).to(dev)
                     v = base.clone()
                     s = torch.nonzero(o != 0)[:, 0]
@@ -110,7 +111,7 @@ def main():
             lsm = z[m, "good"] if mis else 0.5 * (z[m, "good"] + z[m, "bad"])
             res[name][m] = {"alone": float(z[m, "alone"].mean()), "lsm": float(lsm.mean()),
                             "lsm-alone": boot_ci(lsm - z[m, "alone"], subj)}
-            npz.update({f"{key}{m}|{v}": z[m, v].astype(np.float32) for v in ("alone",) + SIDES})
+            npz.update({f"{key}{m}|{v}": z[m, v].astype(np.float32) for v in ("alone",) + sides})
         res[name]["check_nafnet_blind"] = float(np.abs(
             z["nafnet32_task2b_blind_seed0", "alone"] - H[key + "psnr_blind"]).max()) \
             if "nafnet32_task2b_blind_seed0" in nets else None

@@ -454,18 +454,49 @@ ga = [seeds[s][f"misalign{i}"]["guess_acc"] for s in seeds for i in (1, 2, 3)]
 chk("text: guess accuracy over seeds, min", "0.50", min(ga), SRC_SD)
 chk("text: guess accuracy over seeds, max", "0.51", max(ga), SRC_SD)
 
-# Robustness: second seed of the correction
+# Robustness: seeds of the correction (matcher seeds 0-2, a25 seeds 0-1)
+SD = json.loads(read("lsm_seeds.json"))
+SRC_SEED = "results/v2/lsm_seeds.json"
+SP, S15 = SD["pairs"], SD["mean15"]
+MIS3 = ("misalign1", "misalign2", "misalign3")
+PAIRS = [f"l{i}_a{j}" for j in (0, 1) for i in (0, 1, 2)]
+chk_true("text: six pairs of seeds, 15 conditions each",
+         sorted(SP) == sorted(PAIRS) and all(len(SP[p]["lsm"]) == 15 for p in PAIRS), str(len(SP)), SRC_SEED)
+say("Over matcher seeds 0--2 the gain over a25 is $+2.01$ / $+2.59$ / $+3.08$ dB at 1 / 2 / 3 slices")
+
+
+def _d(p, k, ref):
+    return SP[p]["lsm"][k]["diff"]["lsm_tb-" + ref]
+
+
+for k, p_ in zip(MIS3, ("2.01", "2.59", "3.08")):
+    chk(f"text: gain over a25, mean of matcher seeds, {k}", p_, st.mean(_d(p, k, "a25")[0] for p in PAIRS[:3]), SRC_SEED)
+_sd = max(st.stdev([SP[p]["lsm"][k]["psnr"]["lsm_tb"] for p in PAIRS[:3]]) for k in SP["l0_a0"]["lsm"])
+say("with an SD of the PSNR of at most 0.004 dB in every condition")
+chk_true("text: SD over matcher seeds <= 0.004 dB everywhere", _sd <= 0.004, f"{_sd:.4f}", SRC_SEED)
+say("changes these gains by at most 0.02 dB and the mean of gated MI over the 15 conditions by 0.01 dB")
+_dg = max(abs(_d(f"l{i}_a1", k, "a25")[0] - _d(f"l{i}_a0", k, "a25")[0]) for i in (0, 1, 2) for k in MIS3)
+chk_true("text: a25 seed changes the gains by <= 0.02 dB", _dg <= 0.02, f"{_dg:.4f}", SRC_SEED)
+chk("text: a25 seed changes the mean of gated MI", "0.01", S15["l0_a1"]["primary"] - S15["l0_a0"]["primary"], SRC_SEED)
 S1 = read("hybrid_gate2_seed1.txt")
-SRC_S1 = "results/v2/hybrid_gate2_seed1.txt"
-S1A = diff_block(S1, "test primary-a25")
-PA = diff_block(G2, "test primary-a25")
-_dg = max(abs(S1A[k][0] - PA[k][0]) for k in ("m1", "m2", "m3"))
-chk_true("text: seed-1 gains over a25 within 0.04 dB of seed 0", _dg <= 0.045, f"{_dg:.3f}", SRC_S1)
-say("the same gains over a25 within 0.04 dB at 1 / 2 / 3 slices")
 si = S1.index("## test: PSNR")
-S1T = table(S1[si:], 2)
 hdr_cols = S1[si:].splitlines()[1].split()[1:]
-chk("text: seed-1 conf gate mean", "31.66", S1T["mean(15)"][hdr_cols.index("primary")], SRC_S1)
+chk_true("text: gated MI with a25 seed 1 agrees with hybrid_gate2_seed1.txt",
+         abs(table(S1[si:], 2)["mean(15)"][hdr_cols.index("primary")] - S15["l0_a1"]["primary"]) <= 0.0006,
+         f"{S15['l0_a1']['primary']:.4f}", "results/v2/hybrid_gate2_seed1.txt")
+NINE = [f"m{m}_f{f}" for m in (1, 2, 3) for f in ("0.10", "0.25", "0.50")]
+_mb = [min(SP[p]["block"][s]["lsm_tb-potts"][0], SP[p]["block"][s]["lsm_tb-primary"][0]) for p in PAIRS for s in NINE]
+_lb = [min(SP[p]["block"][s]["lsm_tb-potts"][1], SP[p]["block"][s]["lsm_tb-primary"][1]) for p in PAIRS for s in NINE]
+say("In all six pairs of seeds the matcher beats the better MI policy, by at least 0.055 dB, "
+    "when at most half of the series is displaced")
+chk_true("text: margin over the better MI policy >= 0.055 dB, CI above 0, all pairs",
+         0.055 <= min(_mb) < 0.056 and min(_lb) > 0, f"{min(_mb):.4f}", SRC_SEED)
+say("It beats gated MI in every condition in five pairs; in the sixth, the CI of the margin at an offset "
+    "of 0.5 slice ($+0.008$ dB) includes zero")
+_no = [(p, k) for p in PAIRS for k in SP[p]["lsm"] if _d(p, k, "primary")[1] <= 0]
+chk_true("text: one pair and one condition where the CI includes 0", _no == [("l2_a1", "misalign_f05")], str(_no), SRC_SEED)
+chk("text: that margin", "0.008", _d("l2_a1", "misalign_f05", "primary")[0], SRC_SEED)
+say("the Restormer networks were trained with one seed, and a25 with two")
 
 # Robustness: Restormer
 RG = read("v2_restormer_gating.txt")

@@ -230,9 +230,23 @@ ok   text: tau over seeds, min                                  paper   0.253  f
 ok   text: tau over seeds, max                                  paper   0.257  file    0.2571  results/v2/v2_s0_test_tables.txt + gating_test_seed{1,2}.json
 ok   text: guess accuracy over seeds, min                       paper    0.50  file    0.5040  results/v2/v2_s0_test_tables.txt + gating_test_seed{1,2}.json
 ok   text: guess accuracy over seeds, max                       paper    0.51  file    0.5086  results/v2/v2_s0_test_tables.txt + gating_test_seed{1,2}.json
-ok   text: seed-1 gains over a25 within 0.04 dB of seed 0       paper    true  file     0.040  results/v2/hybrid_gate2_seed1.txt
-ok   phrase: the same gains over a25 within 0.04 dB at 1 / 2    paper    true  file     found  paper/main.tex
-ok   text: seed-1 conf gate mean                                paper   31.66  file   31.6620  results/v2/hybrid_gate2_seed1.txt
+ok   text: six pairs of seeds, 15 conditions each               paper    true  file         6  results/v2/lsm_seeds.json
+ok   phrase: Over matcher seeds 0--2 the gain over a25 is $+2   paper    true  file     found  paper/main.tex
+ok   text: gain over a25, mean of matcher seeds, misalign1      paper    2.01  file    2.0131  results/v2/lsm_seeds.json
+ok   text: gain over a25, mean of matcher seeds, misalign2      paper    2.59  file    2.5929  results/v2/lsm_seeds.json
+ok   text: gain over a25, mean of matcher seeds, misalign3      paper    3.08  file    3.0818  results/v2/lsm_seeds.json
+ok   phrase: with an SD of the PSNR of at most 0.004 dB in ev   paper    true  file     found  paper/main.tex
+ok   text: SD over matcher seeds <= 0.004 dB everywhere         paper    true  file    0.0039  results/v2/lsm_seeds.json
+ok   phrase: changes these gains by at most 0.02 dB and the m   paper    true  file     found  paper/main.tex
+ok   text: a25 seed changes the gains by <= 0.02 dB             paper    true  file    0.0123  results/v2/lsm_seeds.json
+ok   text: a25 seed changes the mean of gated MI                paper    0.01  file    0.0116  results/v2/lsm_seeds.json
+ok   text: gated MI with a25 seed 1 agrees with hybrid_gate2_seed1.txt paper    true  file   31.6621  results/v2/hybrid_gate2_seed1.txt
+ok   phrase: In all six pairs of seeds the matcher beats the    paper    true  file     found  paper/main.tex
+ok   text: margin over the better MI policy >= 0.055 dB, CI above 0, all pairs paper    true  file    0.0551  results/v2/lsm_seeds.json
+ok   phrase: It beats gated MI in every condition in five pai   paper    true  file     found  paper/main.tex
+ok   text: one pair and one condition where the CI includes 0   paper    true  file [('l2_a1', 'misalign_f05')]  results/v2/lsm_seeds.json
+ok   text: that margin                                          paper   0.008  file    0.0079  results/v2/lsm_seeds.json
+ok   phrase: the Restormer networks were trained with one see   paper    true  file     found  paper/main.tex
 ok   text: Restormer blind clean                                paper   33.18  file   33.1800  results/v2/v2_restormer_gating.txt (test)
 ok   text: Restormer oracle clean                               paper   33.27  file   33.2710  results/v2/v2_restormer_gating.txt (test)
 ok   text: Restormer oracle gain misalign1                      paper    1.55  file    1.5530  results/v2/v2_restormer_gating.txt (test)
@@ -570,6 +584,6 @@ ok   text: oracle-blind misalign3                               paper    3.94  f
 ok   phrase: A per-pixel uncertainty calibrated on clean data   paper    true  file     found  paper/main.tex
 ok   phrase: (blind network, clean: 36.29, 33.47 and 27.54 dB   paper    true  file     found  paper/main.tex
 
-571 numbers checked, 0 mismatches.
+585 numbers checked, 0 mismatches.
 Rounding ties (file value within 1e-6 of half a printed unit; checked by eye): tab:grid Motion oracle ssim_avg; text: gate threshold on the MI margin
 Every checked number has a source file in the repo.

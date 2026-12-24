@@ -100,6 +100,14 @@ Fixed on 2026-12-10 (in the repo and on Overleaf; the paper still fits 10 pages)
    use of the test split is described in the Methods; seven references added. Still 10
    pages.
 
+12. **Seeds of the matcher (2026-12-23).** The matcher was trained with seeds 1 and 2 and evaluated on
+   test with a25 seeds 0 and 1 (EXPERIMENT_LOG 17e). The Robustness paragraph on the
+   correction now gives the three matcher seeds, the a25 seed and the one case that does not
+   hold (matcher seed 2 with a25 seed 1, offset 0.5: CI of LSM minus gated MI includes zero). The
+   Limitations no longer list the matcher as trained with one seed and now name the Restormer networks,
+   which are. To stay at 10 pages three sentences of the Discussion were shortened, and the
+   arXiv number was dropped from four references that have a venue and page numbers.
+
 Every number in the paper has a source file in the repo.
 
 ## Tables
@@ -197,9 +205,10 @@ Matcher (accuracy, PSNR, gains, T1-displaced items, wrong anchor): `full_mi.json
 `volume_mi.json` (`acc_by_N`, 0.8306 and 0.8748).
 
 **Results, robustness.** Seeds 0-2 (+1.28 / +2.91 / +3.92, +0.41 +- 0.03, tau 0.253-0.257, guess 0.50-0.51): `v2_s0_test_tables.txt` (gating_test_s0) and
-`results/v2/gating_test_seed{1,2}.json` (mean and SD over the three seeds). Second seed for
-the correction (31.66 against 31.65, gains within 0.04 dB): `results/v2/hybrid_gate2_seed1.txt`
-and `hybrid_gate2.txt`. Restormer (33.18 / 33.27, +1.55 / +3.43 / +4.55, 0.505-0.508, 57 / 95 / 96%,
+`results/v2/gating_test_seed{1,2}.json` (mean and SD over the three seeds). Seeds of
+the correction (+2.01 / +2.59 / +3.08, SD 0.004, 0.02, 0.01, 0.055 and +0.008 dB):
+`results/v2/lsm_seeds.json` (`pairs`, `mean15`; matcher seed i with a25 seed j is `li_aj`),
+readable form `lsm_seeds.txt`. Restormer (33.18 / 33.27, +1.55 / +3.43 / +4.55, 0.505-0.508, 57 / 95 / 96%,
 -1 / 10 / 17%): `results/v2/v2_restormer_gating.txt`, test section. Registration residual:
 `results/v2/raw/pod2_v2/runs/nafnet32_regresft_blind_seed0/eval_regres_ft.json` (20
 validation subjects, item 2); the told-thickness network (0.30 / 0.04-0.14 / +0.09 dB):
@@ -207,5 +216,5 @@ validation subjects, item 2); the told-thickness network (0.30 / 0.04-0.14 / +0.
 the blind run (item 9).
 
 **Limitations.** Seed counts: `configs/` and the chain scripts `scripts/run_v2.sh`,
-`run_seeds12.sh`, `run_seed1_hyb.sh` (seed 0 only for aft, its control, a2d and b25; seeds
-0-1 for a25; seed 0 only for the matcher; seeds 0-2 for the Task 2b blind/oracle networks and the uncertainty head).
+`run_seeds12.sh`, `run_seed1_hyb.sh`, `run_lsm_seeds.sh` (seed 0 only for aft, its control, a2d, b25 and Restormer;
+seeds 0-1 for a25; seeds 0-2 for the matcher, the Task 2b blind/oracle networks and the uncertainty head).

@@ -606,6 +606,35 @@ offset. No network was run except the matcher on the example item (Fig. 1).
 - Pod `ccmri-full-mi` (CPU, $0.08/h) ran about 10 min on 12-23, under $0.02; scripts fetched by
   commit and hash-checked, results copied out and hash-checked, pod terminated after the backup.
 
+### 17e. Seeds of the slice matcher
+
+`scripts/run_lsm_seeds.sh` (training of matcher seeds 1 and 2 with the recipe of seed 0, then
+`scripts/eval_lsm_seeds.py` and `scripts/lsm_seeds_summary.py`), results
+`results/v2/lsm_seeds.{txt,json}`, `lsmseeds_test.json`, train logs in `results/v2/raw/lsm_seeds/`.
+Test split, matcher seeds 0-2 (l0-l2) with a25 seeds 0-1 (a0, a1), ties to offset 0. The PSNR of a25
+depends only on the picked offset, so a25 was run only for picks without a stored result.
+
+- Checks: l0_a0 reproduces `full_mi.json` to 0.0000 dB; stored result against the network at
+  most 0.014 dB per item, mean at most 0.0009 dB.
+- Matcher seeds 0-2 with a25 seed 0: gain over a25 +2.013 / +2.593 / +3.082 dB at 1 / 2 / 3
+  slices, -0.002 to -0.014 dB on clean and artifact inputs; SD of the PSNR at most 0.0039 dB
+  (severe motion). Pick accuracy 0.982-0.984 / 0.985-0.986 / 0.998 at 1 / 2 / 3 slices, 0.999 on clean
+  inputs, lowest 0.961 (seed 2, severe motion).
+- Mean of the 15 conditions: 31.886 / 31.886 / 31.883 (a25 seed 0), 31.898 / 31.899 / 31.894
+  (a25 seed 1); a25 alone 31.204 / 31.214, gated MI 31.650 / 31.662.
+- Blocks of at most half the series: LSM minus the better MI policy 0.055 to 0.582 dB over all
+  six pairs, 0.017 to 0.151 dB with T1 displaced, every CI above 0.
+- The readings were fixed before the run for l1_a0, l2_a0 and l1_a1 (see the docstring of
+  `lsm_seeds_summary.py`): (a) within 0.05 dB of clean at 1 / 2 / 3 slices, (b) at most 0.05 dB below
+  a25 elsewhere, (c) better than gated MI in all 15 conditions, (d) better than smoothed and gated
+  MI in the nine block scenes. All met. In the extra pair l2_a1, (c) fails in one condition:
+  offset 0.5, +0.008 dB, CI -0.002 to +0.018. The paper says so.
+- Pod `ccmri-lsm-seeds` (RTX PRO 4000, $0.57/h) ran about 2 h on 12-23, about $1.2: training
+  9.4 and 9.2 min, evaluation about 88 min. Code fetched by commit and hash-checked, archive and copied
+  results hash-checked, pod terminated after the backup.
+- Speed test on the same pod for the next step: AGI-Net (`configs/aginet_task2b_blind_seed0.yaml`)
+  trains at 0.48 s/step with 15 GB of GPU memory on the RTX PRO 4000.
+
 ## Archives on the RunPod network volume
 
 Volume `ccmri-v2-archive` (ID `ixarjvnfvk`, EU-RO-1, 30 GB), directory `/ccmri_v2/`, with
@@ -632,3 +661,4 @@ recommend the volume for long-term storage: keep a second copy.
 | `volume_mi_v2.tar` | small | volume-level MI baseline (17a): text, JSON, script, `qc_v2.json`, MANIFEST | 248b806c3aa08d78 |
 | `block_mi_v2.tar` | small | displaced blocks (17b): text, JSON, scripts, MANIFEST | f2d9d9f074c058f0 |
 | `full_mi_v2.tar` | 7.2 MB | whole-series MI and displaced blocks with every slice (17d): text, JSON, matcher scores of the example item, per-slice NMI, scripts, MANIFEST | in `SHA256SUMS` (not copied here) |
+| `lsm_seeds_v2.tar` | not checked | matcher seeds 1 and 2 (17e): last.pt, train logs, per-item test results of all six pairs, summary, code, logs, MANIFEST | in `SHA256SUMS` (not copied here) |

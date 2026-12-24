@@ -33,6 +33,7 @@ All experiments reported in the paper use data v2.
 - `prep_slices_v2.py` — data v2 preprocessing (rigid PD->T1, same transform for T2)
 - `corruptions.py`, `data.py`, `context.py`, `models.py`, `reliability.py` — corruption
   models, datasets and metric mask, 2.5D context, networks
+- `published.py` — AGI-Net (Song et al., TMI 2026), written from the paper, as a published baseline
 - `train*.py`, `finetune_*.py`, `eval_*.py`, `calib_analysis.py` — training and evaluation
 - `scripts/` — run chains (`run_v2.sh`, `run_seeds12.sh`, `run_seed1_hyb.sh`, ...), hybrid
   gate (`mi_margin.py`, `fit_reselect_gate.py`), census, figures data, checks

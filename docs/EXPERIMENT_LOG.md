@@ -635,6 +635,31 @@ depends only on the picked offset, so a25 was run only for picks without a store
 - Speed test on the same pod for the next step: AGI-Net (`configs/aginet_task2b_blind_seed0.yaml`)
   trains at 0.48 s/step with 15 GB of GPU memory on the RTX PRO 4000.
 
+### 17f. A published network as baseline: AGI-Net
+
+AGI-Net (Song et al., TMI 2026) predicts offsets of its kernels within the slice, per channel group. The
+authors' repository holds the rolling operator only, without a licence, so `published.py` is written from the
+paper; channel widths are not given there and were set by its parameter counts (19.16 M here,
+19.15 M in the paper; n = 1 to 16 agree within 0.05 M). `scripts/run_aginet.sh`: blind Task 2b training with
+the data, recipe and seed of `nafnet32_task2b_blind_seed0`, then `scripts/eval_published.py` on test: both
+networks alone, and with the slice that the matcher (seed 0) picked as the other source's input, no
+retraining. Results `results/v2/published_test.{json,txt}`, validation curve `results/v2/raw/aginet/`.
+
+- One difference from the reference run: the best epoch was chosen on every 4th validation item to save
+  time. The last epoch was the best, as for the NAFNet-32.
+- Checks: the blind NAFNet-32 reproduces its stored PSNR within 0.046 dB per item in every condition.
+- Clean 32.531 (NAFNet-32 32.434). Loss at 1 / 2 / 3 slices 3.30 / 5.63 / 6.95 dB (NAFNet-32 3.26 / 5.57 /
+  6.87). With the matcher 32.516 / 32.521 / 32.525, 0.005 to 0.015 dB below its clean PSNR;
+  -0.001 to -0.007 dB on clean and artifact inputs. Mean of 15: 30.128 alone, 31.708 with the matcher
+  (NAFNet-32 30.122 and 31.687; a25 with the matcher 31.886).
+- Readings fixed before the run: (a) AGI-Net alone loses at least 2 dB at 1 / 2 / 3 slices, (b) with the matcher
+  it is within 0.3 dB of its clean PSNR. Both met.
+- What it says about a25: behind the matcher, the 2D networks lie only 0.06 to 0.16 dB below a25 at 1-3
+  slices. Most of the correction comes from the slice, not from the context network.
+- Pod `ccmri-aginet` (RTX PRO 4000, $0.58/h with disk, EU-RO-1), 20:34 ET 12-23 to 07:43 ET 12-24, about $6.4: check of one
+  condition 32 min, training 6.5 h, evaluation 3.8 h. Copied results hash-checked, backup checked, pod
+  terminated.
+
 ## Archives on the RunPod network volume
 
 Volume `ccmri-v2-archive` (ID `ixarjvnfvk`, EU-RO-1, 30 GB), directory `/ccmri_v2/`, with
@@ -662,3 +687,4 @@ recommend the volume for long-term storage: keep a second copy.
 | `block_mi_v2.tar` | small | displaced blocks (17b): text, JSON, scripts, MANIFEST | f2d9d9f074c058f0 |
 | `full_mi_v2.tar` | 7.2 MB | whole-series MI and displaced blocks with every slice (17d): text, JSON, matcher scores of the example item, per-slice NMI, scripts, MANIFEST | in `SHA256SUMS` (not copied here) |
 | `lsm_seeds_v2.tar` | not checked | matcher seeds 1 and 2 (17e): last.pt, train logs, per-item test results of all six pairs, summary, code, logs, MANIFEST | in `SHA256SUMS` (not copied here) |
+| `aginet_v2.tar` | not checked | blind AGI-Net (17f): best.pt, last.pt, train log, per-item test results of both networks alone and behind the matcher, code, logs, MANIFEST | 0e2186bef8cb6178 |

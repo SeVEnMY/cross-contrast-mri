@@ -474,7 +474,7 @@ for k, p_ in zip(MIS3, ("2.01", "2.59", "3.08")):
 _sd = max(st.stdev([SP[p]["lsm"][k]["psnr"]["lsm_tb"] for p in PAIRS[:3]]) for k in SP["l0_a0"]["lsm"])
 say("with an SD of the PSNR of at most 0.004 dB in every condition")
 chk_true("text: SD over matcher seeds <= 0.004 dB everywhere", _sd <= 0.004, f"{_sd:.4f}", SRC_SEED)
-say("changes these gains by at most 0.02 dB and the mean of gated MI over the 15 conditions by 0.01 dB")
+say("changes these gains by at most 0.02 dB and the mean of gated MI by 0.01 dB")
 _dg = max(abs(_d(f"l{i}_a1", k, "a25")[0] - _d(f"l{i}_a0", k, "a25")[0]) for i in (0, 1, 2) for k in MIS3)
 chk_true("text: a25 seed changes the gains by <= 0.02 dB", _dg <= 0.02, f"{_dg:.4f}", SRC_SEED)
 chk("text: a25 seed changes the mean of gated MI", "0.01", S15["l0_a1"]["primary"] - S15["l0_a0"]["primary"], SRC_SEED)
@@ -641,39 +641,68 @@ SRC_F, SRC_V, SRC_LX = "results/v2/full_mi.json", "results/v2/volume_mi.json", "
 MIS = ("misalign1", "misalign2", "misalign3")
 FRAC = ("misalign_f05", "misalign_f15", "misalign_f25")
 ART = [k for k in FL if "/" in k]
+PB = json.loads(read("published_test.json"))
+SRC_PB = "results/v2/published_test.json"
+AG, NB = "aginet_task2b_blind_seed0", "nafnet32_task2b_blind_seed0"
 row15 = {k: v for k, v in _ROW.items() if k not in ("Rician", "Motion", "Bias field", "Ghosting") and "," not in k[:9]}
 col = {}
 for cells in tex_table("final"):
     name = cells[0]
     if name.startswith("Mean of 15"):
-        for j, lab in enumerate(("blind", "oracle", "a25", "MI slice", "MI slice gated", "MI series", "LSM")):
+        for j, lab in enumerate(("blind", "oracle", "AGI-Net", "AGI-Net LSM", "a25", "MI slice", "MI slice gated",
+                                 "MI series", "LSM")):
             assert len(col[lab]) == 15
             chk(f"tab:final mean {lab}", nums(cells[1 + j])[0], st.mean(col[lab]), SRC_F + " + " + SRC_V)
         continue
     k = _ROW[name]
     x, v = FL[k], VM["conditions"][k]
     full = "volf" in x["psnr"]        # every slice pooled (clean and offsets); else the evaluated half
-    vals = dict(blind=x["psnr"]["blind"], oracle=x["psnr"]["oracle"], a25=x["psnr"]["a25"])
+    vals = dict(blind=x["psnr"]["blind"], oracle=x["psnr"]["oracle"])
+    vals.update({"AGI-Net": PB[k][AG]["alone"], "AGI-Net LSM": PB[k][AG]["lsm"], "a25": x["psnr"]["a25"]})
     vals.update({"MI slice": v["psnr"]["hyb"], "MI slice gated": x["psnr"]["primary"],
                  "MI series": x["psnr"]["volf"] if full else v["psnr"]["vol"], "LSM": x["psnr"]["lsm_tb"]})
     for j, (lab, val) in enumerate(vals.items()):
         col.setdefault(lab, []).append(val)
         chk(f"tab:final {name} {lab}", nums(cells[1 + j].replace("$^{\\dagger}$", ""))[0], val,
-            SRC_V if lab == "MI slice" or (lab == "MI series" and not full) else SRC_F)
+            SRC_PB if lab.startswith("AGI") else SRC_V if lab == "MI slice" or (lab == "MI series" and not full) else SRC_F)
     ds = [x["diff"]["lsm_tb-a25"]]
     if k not in FRAC:
         d = v["diff"]["lsm_tb"]
         ds.append(x["diff"]["lsm_tb-volf"] if full else [-d[0], -d[2], -d[1]])
     else:
-        chk_true(f"tab:final {name}: no difference to the series MI given", cells[9] == "---", cells[9], "paper")
+        chk_true(f"tab:final {name}: no difference to the series MI given", cells[11] == "---", cells[11], "paper")
         ap = [FT["whole"][k][q] for q in ("approx_good",)]
         chk_true(f"tab:final {name}: share with the slice-wise PSNR standing in is 25-49 %",
                  all(0.245 <= a <= 0.495 for a in ap), fmt(ap, 3), SRC_F)
     for j, d in enumerate(ds):
-        c = cells[8 + j]
+        c = cells[10 + j]
         chk(f"tab:final {name} LSM-{('a25', 'MI series')[j]}", nums(c.replace("$^{\\circ}$", ""))[0], d[0], SRC_F)
         chk_true(f"tab:final {name} LSM-{('a25', 'MI series')[j]} significance mark",
                  (d[1] > 0 or d[2] < 0) == ("circ" not in c), f"CI [{d[1]:+.3f},{d[2]:+.3f}]", SRC_F)
+
+# a published network (AGI-Net), alone and behind the matcher
+_ls = {n: [PB["clean"][n]["alone"] - PB[k][n]["alone"] for k in MIS] for n in (AG, NB)}
+for n, ps in ((AG, ("3.30", "5.63", "6.95")), (NB, ("3.26", "5.57", "6.87"))):
+    for k, p_, v_ in zip(MIS, ps, _ls[n]):
+        chk(f"text: loss of {n.split('_')[0]} under {k}", p_, v_, SRC_PB)
+say("3.30 / 5.63 / 6.95 dB at 1 / 2 / 3 slices, against 3.26 / 5.57 / 6.87 dB")
+chk("text: AGI-Net minus blind network, clean", "0.10", PB["clean"][AG]["alone"] - PB["clean"][NB]["alone"], SRC_PB)
+say("It is 0.10 dB better on clean inputs")
+say("both networks come within 0.015 dB of their clean PSNR and lose at most 0.008 dB under the artifacts")
+_wc = max(PB["clean"][n]["alone"] - PB[k][n]["lsm"] for n in (AG, NB) for k in MIS)
+chk_true("text: with the matcher within 0.015 dB of clean", 0 < _wc <= 0.015, f"{_wc:.4f}", SRC_PB)
+_wa = min(PB[k][n]["lsm-alone"][0] for n in (AG, NB) for k in ART)
+chk_true("text: loss under the artifacts <= 0.008 dB", -0.008 <= _wa < 0, f"{_wa:.4f}", SRC_PB)
+_ad = [FL[k]["psnr"]["lsm_tb"] - PB[k][n]["lsm"] for n in (AG, NB) for k in MIS]
+say("the context and anchor code of a25 add 0.06--0.16 dB")
+chk("text: a25 over the 2D networks behind the matcher, min", "0.06", min(_ad), SRC_PB)
+chk("text: a25 over the 2D networks behind the matcher, max", "0.16", max(_ad), SRC_PB)
+say("a published network built for it loses 3.3--6.9 dB")
+chk("abstract: loss of the published network, min", "3.3", min(_ls[AG]), SRC_PB)
+chk("abstract: loss of the published network, max", "6.9", max(_ls[AG]), SRC_PB)
+chk_true("the blind network's stored PSNR is reproduced (item, max)",
+         max(PB[k]["check_nafnet_blind"] for k in PB) < 0.05, f"{max(PB[k]['check_nafnet_blind'] for k in PB):.3f}", SRC_PB)
+say("One published method was retrained, AGI-Net")
 
 G3 = lambda key, ks=MIS, part=None: [(FL[k] if part is None else FL[k][part])["diff"][key][0] for k in ks]
 P3 = lambda key, ks=MIS: [FL[k]["psnr"][key] for k in ks]

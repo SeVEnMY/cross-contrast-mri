@@ -1,0 +1,25 @@
+AGI-Net, blind, Task 2b, seed 0: validation PSNR per epoch (every 4th val item, 3,899 per condition).
+Copied from the run's train.log (sha256 65fbd088b4de5ad6...; full log in aginet_v2.tar on the volume).
+45,100 steps, 0.473 s/step, 387.8 min on an RTX PRO 4000; best epoch 19 (mixed PSNR 30.7963).
+
+epoch  clean_psnr_avg  mixed_psnr_avg
+    0         28.2664         27.3226
+    1         29.5832         28.4249
+    2         30.0048         28.7798
+    3         30.4115         29.1118
+    4         30.8389         29.4751
+    5         31.2648         29.8153
+    6         31.4523         29.9593
+    7         31.5628         30.0530
+    8         31.8285         30.2791
+    9         31.9586         30.3904
+   10         32.0392         30.4342
+   11         32.1992         30.5775
+   12         32.2442         30.6177
+   13         32.2784         30.6369
+   14         32.3673         30.7068
+   15         32.3884         30.7375
+   16         32.4300         30.7588
+   17         32.4486         30.7797
+   18         32.4674         30.7948
+   19         32.4700         30.7963

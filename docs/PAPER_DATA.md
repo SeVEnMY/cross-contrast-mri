@@ -108,6 +108,12 @@ Fixed on 2026-12-10 (in the repo and on Overleaf; the paper still fits 10 pages)
    which are. To stay at 10 pages three sentences of the Discussion were shortened, and the
    arXiv number was dropped from four references that have a venue and page numbers.
 
+13. **A published network (2026-12-24).** AGI-Net was trained blind and evaluated on test alone and
+   behind the matcher (EXPERIMENT_LOG 17f): two new columns in tab:final, a paragraph in the
+   correction section, one sentence in the abstract; the Limitations no longer say that no published
+   method was retrained. To stay at 10 pages, the captions of fig:examples, fig:partial and tab:final and
+   several sentences were shortened; no result was dropped.
+
 Every number in the paper has a source file in the repo.
 
 ## Tables
@@ -120,7 +126,7 @@ Numbering follows the order of the floats in `main.tex`.
 | II `tab:census` | Through-plane offset v1 vs v2 | `results/data_qc/t1_offset_census_v1_unbiased.txt`, `t1_offset_census_v2.txt` | `scripts/t1_offset_census.py` | `splits/` QC records |
 | III `tab:grid` | Task 2b, test: PSNR (blind / oracle / inferred), SSIM and LPIPS (blind / oracle) | `results/v2/raw/pod2_v2/runs/nafnet32_task2b_*_seed0/eval_task2_test_head_fov.json` (`psnr_avg`, `ssim_avg`, `lpips_avg`; LPIPS on whole slices of the first 12 test subjects) | `eval_task2.py` | `pod2_v2.tar` |
 | IV `tab:calib` | Interval calibration, test | `results/v2/v2_s0_test_tables.txt`, block `calib_all_s0`, "TEST: fit on all val clean" | `calib_analysis.py --run nafnet32_unc_blind_seed0` | `runs/nafnet32_unc_blind_seed0/calib_analysis.json` (`pod2_v2.tar`) |
-| V `tab:final` | Correction given the anchor | blind, oracle, a25, gated MI (`primary`), LSM (`lsm_tb`), LSM - a25: `results/v2/full_mi.json` (`test.lsm`); ungated MI per slice: `volume_mi.json` (`hyb`); MI per series: `full_mi.json` (`volf`) for the first seven rows, `volume_mi.json` (`vol`) under the artifacts. The daggered cells use the PSNR of the slice-wise pick for 25-49% of the items (`test.whole.*.approx_good`) | `scripts/full_mi.py`, `scripts/volume_mi.py` | `hyb_v2.tar`, `gate2_v2.tar`, `lsm_test_v2.tar`, `full_mi_v2.tar` |
+| V `tab:final` | Correction given the anchor | blind, oracle, a25, gated MI (`primary`), LSM (`lsm_tb`), LSM - a25: `results/v2/full_mi.json` (`test.lsm`); AGI-Net blind and with LSM: `published_test.json` (`alone`, `lsm`); ungated MI per slice: `volume_mi.json` (`hyb`); MI per series: `full_mi.json` (`volf`) for the first seven rows, `volume_mi.json` (`vol`) under the artifacts. The daggered cells use the PSNR of the slice-wise pick for 25-49% of the items (`test.whole.*.approx_good`) | `scripts/full_mi.py`, `scripts/volume_mi.py`, `scripts/eval_published.py` | `hyb_v2.tar`, `gate2_v2.tar`, `lsm_test_v2.tar`, `full_mi_v2.tar`, `aginet_v2.tar` |
 
 ## Figures
 
@@ -216,5 +222,5 @@ validation subjects, item 2); the told-thickness network (0.30 / 0.04-0.14 / +0.
 the blind run (item 9).
 
 **Limitations.** Seed counts: `configs/` and the chain scripts `scripts/run_v2.sh`,
-`run_seeds12.sh`, `run_seed1_hyb.sh`, `run_lsm_seeds.sh` (seed 0 only for aft, its control, a2d, b25 and Restormer;
+`run_seeds12.sh`, `run_seed1_hyb.sh`, `run_lsm_seeds.sh` (seed 0 only for aft, its control, a2d, b25, Restormer and AGI-Net;
 seeds 0-1 for a25; seeds 0-2 for the matcher, the Task 2b blind/oracle networks and the uncertainty head).

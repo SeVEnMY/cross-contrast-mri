@@ -364,6 +364,8 @@ ok   text: told - blind elsewhere, max                          paper    0.14  f
 ok   text: told - blind clean-input offset                      paper    0.09  file    0.0865  results/v2/raw/{pod2_v2,regresmeta_v2}/runs/nafnet32_regresft_*_seed0/eval_regres_ft.json
 ok   tab:final Clean blind                                      paper   32.43  file   32.4341  results/v2/full_mi.json
 ok   tab:final Clean oracle                                     paper   32.50  file   32.5033  results/v2/full_mi.json
+ok   tab:final Clean AGI-Net                                    paper   32.53  file   32.5305  results/v2/published_test.json
+ok   tab:final Clean AGI-Net LSM                                paper   32.53  file   32.5283  results/v2/published_test.json
 ok   tab:final Clean a25                                        paper   32.59  file   32.5931  results/v2/full_mi.json
 ok   tab:final Clean MI slice                                   paper   31.98  file   31.9847  results/v2/volume_mi.json
 ok   tab:final Clean MI slice gated                             paper   32.56  file   32.5621  results/v2/full_mi.json
@@ -375,6 +377,8 @@ ok   tab:final Clean LSM-MI series                              paper  -0.001  f
 ok   tab:final Clean LSM-MI series significance mark            paper    true  file CI [-0.002,-0.001]  results/v2/full_mi.json
 ok   tab:final Misalign 1 slice blind                           paper   29.18  file   29.1781  results/v2/full_mi.json
 ok   tab:final Misalign 1 slice oracle                          paper   30.47  file   30.4684  results/v2/full_mi.json
+ok   tab:final Misalign 1 slice AGI-Net                         paper   29.23  file   29.2345  results/v2/published_test.json
+ok   tab:final Misalign 1 slice AGI-Net LSM                     paper   32.52  file   32.5160  results/v2/published_test.json
 ok   tab:final Misalign 1 slice a25                             paper   30.56  file   30.5607  results/v2/full_mi.json
 ok   tab:final Misalign 1 slice MI slice                        paper   31.99  file   31.9948  results/v2/volume_mi.json
 ok   tab:final Misalign 1 slice MI slice gated                  paper   31.29  file   31.2925  results/v2/full_mi.json
@@ -386,6 +390,8 @@ ok   tab:final Misalign 1 slice LSM-MI series                   paper  -0.017  f
 ok   tab:final Misalign 1 slice LSM-MI series significance mark paper    true  file CI [-0.023,-0.012]  results/v2/full_mi.json
 ok   tab:final Misalign 2 slices blind                          paper   26.87  file   26.8652  results/v2/full_mi.json
 ok   tab:final Misalign 2 slices oracle                         paper   29.80  file   29.7957  results/v2/full_mi.json
+ok   tab:final Misalign 2 slices AGI-Net                        paper   26.90  file   26.9012  results/v2/published_test.json
+ok   tab:final Misalign 2 slices AGI-Net LSM                    paper   32.52  file   32.5206  results/v2/published_test.json
 ok   tab:final Misalign 2 slices a25                            paper   29.99  file   29.9866  results/v2/full_mi.json
 ok   tab:final Misalign 2 slices MI slice                       paper   32.00  file   32.0036  results/v2/volume_mi.json
 ok   tab:final Misalign 2 slices MI slice gated                 paper   31.86  file   31.8563  results/v2/full_mi.json
@@ -397,6 +403,8 @@ ok   tab:final Misalign 2 slices LSM-MI series                  paper  -0.011  f
 ok   tab:final Misalign 2 slices LSM-MI series significance mark paper    true  file CI [-0.015,-0.007]  results/v2/full_mi.json
 ok   tab:final Misalign 3 slices blind                          paper   25.56  file   25.5621  results/v2/full_mi.json
 ok   tab:final Misalign 3 slices oracle                         paper   29.50  file   29.5020  results/v2/full_mi.json
+ok   tab:final Misalign 3 slices AGI-Net                        paper   25.58  file   25.5838  results/v2/published_test.json
+ok   tab:final Misalign 3 slices AGI-Net LSM                    paper   32.53  file   32.5254  results/v2/published_test.json
 ok   tab:final Misalign 3 slices a25                            paper   29.51  file   29.5056  results/v2/full_mi.json
 ok   tab:final Misalign 3 slices MI slice                       paper   32.30  file   32.2962  results/v2/volume_mi.json
 ok   tab:final Misalign 3 slices MI slice gated                 paper   32.23  file   32.2332  results/v2/full_mi.json
@@ -408,6 +416,8 @@ ok   tab:final Misalign 3 slices LSM-MI series                  paper  -0.004  f
 ok   tab:final Misalign 3 slices LSM-MI series significance mark paper    true  file CI [-0.006,-0.002]  results/v2/full_mi.json
 ok   tab:final Offset 0.5 slice blind                           paper   31.14  file   31.1447  results/v2/full_mi.json
 ok   tab:final Offset 0.5 slice oracle                          paper   31.30  file   31.2988  results/v2/full_mi.json
+ok   tab:final Offset 0.5 slice AGI-Net                         paper   31.19  file   31.1915  results/v2/published_test.json
+ok   tab:final Offset 0.5 slice AGI-Net LSM                     paper   31.24  file   31.2423  results/v2/published_test.json
 ok   tab:final Offset 0.5 slice a25                             paper   31.31  file   31.3065  results/v2/full_mi.json
 ok   tab:final Offset 0.5 slice MI slice                        paper   31.26  file   31.2562  results/v2/volume_mi.json
 ok   tab:final Offset 0.5 slice MI slice gated                  paper   31.30  file   31.3036  results/v2/full_mi.json
@@ -419,6 +429,8 @@ ok   tab:final Offset 0.5 slice LSM-a25                         paper  +0.017  f
 ok   tab:final Offset 0.5 slice LSM-a25 significance mark       paper    true  file CI [+0.010,+0.024]  results/v2/full_mi.json
 ok   tab:final Offset 1.5 slices blind                          paper   28.19  file   28.1890  results/v2/full_mi.json
 ok   tab:final Offset 1.5 slices oracle                         paper   30.15  file   30.1538  results/v2/full_mi.json
+ok   tab:final Offset 1.5 slices AGI-Net                        paper   28.22  file   28.2215  results/v2/published_test.json
+ok   tab:final Offset 1.5 slices AGI-Net LSM                    paper   31.25  file   31.2490  results/v2/published_test.json
 ok   tab:final Offset 1.5 slices a25                            paper   30.28  file   30.2757  results/v2/full_mi.json
 ok   tab:final Offset 1.5 slices MI slice                       paper   31.26  file   31.2582  results/v2/volume_mi.json
 ok   tab:final Offset 1.5 slices MI slice gated                 paper   30.99  file   30.9886  results/v2/full_mi.json
@@ -430,6 +442,8 @@ ok   tab:final Offset 1.5 slices LSM-a25                        paper   +1.05  f
 ok   tab:final Offset 1.5 slices LSM-a25 significance mark      paper    true  file CI [+1.022,+1.084]  results/v2/full_mi.json
 ok   tab:final Offset 2.5 slices blind                          paper   26.42  file   26.4168  results/v2/full_mi.json
 ok   tab:final Offset 2.5 slices oracle                         paper   29.70  file   29.7006  results/v2/full_mi.json
+ok   tab:final Offset 2.5 slices AGI-Net                        paper   26.43  file   26.4336  results/v2/published_test.json
+ok   tab:final Offset 2.5 slices AGI-Net LSM                    paper   31.25  file   31.2496  results/v2/published_test.json
 ok   tab:final Offset 2.5 slices a25                            paper   29.82  file   29.8233  results/v2/full_mi.json
 ok   tab:final Offset 2.5 slices MI slice                       paper   31.28  file   31.2844  results/v2/volume_mi.json
 ok   tab:final Offset 2.5 slices MI slice gated                 paper   31.20  file   31.2036  results/v2/full_mi.json
@@ -441,6 +455,8 @@ ok   tab:final Offset 2.5 slices LSM-a25                        paper   +1.51  f
 ok   tab:final Offset 2.5 slices LSM-a25 significance mark      paper    true  file CI [+1.470,+1.548]  results/v2/full_mi.json
 ok   tab:final Rician, severe blind                             paper   31.31  file   31.3149  results/v2/full_mi.json
 ok   tab:final Rician, severe oracle                            paper   31.36  file   31.3552  results/v2/full_mi.json
+ok   tab:final Rician, severe AGI-Net                           paper   31.40  file   31.3968  results/v2/published_test.json
+ok   tab:final Rician, severe AGI-Net LSM                       paper   31.39  file   31.3934  results/v2/published_test.json
 ok   tab:final Rician, severe a25                               paper   31.55  file   31.5515  results/v2/full_mi.json
 ok   tab:final Rician, severe MI slice                          paper   30.46  file   30.4558  results/v2/volume_mi.json
 ok   tab:final Rician, severe MI slice gated                    paper   31.45  file   31.4466  results/v2/full_mi.json
@@ -452,6 +468,8 @@ ok   tab:final Rician, severe LSM-MI series                     paper  +0.034  f
 ok   tab:final Rician, severe LSM-MI series significance mark   paper    true  file CI [+0.010,+0.065]  results/v2/full_mi.json
 ok   tab:final Motion, severe blind                             paper   30.28  file   30.2840  results/v2/full_mi.json
 ok   tab:final Motion, severe oracle                            paper   30.68  file   30.6803  results/v2/full_mi.json
+ok   tab:final Motion, severe AGI-Net                           paper   30.13  file   30.1292  results/v2/published_test.json
+ok   tab:final Motion, severe AGI-Net LSM                       paper   30.12  file   30.1224  results/v2/published_test.json
 ok   tab:final Motion, severe a25                               paper   30.72  file   30.7223  results/v2/full_mi.json
 ok   tab:final Motion, severe MI slice                          paper   30.13  file   30.1291  results/v2/volume_mi.json
 ok   tab:final Motion, severe MI slice gated                    paper   30.61  file   30.6101  results/v2/full_mi.json
@@ -463,6 +481,8 @@ ok   tab:final Motion, severe LSM-MI series                     paper  +0.005  f
 ok   tab:final Motion, severe LSM-MI series significance mark   paper    true  file CI [-0.005,+0.020]  results/v2/full_mi.json
 ok   tab:final Bias, severe blind                               paper   31.71  file   31.7104  results/v2/full_mi.json
 ok   tab:final Bias, severe oracle                              paper   31.95  file   31.9479  results/v2/full_mi.json
+ok   tab:final Bias, severe AGI-Net                             paper   31.49  file   31.4926  results/v2/published_test.json
+ok   tab:final Bias, severe AGI-Net LSM                         paper   31.49  file   31.4906  results/v2/published_test.json
 ok   tab:final Bias, severe a25                                 paper   31.87  file   31.8734  results/v2/full_mi.json
 ok   tab:final Bias, severe MI slice                            paper   31.31  file   31.3090  results/v2/volume_mi.json
 ok   tab:final Bias, severe MI slice gated                      paper   31.82  file   31.8169  results/v2/full_mi.json
@@ -474,6 +494,8 @@ ok   tab:final Bias, severe LSM-MI series                       paper  +0.007  f
 ok   tab:final Bias, severe LSM-MI series significance mark     paper    true  file CI [-0.002,+0.024]  results/v2/full_mi.json
 ok   tab:final Ghosting, severe blind                           paper   31.60  file   31.6004  results/v2/full_mi.json
 ok   tab:final Ghosting, severe oracle                          paper   31.59  file   31.5854  results/v2/full_mi.json
+ok   tab:final Ghosting, severe AGI-Net                         paper   31.60  file   31.5998  results/v2/published_test.json
+ok   tab:final Ghosting, severe AGI-Net LSM                     paper   31.59  file   31.5942  results/v2/published_test.json
 ok   tab:final Ghosting, severe a25                             paper   31.88  file   31.8765  results/v2/full_mi.json
 ok   tab:final Ghosting, severe MI slice                        paper   31.09  file   31.0939  results/v2/volume_mi.json
 ok   tab:final Ghosting, severe MI slice gated                  paper   31.75  file   31.7461  results/v2/full_mi.json
@@ -485,6 +507,8 @@ ok   tab:final Ghosting, severe LSM-MI series                   paper  +0.008  f
 ok   tab:final Ghosting, severe LSM-MI series significance mark paper    true  file CI [-0.007,+0.029]  results/v2/full_mi.json
 ok   tab:final Rician, moderate blind                           paper   31.74  file   31.7389  results/v2/full_mi.json
 ok   tab:final Rician, moderate oracle                          paper   31.78  file   31.7836  results/v2/full_mi.json
+ok   tab:final Rician, moderate AGI-Net                         paper   31.82  file   31.8202  results/v2/published_test.json
+ok   tab:final Rician, moderate AGI-Net LSM                     paper   31.82  file   31.8181  results/v2/published_test.json
 ok   tab:final Rician, moderate a25                             paper   31.96  file   31.9595  results/v2/full_mi.json
 ok   tab:final Rician, moderate MI slice                        paper   31.02  file   31.0205  results/v2/volume_mi.json
 ok   tab:final Rician, moderate MI slice gated                  paper   31.84  file   31.8389  results/v2/full_mi.json
@@ -496,6 +520,8 @@ ok   tab:final Rician, moderate LSM-MI series                   paper  +0.026  f
 ok   tab:final Rician, moderate LSM-MI series significance mark paper    true  file CI [+0.004,+0.054]  results/v2/full_mi.json
 ok   tab:final Motion, moderate blind                           paper   31.34  file   31.3379  results/v2/full_mi.json
 ok   tab:final Motion, moderate oracle                          paper   31.45  file   31.4465  results/v2/full_mi.json
+ok   tab:final Motion, moderate AGI-Net                         paper   31.32  file   31.3242  results/v2/published_test.json
+ok   tab:final Motion, moderate AGI-Net LSM                     paper   31.32  file   31.3228  results/v2/published_test.json
 ok   tab:final Motion, moderate a25                             paper   31.60  file   31.5951  results/v2/full_mi.json
 ok   tab:final Motion, moderate MI slice                        paper   30.99  file   30.9902  results/v2/volume_mi.json
 ok   tab:final Motion, moderate MI slice gated                  paper   31.54  file   31.5428  results/v2/full_mi.json
@@ -507,6 +533,8 @@ ok   tab:final Motion, moderate LSM-MI series                   paper  +0.014  f
 ok   tab:final Motion, moderate LSM-MI series significance mark paper    true  file CI [+0.002,+0.031]  results/v2/full_mi.json
 ok   tab:final Bias, moderate blind                             paper   32.05  file   32.0474  results/v2/full_mi.json
 ok   tab:final Bias, moderate oracle                            paper   32.17  file   32.1744  results/v2/full_mi.json
+ok   tab:final Bias, moderate AGI-Net                           paper   31.99  file   31.9861  results/v2/published_test.json
+ok   tab:final Bias, moderate AGI-Net LSM                       paper   31.98  file   31.9841  results/v2/published_test.json
 ok   tab:final Bias, moderate a25                               paper   32.21  file   32.2144  results/v2/full_mi.json
 ok   tab:final Bias, moderate MI slice                          paper   31.63  file   31.6339  results/v2/volume_mi.json
 ok   tab:final Bias, moderate MI slice gated                    paper   32.17  file   32.1704  results/v2/full_mi.json
@@ -518,6 +546,8 @@ ok   tab:final Bias, moderate LSM-MI series                     paper  +0.009  f
 ok   tab:final Bias, moderate LSM-MI series significance mark   paper    true  file CI [-0.001,+0.027]  results/v2/full_mi.json
 ok   tab:final Ghosting, moderate blind                         paper   32.00  file   32.0010  results/v2/full_mi.json
 ok   tab:final Ghosting, moderate oracle                        paper   32.01  file   32.0114  results/v2/full_mi.json
+ok   tab:final Ghosting, moderate AGI-Net                       paper   32.07  file   32.0710  results/v2/published_test.json
+ok   tab:final Ghosting, moderate AGI-Net LSM                   paper   32.07  file   32.0687  results/v2/published_test.json
 ok   tab:final Ghosting, moderate a25                           paper   32.22  file   32.2186  results/v2/full_mi.json
 ok   tab:final Ghosting, moderate MI slice                      paper   31.47  file   31.4703  results/v2/volume_mi.json
 ok   tab:final Ghosting, moderate MI slice gated                paper   32.15  file   32.1452  results/v2/full_mi.json
@@ -529,11 +559,33 @@ ok   tab:final Ghosting, moderate LSM-MI series                 paper  +0.014  f
 ok   tab:final Ghosting, moderate LSM-MI series significance mark paper    true  file CI [-0.000,+0.035]  results/v2/full_mi.json
 ok   tab:final mean blind                                       paper   30.12  file   30.1217  results/v2/full_mi.json + results/v2/volume_mi.json
 ok   tab:final mean oracle                                      paper   31.09  file   31.0938  results/v2/full_mi.json + results/v2/volume_mi.json
+ok   tab:final mean AGI-Net                                     paper   30.13  file   30.1278  results/v2/full_mi.json + results/v2/volume_mi.json
+ok   tab:final mean AGI-Net LSM                                 paper   31.71  file   31.7084  results/v2/full_mi.json + results/v2/volume_mi.json
 ok   tab:final mean a25                                         paper   31.20  file   31.2042  results/v2/full_mi.json + results/v2/volume_mi.json
 ok   tab:final mean MI slice                                    paper   31.35  file   31.3454  results/v2/full_mi.json + results/v2/volume_mi.json
 ok   tab:final mean MI slice gated                              paper   31.65  file   31.6505  results/v2/full_mi.json + results/v2/volume_mi.json
 ok   tab:final mean MI series                                   paper   31.87  file   31.8701  results/v2/full_mi.json + results/v2/volume_mi.json
 ok   tab:final mean LSM                                         paper   31.89  file   31.8863  results/v2/full_mi.json + results/v2/volume_mi.json
+ok   text: loss of aginet under misalign1                       paper    3.30  file    3.2961  results/v2/published_test.json
+ok   text: loss of aginet under misalign2                       paper    5.63  file    5.6294  results/v2/published_test.json
+ok   text: loss of aginet under misalign3                       paper    6.95  file    6.9468  results/v2/published_test.json
+ok   text: loss of nafnet32 under misalign1                     paper    3.26  file    3.2560  results/v2/published_test.json
+ok   text: loss of nafnet32 under misalign2                     paper    5.57  file    5.5689  results/v2/published_test.json
+ok   text: loss of nafnet32 under misalign3                     paper    6.87  file    6.8720  results/v2/published_test.json
+ok   phrase: 3.30 / 5.63 / 6.95 dB at 1 / 2 / 3 slices, again   paper    true  file     found  paper/main.tex
+ok   text: AGI-Net minus blind network, clean                   paper    0.10  file    0.0965  results/v2/published_test.json
+ok   phrase: It is 0.10 dB better on clean inputs               paper    true  file     found  paper/main.tex
+ok   phrase: both networks come within 0.015 dB of their clea   paper    true  file     found  paper/main.tex
+ok   text: with the matcher within 0.015 dB of clean            paper    true  file    0.0146  results/v2/published_test.json
+ok   text: loss under the artifacts <= 0.008 dB                 paper    true  file   -0.0079  results/v2/published_test.json
+ok   phrase: the context and anchor code of a25 add 0.06--0.1   paper    true  file     found  paper/main.tex
+ok   text: a25 over the 2D networks behind the matcher, min     paper    0.06  file    0.0596  results/v2/published_test.json
+ok   text: a25 over the 2D networks behind the matcher, max     paper    0.16  file    0.1597  results/v2/published_test.json
+ok   phrase: a published network built for it loses 3.3--6.9    paper    true  file     found  paper/main.tex
+ok   abstract: loss of the published network, min               paper     3.3  file    3.2961  results/v2/published_test.json
+ok   abstract: loss of the published network, max               paper     6.9  file    6.9468  results/v2/published_test.json
+ok   the blind network's stored PSNR is reproduced (item, max)  paper    true  file     0.046  results/v2/published_test.json
+ok   phrase: One published method was retrained, AGI-Net        paper    true  file     found  paper/main.tex
 ok   phrase: It picks the right slice for 98.4\% / 98.5\% / 9   paper    true  file     found  paper/main.tex
 ok   phrase: a25 then reaches 32.58 / 32.58 / 32.59 dB, again   paper    true  file     found  paper/main.tex
 ok   phrase: a gain of 2.01 / 2.60 / 3.08 dB over a25 alone     paper    true  file     found  paper/main.tex
@@ -584,6 +636,6 @@ ok   text: oracle-blind misalign3                               paper    3.94  f
 ok   phrase: A per-pixel uncertainty calibrated on clean data   paper    true  file     found  paper/main.tex
 ok   phrase: (blind network, clean: 36.29, 33.47 and 27.54 dB   paper    true  file     found  paper/main.tex
 
-585 numbers checked, 0 mismatches.
+637 numbers checked, 0 mismatches.
 Rounding ties (file value within 1e-6 of half a printed unit; checked by eye): tab:grid Motion oracle ssim_avg; text: gate threshold on the MI margin
 Every checked number has a source file in the repo.

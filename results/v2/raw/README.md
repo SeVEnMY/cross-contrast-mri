@@ -12,9 +12,10 @@ No checkpoints, no NPZ arrays and no image data are included.
 | `pod3_v2/` | `pod3_v2.tar` (c735fa4bd4c47126) | Restormer gating val/test |
 | `seed1hyb/` | `seed1hyb_v2.tar` (b4fa1fdc4a74c17c) | seed-1 hybrid JSON; `train.log` of a25 seed 1 |
 | `lsm_seeds/` | `lsm_seeds_v2.tar` (added 2026-12-23) | train logs of slice matcher seeds 1 and 2 |
+| `aginet/` | `aginet_v2.tar` (0e2186bef8cb6178, added 2026-12-24) | validation curve of the blind AGI-Net, copied from its train log |
 | `regresmeta_v2/` | `regresmeta_v2.tar` (90c7677631d09f2c, added 2026-12-15) | told-slab-thickness registration-residual fine-tune: eval JSON, `train.log`, run log; `MANIFEST.txt` (best.pt stays in the archive) |
 
-`lsm_seeds/` has no manifest here. Each `MANIFEST.txt` is the archive's own file list (sha256, size, path); every
+`lsm_seeds/` and `aginet/` have no manifest here. Each `MANIFEST.txt` is the archive's own file list (sha256, size, path); every
 copied file matches its entry. `seed1hyb_v2.tar` has no manifest; its two files
 have sha256 `f52b48ff…94988` (`hybrid_gate2_seed1.json`) and `1589446c…f3380`
 (`train.log`).

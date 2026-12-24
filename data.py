@@ -15,6 +15,8 @@ the target is the held-out contrast (1 channel). Splits are subject-level
 All split subjects are preloaded into RAM as float16 numpy arrays
 (train split ~14 GB) so training is GPU-bound, not IO-bound.
 """
+import os
+
 import numpy as np
 import torch
 from torch.utils.data import Dataset
@@ -44,6 +46,13 @@ def brain_mask(slice_z, margin=0.3):
     return slice_z > bg + margin
 
 
+def stack_npy(slices_dir, sid):
+    """Write a subject's stack as one .npy file, which _SliceStore maps instead of loading:
+    for containers with less memory than the 14 GB of training slices."""
+    with np.load(f"{slices_dir}/{sid}.npz") as d:
+        np.save(f"{slices_dir}/{sid}.npy", np.stack([d[c] for c in CONTRASTS], axis=0))
+
+
 class _SliceStore:
     """Preloaded per-subject contrast stacks with a flat slice index."""
 
@@ -52,8 +61,12 @@ class _SliceStore:
         self.stacks = []          # per subject: float16 array (3, n, 256, 256)
         self.index = []           # (subject_idx, slice_idx)
         for sid in self.subjects:
-            with np.load(f"{slices_dir}/{sid}.npz") as d:
-                stack = np.stack([d[c] for c in CONTRASTS], axis=0)
+            flat = f"{slices_dir}/{sid}.npy"      # written by stack_npy: same values, mapped
+            if os.path.exists(flat):
+                stack = np.asarray(np.load(flat, mmap_mode="r"))
+            else:
+                with np.load(f"{slices_dir}/{sid}.npz") as d:
+                    stack = np.stack([d[c] for c in CONTRASTS], axis=0)
             self.stacks.append(stack)
             self.index.extend((len(self.stacks) - 1, i)
                               for i in range(stack.shape[1]))
